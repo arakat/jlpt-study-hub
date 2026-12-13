@@ -62,6 +62,17 @@
     padding: 4px 10px;
     border-radius: 999px;
   }
+  .pill-btn {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--sub-box);
+    border: 1px solid #d9cbb6;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  body.hide-ruby rt { display: none; }
 
   .container {
     max-width: 560px;
@@ -485,7 +496,10 @@
   <div class="topbar">
     <div class="topbar-inner">
       <h1>📖 日文單字複習庫</h1>
-      <span class="pill-mini" id="topBadge">N3・N2・敬語</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="pill-btn" id="btnKana" onclick="cycleKana()">ア 片假名</button>
+        <span class="pill-mini" id="topBadge">N3・N2・敬語</span>
+      </div>
     </div>
   </div>
 
@@ -585,6 +599,36 @@
   let progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { progress = {}; }
 
+  let kanaMode = localStorage.getItem("jlpt_kana_mode") || "kata";
+  function toKata(s) {
+    return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  }
+  function fmtKana(s) {
+    return kanaMode === "kata" ? toKata(s) : String(s || "");
+  }
+  function renderRubyInline(tokens) {
+    return (tokens || []).map(t => t.ruby ? `<ruby>${t.base}<rt>${fmtKana(t.ruby)}</rt></ruby>` : t.base).join("");
+  }
+  function syncKanaUi() {
+    document.body.classList.toggle("hide-ruby", kanaMode === "off");
+    const btn = document.getElementById("btnKana");
+    if (btn) {
+      btn.textContent = kanaMode === "kata" ? "ア 片假名" : (kanaMode === "hira" ? "あ 平假名" : "仮 隱藏");
+    }
+  }
+  function cycleKana() {
+    kanaMode = kanaMode === "kata" ? "hira" : (kanaMode === "hira" ? "off" : "kata");
+    localStorage.setItem("jlpt_kana_mode", kanaMode);
+    syncKanaUi();
+    const active = document.querySelector(".view.active");
+    const vid = active ? active.id.replace("view-", "") : "library";
+    if (vid === "library") renderLibrary();
+    else if (vid === "tonight") renderTonight();
+    else if (vid === "flash") renderFlash();
+    else if (vid === "srs") renderSrs();
+    else if (vid === "quiz") renderQuiz();
+  }
+
   const player = new Audio();
   let curAudioBtn = null;
 
@@ -643,8 +687,10 @@
     curAudioBtn = btnEl || null;
     if (curAudioBtn) curAudioBtn.classList.add("playing");
     player.pause();
+    player.setAttribute("playsinline", "");
     player.setAttribute("playsinline", ""); player.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64); player.load();
-        player.onended = () => { if (curAudioBtn) curAudioBtn.classList.remove("playing"); };
+    player.load();
+    player.onended = () => { if (curAudioBtn) curAudioBtn.classList.remove("playing"); };
     player.play();
   }
 
@@ -675,7 +721,7 @@
     const p = getProg(w.id);
     const statLabel = p.status === "learned" ? "✓ 已學會" : (p.status === "review" ? "! 需複習" : "未標記");
     const tokHtml = w.tokens.map((t, idx) => {
-      const inner = t.ruby ? `<ruby>${t.base}<rt>${t.ruby}</rt></ruby>` : t.base;
+      const inner = t.ruby ? `<ruby>${t.base}<rt>${fmtKana(t.ruby)}</rt></ruby>` : t.base;
       const cls = t.isParticle ? "ex-tok particle" : "ex-tok";
       return `<span class="${cls}" data-wid="${w.id}" data-tidx="${idx}" onclick="showTok('${prefix}','${w.id}',${idx},this)">${inner}</span>`;
     }).join("");
@@ -688,7 +734,7 @@
         </div>
         <div class="w-subrow">
           <div class="w-reading-wrap">
-            <span class="w-reading mask-target" onclick="unmaskCard('${prefix}','${w.id}')">${w.reading}</span>
+            <span class="w-reading mask-target" onclick="unmaskCard('${prefix}','${w.id}')">${fmtKana(w.reading)}</span>
             <span class="pitch-tag">重音 ${w.pitch}</span>
           </div>
           <button class="btn-mask" onclick="toggleMask('${prefix}','${w.id}',this)">自測</button>
@@ -727,7 +773,7 @@
     el.classList.add("selected");
 
     const pop = document.getElementById(`${prefix}-pop-${wid}`);
-    const readStr = t.ruby ? `（${t.ruby}）` : "";
+    const readStr = t.ruby ? `（${fmtKana(t.ruby)}）` : "";
     let extra = "";
     if (t.isParticle && t.why) {
       extra = `<div style="margin-top:6px;"><span class="pop-badge p-why">✨ 為什麼用「${t.base}」</span> ${t.why}</div>`;
@@ -829,7 +875,7 @@
   let flashFlipped = false;
   function renderFlash() {
     const w = VOCAB[flashIdx % VOCAB.length];
-    const exPlain = w.tokens.map(t => t.base).join("");
+    const exRuby = renderRubyInline(w.tokens);
     document.getElementById("flashArea").innerHTML = `
       <div style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:10px;">
         閃卡 ${(flashIdx % VOCAB.length) + 1} / ${VOCAB.length}（點卡片翻面）
@@ -841,9 +887,9 @@
         </div>
         ${flashFlipped ? `
           <div style="margin-top:16px; border-top:1px dashed var(--border); padding-top:14px;">
-            <div style="font-size:16px; color:var(--muted);">${w.reading}　<span class="pitch-tag">重音 ${w.pitch}</span></div>
+            <div style="font-size:16px; color:var(--muted);">${fmtKana(w.reading)}　<span class="pitch-tag">重音 ${w.pitch}</span></div>
             <div style="font-size:18px; font-weight:700; margin-top:8px;">${w.meaning}</div>
-            <div style="font-size:14px; color:#554c43; margin-top:10px;">${exPlain}<br/><small style="color:var(--muted);">${w.exampleZh}</small></div>
+            <div style="font-size:15px; line-height:2.1; color:#554c43; margin-top:10px;">${exRuby}<br/><small style="color:var(--muted);">${w.exampleZh}</small></div>
           </div>` : `<div style="margin-top:18px; font-size:13px; color:var(--muted);">👆 點擊翻面看讀音與中文</div>`}
       </div>
       <div class="w-actions" style="margin-top:14px;">
@@ -875,7 +921,7 @@
     const hardDays = Math.max(1, curIv <= 1 ? 1 : Math.round(curIv * 0.8));
     const goodDays = curIv <= 0 ? 1 : (curIv === 1 ? 3 : Math.min(60, Math.round(curIv * 2.2)));
     const easyDays = curIv <= 0 ? 4 : Math.min(90, Math.round(Math.max(curIv, 2) * 3.0));
-    const exPlain = w.tokens.map(t => t.base).join("");
+    const exRuby = renderRubyInline(w.tokens);
     area.innerHTML = `
       <div style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:10px;">
         今日待複習剩餘：<strong>${dueList.length}</strong> 張（點卡片看答案・已複習 ${p.reps || 0} 次）
@@ -888,9 +934,9 @@
         </div>
         ${srsFlipped ? `
           <div style="margin-top:16px; border-top:1px dashed var(--border); padding-top:14px;">
-            <div style="font-size:16px; color:var(--muted);">${w.reading}　<span class="pitch-tag">重音 ${w.pitch}</span></div>
+            <div style="font-size:16px; color:var(--muted);">${fmtKana(w.reading)}　<span class="pitch-tag">重音 ${w.pitch}</span></div>
             <div style="font-size:18px; font-weight:700; margin-top:8px;">${w.meaning}</div>
-            <div style="font-size:14px; color:#554c43; margin-top:10px;">${exPlain}</div>
+            <div style="font-size:15px; line-height:2.1; color:#554c43; margin-top:10px;">${exRuby}</div>
             <div style="font-size:13px; color:var(--muted); margin-top:4px;">${w.exampleZh}</div>
           </div>` : `<div style="margin-top:18px; font-size:13px; color:var(--muted);">👆 默想意思後點擊顯示答案</div>`}
       </div>
@@ -980,7 +1026,7 @@
       const opts = [ans, ...distractors].sort(() => Math.random() - 0.5);
       const sentHtml = w.tokens.map((t, i) => {
         if (i === item.tokIdx) return `<span class="quiz-blank" id="quizBlankSpan">？</span>`;
-        return t.ruby ? `<ruby>${t.base}<rt>${t.ruby}</rt></ruby>` : t.base;
+        return t.ruby ? `<ruby>${t.base}<rt>${fmtKana(t.ruby)}</rt></ruby>` : t.base;
       }).join("");
 
       area.innerHTML = header + `
@@ -1070,6 +1116,7 @@
     document.getElementById("quizNextWrap").style.display = "block";
   }
 
+  syncKanaUi();
   initFilters();
   renderLibrary();
 </script>

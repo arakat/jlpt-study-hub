@@ -80,7 +80,7 @@
     width: 24px; height: 24px; border-radius: 999px;
     background: var(--primary); color: #fff; font-size: 12px; font-weight: 700;
   }
-  .g-pat { font-size: 16px; font-weight: 800; color: var(--primary); flex: 1; }
+  .g-pat { font-size: 16px; font-weight: 800; color: var(--primary); flex: 1; line-height: 2.05; }
   .btn-spk {
     border: 1px solid #cbd5e1; background: #fff; color: var(--primary);
     border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -88,12 +88,48 @@
   .btn-spk.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .g-row { font-size: 13px; line-height: 1.65; margin: 3px 0; color: #334155; }
   .g-ex {
-    margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+    margin-top: 8px; padding: 11px 13px; border-radius: 8px;
     background: #eef6ff; border-left: 3px solid var(--accent);
     cursor: pointer;
   }
-  .g-ex .jp { font-size: 15px; font-weight: 600; color: #0f172a; }
-  .g-ex .zh { font-size: 13px; color: #475569; margin-top: 2px; }
+  .g-ex .jp { font-size: 16px; font-weight: 600; color: #0f172a; line-height: 2.25; }
+  .g-ex .zh { font-size: 13px; color: #475569; margin-top: 4px; }
+  ruby rt {
+    font-size: 10.5px;
+    color: #2e75b6;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  body.hide-ruby rt { display: none; }
+  .kana-btn {
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .card-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .card-head-row h2 { margin: 0; }
+  .kana-pill {
+    border: 1px solid #cbd5e1;
+    background: #eef6ff;
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
   .tips { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.75; color: #334155; }
   .note-box {
     width: 100%; min-height: 90px; padding: 10px; border-radius: 10px;
@@ -104,7 +140,10 @@
 <body>
   <div id="jlpt-home-back-bar" class="top-back">
     <a href="../00_N3十六週課程總導覽.html">← 回 16 週導覽</a>
-    <a href="../../index.html">🏠 首頁</a>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="kana-btn" id="btnKanaTop" onclick="cycleKana()">ア 片假名</button>
+      <a href="../../index.html">🏠 首頁</a>
+    </div>
   </div>
   <header>
     <div class="meta">📅 2027/03/01 ~ 03/07 ｜ JLPT N3 16 週通關計畫（W12）</div>
@@ -125,7 +164,10 @@
     </div>
 
     <div class="card">
-      <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
+      <div class="card-head-row">
+        <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
+        <button type="button" class="kana-pill" id="btnKanaCard" onclick="cycleKana()">ア 漢字標音：片假名</button>
+      </div>
       
         <div class="g-card">
           <div class="g-head">
@@ -162,7 +204,7 @@
           <div class="g-row"><strong>接續／要點：</strong>考場必考 1～2 題</div>
           <div class="g-row"><strong>繁中語感：</strong>尊敬語（對方做）：いらっしゃる／ご覧になる；謙讓語（自己做）：参る／拝見する</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_167a14f5578c1258.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">部長、こちらの資料をご覧になりましたか。</div>
+            <div class="jp"><ruby>部長<rt data-hira="ぶちょう">ブチョウ</rt></ruby>、こちらの<ruby>資料<rt data-hira="しりょう">シリョウ</rt></ruby>をご<ruby>覧<rt data-hira="らん">ラン</rt></ruby>になりましたか。</div>
             <div class="zh">部長，請問您看過這份資料了嗎？</div>
           </div>
         </div>
@@ -184,6 +226,32 @@
   const noteEl = document.getElementById("noteBox");
   noteEl.value = localStorage.getItem(STORAGE_KEY) || "";
   noteEl.addEventListener("input", () => localStorage.setItem(STORAGE_KEY, noteEl.value));
+
+  function toKata(s) {
+    return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  }
+  let kanaMode = localStorage.getItem("jlpt_kana_mode") || "kata";
+  function applyKanaMode() {
+    document.body.classList.toggle("hide-ruby", kanaMode === "off");
+    document.querySelectorAll("rt[data-hira]").forEach(rt => {
+      const h = rt.dataset.hira || "";
+      rt.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    const topBtn = document.getElementById("btnKanaTop");
+    const cardBtn = document.getElementById("btnKanaCard");
+    if (topBtn) {
+      topBtn.textContent = kanaMode === "kata" ? "ア 片假名" : (kanaMode === "hira" ? "あ 平假名" : "仮 隱藏假名");
+    }
+    if (cardBtn) {
+      cardBtn.textContent = kanaMode === "kata" ? "ア 漢字標音：片假名" : (kanaMode === "hira" ? "あ 漢字標音：平假名" : "仮 漢字標音：隱藏");
+    }
+  }
+  function cycleKana() {
+    kanaMode = kanaMode === "kata" ? "hira" : (kanaMode === "hira" ? "off" : "kata");
+    localStorage.setItem("jlpt_kana_mode", kanaMode);
+    applyKanaMode();
+  }
+  applyKanaMode();
 
   const wkAudio = document.getElementById("wkAudio");
   let activeBtn = null;

@@ -80,7 +80,7 @@
     width: 24px; height: 24px; border-radius: 999px;
     background: var(--primary); color: #fff; font-size: 12px; font-weight: 700;
   }
-  .g-pat { font-size: 16px; font-weight: 800; color: var(--primary); flex: 1; }
+  .g-pat { font-size: 16px; font-weight: 800; color: var(--primary); flex: 1; line-height: 2.05; }
   .btn-spk {
     border: 1px solid #cbd5e1; background: #fff; color: var(--primary);
     border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -88,12 +88,48 @@
   .btn-spk.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .g-row { font-size: 13px; line-height: 1.65; margin: 3px 0; color: #334155; }
   .g-ex {
-    margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+    margin-top: 8px; padding: 11px 13px; border-radius: 8px;
     background: #eef6ff; border-left: 3px solid var(--accent);
     cursor: pointer;
   }
-  .g-ex .jp { font-size: 15px; font-weight: 600; color: #0f172a; }
-  .g-ex .zh { font-size: 13px; color: #475569; margin-top: 2px; }
+  .g-ex .jp { font-size: 16px; font-weight: 600; color: #0f172a; line-height: 2.25; }
+  .g-ex .zh { font-size: 13px; color: #475569; margin-top: 4px; }
+  ruby rt {
+    font-size: 10.5px;
+    color: #2e75b6;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  body.hide-ruby rt { display: none; }
+  .kana-btn {
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .card-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .card-head-row h2 { margin: 0; }
+  .kana-pill {
+    border: 1px solid #cbd5e1;
+    background: #eef6ff;
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
   .tips { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.75; color: #334155; }
   .note-box {
     width: 100%; min-height: 90px; padding: 10px; border-radius: 10px;
@@ -104,7 +140,10 @@
 <body>
   <div id="jlpt-home-back-bar" class="top-back">
     <a href="../00_N3十六週課程總導覽.html">← 回 16 週導覽</a>
-    <a href="../../index.html">🏠 首頁</a>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="kana-btn" id="btnKanaTop" onclick="cycleKana()">ア 片假名</button>
+      <a href="../../index.html">🏠 首頁</a>
+    </div>
   </div>
   <header>
     <div class="meta">📅 2027/01/11 ~ 01/17 ｜ JLPT N3 16 週通關計畫（W05）</div>
@@ -125,7 +164,10 @@
     </div>
 
     <div class="card">
-      <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
+      <div class="card-head-row">
+        <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
+        <button type="button" class="kana-pill" id="btnKanaCard" onclick="cycleKana()">ア 漢字標音：片假名</button>
+      </div>
       
         <div class="g-card">
           <div class="g-head">
@@ -136,46 +178,46 @@
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形な／Ｎの）＋ わりに</div>
           <div class="g-row"><strong>繁中語感：</strong>以…的標準來看意外地…</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_1bdb1ac8942d1046.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">この店は値段が安いわりに、量が多い。</div>
+            <div class="jp">この<ruby>店<rt data-hira="みせ">ミセ</rt></ruby>は<ruby>値段<rt data-hira="ねだん">ネダン</rt></ruby>が<ruby>安<rt data-hira="やす">ヤス</rt></ruby>いわりに、<ruby>量<rt data-hira="りょう">リョウ</rt></ruby>が<ruby>多<rt data-hira="おお">オオ</rt></ruby>い。</div>
             <div class="zh">這家店以價錢便宜來說，份量意外地多。</div>
           </div>
         </div>
         <div class="g-card">
           <div class="g-head">
             <span class="g-badge">2</span>
-            <span class="g-pat">～に対して</span>
+            <span class="g-pat">～に<ruby>対<rt data-hira="たい">タイ</rt></ruby>して</span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_8a6fe30deec2284e.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>Ｎ／普通形＋の ＋ に対して</div>
           <div class="g-row"><strong>繁中語感：</strong>針對…（對象）；相對於…（對比）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_8a6fe30deec2284e.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">兄は静かなのに対して、弟はとても明るい。</div>
+            <div class="jp"><ruby>兄<rt data-hira="あに">アニ</rt></ruby>は<ruby>静<rt data-hira="しず">シズ</rt></ruby>かなのに<ruby>対<rt data-hira="たい">タイ</rt></ruby>して、<ruby>弟<rt data-hira="おとうと">オトウト</rt></ruby>はとても<ruby>明<rt data-hira="あか">アカ</rt></ruby>るい。</div>
             <div class="zh">相對於哥哥很安靜，弟弟非常開朗。</div>
           </div>
         </div>
         <div class="g-card">
           <div class="g-head">
             <span class="g-badge">3</span>
-            <span class="g-pat">～一方で</span>
+            <span class="g-pat">～<ruby>一方<rt data-hira="いっぽう">イッポウ</rt></ruby>で</span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_14e1b5bfe7fbd245.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形な／Ｎの）＋ 一方で</div>
           <div class="g-row"><strong>繁中語感：</strong>一方面…另一方面…（同時具有兩面或對比）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_14e1b5bfe7fbd245.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">仕事は忙しい一方で、やりがいも大きい。</div>
+            <div class="jp"><ruby>仕事<rt data-hira="しごと">シゴト</rt></ruby>は<ruby>忙<rt data-hira="いそが">イソガ</rt></ruby>しい<ruby>一方<rt data-hira="いっぽう">イッポウ</rt></ruby>で、やりがいも<ruby>大<rt data-hira="おお">オオ</rt></ruby>きい。</div>
             <div class="zh">工作雖然忙碌，但另一方面成就感也很大。</div>
           </div>
         </div>
         <div class="g-card">
           <div class="g-head">
             <span class="g-badge">4</span>
-            <span class="g-pat">～反面（はんめん）</span>
+            <span class="g-pat">～<ruby>反面<rt data-hira="はんめん">ハンメン</rt></ruby></span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_305db5e184fe5546.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形な／Ｎの）＋ 反面</div>
           <div class="g-row"><strong>繁中語感：</strong>一方面…但反過來說…（同件事的優缺兩面）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_305db5e184fe5546.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">スマホは便利な反面、目が疲れやすい。</div>
+            <div class="jp">スマホは<ruby>便利<rt data-hira="べんり">ベンリ</rt></ruby>な<ruby>反面<rt data-hira="はんめん">ハンメン</rt></ruby>、<ruby>目<rt data-hira="め">メ</rt></ruby>が<ruby>疲<rt data-hira="つか">ツカ</rt></ruby>れやすい。</div>
             <div class="zh">智慧型手機雖然方便，但反過來說眼睛容易累。</div>
           </div>
         </div>
@@ -188,7 +230,7 @@
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形／Ｎ直接接）＋ にもかかわらず</div>
           <div class="g-row"><strong>繁中語感：</strong>儘管…依然…（強烈書面逆接）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_6e1ddf338bc7b936.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">大雨にもかかわらず、大勢の人が集まった。</div>
+            <div class="jp"><ruby>大雨<rt data-hira="おおあめ">オオアメ</rt></ruby>にもかかわらず、<ruby>大勢<rt data-hira="おおぜい">オオゼイ</rt></ruby>の<ruby>人<rt data-hira="ひと">ヒト</rt></ruby>が<ruby>集<rt data-hira="あつ">アツ</rt></ruby>まった。</div>
             <div class="zh">儘管下大雨，還是聚集了很多人。</div>
           </div>
         </div>
@@ -201,7 +243,7 @@
           <div class="g-row"><strong>接續／要點：</strong>Ｎ ＋ にとって</div>
           <div class="g-row"><strong>繁中語感：</strong>對…（人／組織）而言（表主觀評價立場）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_26cf6e0197f3d8e2.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">私にとって、家族の健康が一番大切だ。</div>
+            <div class="jp"><ruby>私<rt data-hira="わたし">ワタシ</rt></ruby>にとって、<ruby>家族<rt data-hira="かぞく">カゾク</rt></ruby>の<ruby>健康<rt data-hira="けんこう">ケンコウ</rt></ruby>が<ruby>一番<rt data-hira="いちばん">イチバン</rt></ruby><ruby>大切<rt data-hira="たいせつ">タイセツ</rt></ruby>だ。</div>
             <div class="zh">對我而言，家人的健康最重要。</div>
           </div>
         </div>
@@ -223,6 +265,32 @@
   const noteEl = document.getElementById("noteBox");
   noteEl.value = localStorage.getItem(STORAGE_KEY) || "";
   noteEl.addEventListener("input", () => localStorage.setItem(STORAGE_KEY, noteEl.value));
+
+  function toKata(s) {
+    return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  }
+  let kanaMode = localStorage.getItem("jlpt_kana_mode") || "kata";
+  function applyKanaMode() {
+    document.body.classList.toggle("hide-ruby", kanaMode === "off");
+    document.querySelectorAll("rt[data-hira]").forEach(rt => {
+      const h = rt.dataset.hira || "";
+      rt.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    const topBtn = document.getElementById("btnKanaTop");
+    const cardBtn = document.getElementById("btnKanaCard");
+    if (topBtn) {
+      topBtn.textContent = kanaMode === "kata" ? "ア 片假名" : (kanaMode === "hira" ? "あ 平假名" : "仮 隱藏假名");
+    }
+    if (cardBtn) {
+      cardBtn.textContent = kanaMode === "kata" ? "ア 漢字標音：片假名" : (kanaMode === "hira" ? "あ 漢字標音：平假名" : "仮 漢字標音：隱藏");
+    }
+  }
+  function cycleKana() {
+    kanaMode = kanaMode === "kata" ? "hira" : (kanaMode === "hira" ? "off" : "kata");
+    localStorage.setItem("jlpt_kana_mode", kanaMode);
+    applyKanaMode();
+  }
+  applyKanaMode();
 
   const wkAudio = document.getElementById("wkAudio");
   let activeBtn = null;

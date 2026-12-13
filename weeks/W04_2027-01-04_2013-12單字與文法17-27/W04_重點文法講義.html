@@ -80,7 +80,7 @@
     width: 24px; height: 24px; border-radius: 999px;
     background: var(--primary); color: #fff; font-size: 12px; font-weight: 700;
   }
-  .g-pat { font-size: 16px; font-weight: 800; color: var(--primary); flex: 1; }
+  .g-pat { font-size: 16px; font-weight: 800; color: var(--primary); flex: 1; line-height: 2.05; }
   .btn-spk {
     border: 1px solid #cbd5e1; background: #fff; color: var(--primary);
     border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -88,12 +88,48 @@
   .btn-spk.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .g-row { font-size: 13px; line-height: 1.65; margin: 3px 0; color: #334155; }
   .g-ex {
-    margin-top: 8px; padding: 10px 12px; border-radius: 8px;
+    margin-top: 8px; padding: 11px 13px; border-radius: 8px;
     background: #eef6ff; border-left: 3px solid var(--accent);
     cursor: pointer;
   }
-  .g-ex .jp { font-size: 15px; font-weight: 600; color: #0f172a; }
-  .g-ex .zh { font-size: 13px; color: #475569; margin-top: 2px; }
+  .g-ex .jp { font-size: 16px; font-weight: 600; color: #0f172a; line-height: 2.25; }
+  .g-ex .zh { font-size: 13px; color: #475569; margin-top: 4px; }
+  ruby rt {
+    font-size: 10.5px;
+    color: #2e75b6;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  body.hide-ruby rt { display: none; }
+  .kana-btn {
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .card-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .card-head-row h2 { margin: 0; }
+  .kana-pill {
+    border: 1px solid #cbd5e1;
+    background: #eef6ff;
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
   .tips { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.75; color: #334155; }
   .note-box {
     width: 100%; min-height: 90px; padding: 10px; border-radius: 10px;
@@ -104,7 +140,10 @@
 <body>
   <div id="jlpt-home-back-bar" class="top-back">
     <a href="../00_N3十六週課程總導覽.html">← 回 16 週導覽</a>
-    <a href="../../index.html">🏠 首頁</a>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="kana-btn" id="btnKanaTop" onclick="cycleKana()">ア 片假名</button>
+      <a href="../../index.html">🏠 首頁</a>
+    </div>
   </div>
   <header>
     <div class="meta">📅 2027/01/04 ~ 01/10 ｜ JLPT N3 16 週通關計畫（W04）</div>
@@ -125,7 +164,10 @@
     </div>
 
     <div class="card">
-      <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
+      <div class="card-head-row">
+        <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
+        <button type="button" class="kana-pill" id="btnKanaCard" onclick="cycleKana()">ア 漢字標音：片假名</button>
+      </div>
       
         <div class="g-card">
           <div class="g-head">
@@ -136,7 +178,7 @@
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形な／Ｎである）＋ ことから</div>
           <div class="g-row"><strong>繁中語感：</strong>從…這件事來看／由此命名或推論</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_492b1839cff3291a.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">富士山が見えることから、この町は人気がある。</div>
+            <div class="jp"><ruby>富士山<rt data-hira="ふじさん">フジサン</rt></ruby>が<ruby>見<rt data-hira="み">ミ</rt></ruby>えることから、この<ruby>町<rt data-hira="まち">マチ</rt></ruby>は<ruby>人気<rt data-hira="にんき">ニンキ</rt></ruby>がある。</div>
             <div class="zh">因為看得到富士山，這個小鎮很受歡迎。</div>
           </div>
         </div>
@@ -149,7 +191,7 @@
           <div class="g-row"><strong>接續／要點：</strong>Ｖる／な形な／Ｎの ＋ あまり</div>
           <div class="g-row"><strong>繁中語感：</strong>因為過於…（導致極端或不好結果）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_e8e401422e62508f.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">緊張のあまり、名前を言い間違えてしまった。</div>
+            <div class="jp"><ruby>緊張<rt data-hira="きんちょう">キンチョウ</rt></ruby>のあまり、<ruby>名前<rt data-hira="なまえ">ナマエ</rt></ruby>を<ruby>言<rt data-hira="い">イ</rt></ruby>い<ruby>間違<rt data-hira="まちが">マチガ</rt></ruby>えてしまった。</div>
             <div class="zh">因為太緊張，不小心把名字講錯了。</div>
           </div>
         </div>
@@ -162,7 +204,7 @@
           <div class="g-row"><strong>接續／要點：</strong>Ｖない形去ない＋ずにはいられない（する→せずには）</div>
           <div class="g-row"><strong>繁中語感：</strong>忍不住…／情不自禁…</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_4270b198d15dee22.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">その話を聞いて、笑わずにはいられなかった。</div>
+            <div class="jp">その<ruby>話<rt data-hira="はなし">ハナシ</rt></ruby>を<ruby>聞<rt data-hira="き">キ</rt></ruby>いて、<ruby>笑<rt data-hira="わら">ワラ</rt></ruby>わずにはいられなかった。</div>
             <div class="zh">聽到那件事，忍不住笑了出來。</div>
           </div>
         </div>
@@ -175,7 +217,7 @@
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形な／Ｎの）＋ わけではない</div>
           <div class="g-row"><strong>繁中語感：</strong>並不是完全…（部分否定）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_4f31c57b3cb1dad4.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">高いからといって、必ずおいしいわけではない。</div>
+            <div class="jp"><ruby>高<rt data-hira="たか">タカ</rt></ruby>いからといって、<ruby>必<rt data-hira="かなら">カナラ</rt></ruby>ずおいしいわけではない。</div>
             <div class="zh">雖說貴，但也並不是一定好吃。</div>
           </div>
         </div>
@@ -188,7 +230,7 @@
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形な／Ｎの）＋ くせに</div>
           <div class="g-row"><strong>繁中語感：</strong>明明…卻…（強烈責備、看不起語氣）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_bf9bef8b98e2f8e4.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">自分も知らないくせに、偉そうに言う。</div>
+            <div class="jp"><ruby>自分<rt data-hira="じぶん">ジブン</rt></ruby>も<ruby>知<rt data-hira="し">シ</rt></ruby>らないくせに、<ruby>偉<rt data-hira="えら">エラ</rt></ruby>そうに<ruby>言<rt data-hira="い">イ</rt></ruby>う。</div>
             <div class="zh">自己明明也不懂，卻擺出一副了不起的樣子說。</div>
           </div>
         </div>
@@ -201,7 +243,7 @@
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形な／Ｎである）＋ ものの</div>
           <div class="g-row"><strong>繁中語感：</strong>雖然…但是…（書面語，承認前項但結果不如預期）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_7840c07ea5348119.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
-            <div class="jp">買ってはみたものの、一度も使っていない。</div>
+            <div class="jp"><ruby>買<rt data-hira="か">カ</rt></ruby>ってはみたものの、<ruby>一度<rt data-hira="いちど">イチド</rt></ruby>も<ruby>使<rt data-hira="つか">ツカ</rt></ruby>っていない。</div>
             <div class="zh">雖然試著買了，卻一次也沒用過。</div>
           </div>
         </div>
@@ -223,6 +265,32 @@
   const noteEl = document.getElementById("noteBox");
   noteEl.value = localStorage.getItem(STORAGE_KEY) || "";
   noteEl.addEventListener("input", () => localStorage.setItem(STORAGE_KEY, noteEl.value));
+
+  function toKata(s) {
+    return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  }
+  let kanaMode = localStorage.getItem("jlpt_kana_mode") || "kata";
+  function applyKanaMode() {
+    document.body.classList.toggle("hide-ruby", kanaMode === "off");
+    document.querySelectorAll("rt[data-hira]").forEach(rt => {
+      const h = rt.dataset.hira || "";
+      rt.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    const topBtn = document.getElementById("btnKanaTop");
+    const cardBtn = document.getElementById("btnKanaCard");
+    if (topBtn) {
+      topBtn.textContent = kanaMode === "kata" ? "ア 片假名" : (kanaMode === "hira" ? "あ 平假名" : "仮 隱藏假名");
+    }
+    if (cardBtn) {
+      cardBtn.textContent = kanaMode === "kata" ? "ア 漢字標音：片假名" : (kanaMode === "hira" ? "あ 漢字標音：平假名" : "仮 漢字標音：隱藏");
+    }
+  }
+  function cycleKana() {
+    kanaMode = kanaMode === "kata" ? "hira" : (kanaMode === "hira" ? "off" : "kata");
+    localStorage.setItem("jlpt_kana_mode", kanaMode);
+    applyKanaMode();
+  }
+  applyKanaMode();
 
   const wkAudio = document.getElementById("wkAudio");
   let activeBtn = null;
