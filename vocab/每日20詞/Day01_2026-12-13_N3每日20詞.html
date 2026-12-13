@@ -643,9 +643,8 @@
     curAudioBtn = btnEl || null;
     if (curAudioBtn) curAudioBtn.classList.add("playing");
     player.pause();
-    player.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64);
-    player.currentTime = 0;
-    player.onended = () => { if (curAudioBtn) curAudioBtn.classList.remove("playing"); };
+    player.setAttribute("playsinline", ""); player.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64); player.load();
+        player.onended = () => { if (curAudioBtn) curAudioBtn.classList.remove("playing"); };
     player.play();
   }
 

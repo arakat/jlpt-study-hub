@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <title>第 9 週：N3 文法 65～77（跨期補課無縫接軌！）</title>
 <style>
   :root {
@@ -14,7 +14,7 @@
     --muted: #64748b;
     --border: #e2e8f0;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -22,10 +22,27 @@
     color: var(--text);
     padding-bottom: 48px;
   }
+  .top-back {
+    background: #163a5a;
+    padding: 8px 14px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top-back a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
   header {
     background: linear-gradient(135deg, var(--primary), var(--accent));
     color: #fff;
-    padding: 20px 16px;
+    padding: 18px 16px;
   }
   header .meta { font-size: 12px; opacity: 0.9; margin-bottom: 4px; }
   header h1 { margin: 0; font-size: 19px; line-height: 1.4; }
@@ -66,13 +83,14 @@
   .g-pat { font-size: 16px; font-weight: 800; color: var(--primary); flex: 1; }
   .btn-spk {
     border: 1px solid #cbd5e1; background: #fff; color: var(--primary);
-    border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
-  .btn-spk.active { background: var(--primary); color: #fff; }
+  .btn-spk.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .g-row { font-size: 13px; line-height: 1.65; margin: 3px 0; color: #334155; }
   .g-ex {
-    margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+    margin-top: 8px; padding: 10px 12px; border-radius: 8px;
     background: #eef6ff; border-left: 3px solid var(--accent);
+    cursor: pointer;
   }
   .g-ex .jp { font-size: 15px; font-weight: 600; color: #0f172a; }
   .g-ex .zh { font-size: 13px; color: #475569; margin-top: 2px; }
@@ -84,11 +102,16 @@
 </style>
 </head>
 <body>
-<div id="jlpt-home-back-bar" style="background:#163a5a;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;"><a href="../00_N3十六週課程總導覽.html" style="color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,0.18);padding:5px 12px;border-radius:999px;">← 回學習首頁</a><span style="color:rgba(255,255,255,0.8);font-size:11px;">JLPT 每日學習站</span></div>
+  <div id="jlpt-home-back-bar" class="top-back">
+    <a href="../00_N3十六週課程總導覽.html">← 回 16 週導覽</a>
+    <a href="../../index.html">🏠 首頁</a>
+  </div>
   <header>
     <div class="meta">📅 2027/02/08 ~ 02/14 ｜ JLPT N3 16 週通關計畫（W09）</div>
     <h1>第 9 週：N3 文法 65～77（跨期補課無縫接軌！）</h1>
   </header>
+
+  <audio id="wkAudio" preload="none" playsinline></audio>
 
   <div class="container">
     <div class="card">
@@ -102,17 +125,17 @@
     </div>
 
     <div class="card">
-      <h2>📚 本週核心文法與解題重點提煉（點 🔊 可朗讀例句）</h2>
+      <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
       
         <div class="g-card">
           <div class="g-head">
             <span class="g-badge">1</span>
             <span class="g-pat">～らしい（傳聞／典型特徵）</span>
-            <button type="button" class="btn-spk" onclick="speakJp('天気予報によると、明日は雪になるらしい。', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_4a8a92d5a05f2b2e.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>普通形（な形／Ｎ直接接）＋ らしい</div>
           <div class="g-row"><strong>繁中語感：</strong>聽說好像…（客觀依據）；很有…的樣子</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_4a8a92d5a05f2b2e.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">天気予報によると、明日は雪になるらしい。</div>
             <div class="zh">根據氣象預報，明天好像會下雪。</div>
           </div>
@@ -121,11 +144,11 @@
           <div class="g-head">
             <span class="g-badge">2</span>
             <span class="g-pat">～ようだ／～みたいだ</span>
-            <button type="button" class="btn-spk" onclick="speakJp('外はだいぶ冷え込んでいるようだ。', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_4ab53761de246b8f.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>ようだ：な形な／Ｎの；みたいだ：直接接</div>
           <div class="g-row"><strong>繁中語感：</strong>好像…（主觀五官判斷）；像…一樣（比喻）</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_4ab53761de246b8f.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">外はだいぶ冷え込んでいるようだ。</div>
             <div class="zh">外面好像變冷很多。</div>
           </div>
@@ -134,11 +157,11 @@
           <div class="g-head">
             <span class="g-badge">3</span>
             <span class="g-pat">～ということだ</span>
-            <button type="button" class="btn-spk" onclick="speakJp('来週の会議はオンラインで行うということだ。', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_a416cca482045e1a.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>普通形 ＋ ということだ</div>
           <div class="g-row"><strong>繁中語感：</strong>聽說…（正式傳聞）；也就是說…</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_a416cca482045e1a.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">来週の会議はオンラインで行うということだ。</div>
             <div class="zh">聽說下週的會議將改為線上舉行。</div>
           </div>
@@ -147,11 +170,11 @@
           <div class="g-head">
             <span class="g-badge">4</span>
             <span class="g-pat">～と言われている</span>
-            <button type="button" class="btn-spk" onclick="speakJp('適度な運動は健康にいいと言われている。', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_1561e1b59cb16cba.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>普通形 ＋ と言われている</div>
           <div class="g-row"><strong>繁中語感：</strong>一般認為／據說…（社會普遍說法）</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_1561e1b59cb16cba.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">適度な運動は健康にいいと言われている。</div>
             <div class="zh">一般認為適度運動對健康有益。</div>
           </div>
@@ -160,11 +183,11 @@
           <div class="g-head">
             <span class="g-badge">5</span>
             <span class="g-pat">～べきだ</span>
-            <button type="button" class="btn-spk" onclick="speakJp('決めたルールはきちんと守るべきだ。', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_bd06c8a5623e5633.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>Ｖる ＋ べきだ（する→すべき／するべき）</div>
           <div class="g-row"><strong>繁中語感：</strong>應該…（社會義務、常識建議）</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_bd06c8a5623e5633.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">決めたルールはきちんと守るべきだ。</div>
             <div class="zh">訂好的規則應該確實遵守。</div>
           </div>
@@ -173,11 +196,11 @@
           <div class="g-head">
             <span class="g-badge">6</span>
             <span class="g-pat">～ことはない</span>
-            <button type="button" class="btn-spk" onclick="speakJp('そんなに気にする必要はない、心配することはないよ。', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_9b5dc261aca186f9.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>Ｖる ＋ ことはない</div>
           <div class="g-row"><strong>繁中語感：</strong>沒必要…（安慰或勸告對方不用擔心）</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_9b5dc261aca186f9.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">そんなに気にする必要はない、心配することはないよ。</div>
             <div class="zh">沒必要那麼在意，不用擔心喔。</div>
           </div>
@@ -201,16 +224,43 @@
   noteEl.value = localStorage.getItem(STORAGE_KEY) || "";
   noteEl.addEventListener("input", () => localStorage.setItem(STORAGE_KEY, noteEl.value));
 
-  function speakJp(text, btn) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP";
-    u.rate = 0.92;
-    document.querySelectorAll(".btn-spk").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    u.onend = () => btn.classList.remove("active");
-    window.speechSynthesis.speak(u);
+  const wkAudio = document.getElementById("wkAudio");
+  let activeBtn = null;
+
+  function playClip(url, btn) {
+    if (activeBtn) {
+      activeBtn.classList.remove("active");
+      activeBtn.textContent = "🔊 唸例句";
+    }
+    activeBtn = btn;
+    if (activeBtn) {
+      activeBtn.classList.add("active");
+      activeBtn.textContent = "🔈 播放中";
+    }
+    wkAudio.pause();
+    wkAudio.src = url;
+    wkAudio.load();
+    wkAudio.onended = () => {
+      if (activeBtn) {
+        activeBtn.classList.remove("active");
+        activeBtn.textContent = "🔊 唸例句";
+      }
+    };
+    wkAudio.onerror = () => {
+      if (activeBtn) {
+        activeBtn.classList.remove("active");
+        activeBtn.textContent = "🔊 重試";
+      }
+    };
+    const p = wkAudio.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        if (activeBtn) {
+          activeBtn.classList.remove("active");
+          activeBtn.textContent = "🔊 再點一次";
+        }
+      });
+    }
   }
 </script>
 </body>

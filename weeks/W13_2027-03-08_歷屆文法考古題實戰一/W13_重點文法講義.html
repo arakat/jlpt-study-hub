@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <title>第 13 週：文法考古題實戰①（2012 真題 ＋ 文法後半排序題）</title>
 <style>
   :root {
@@ -14,7 +14,7 @@
     --muted: #64748b;
     --border: #e2e8f0;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -22,10 +22,27 @@
     color: var(--text);
     padding-bottom: 48px;
   }
+  .top-back {
+    background: #163a5a;
+    padding: 8px 14px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top-back a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.18);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
   header {
     background: linear-gradient(135deg, var(--primary), var(--accent));
     color: #fff;
-    padding: 20px 16px;
+    padding: 18px 16px;
   }
   header .meta { font-size: 12px; opacity: 0.9; margin-bottom: 4px; }
   header h1 { margin: 0; font-size: 19px; line-height: 1.4; }
@@ -66,13 +83,14 @@
   .g-pat { font-size: 16px; font-weight: 800; color: var(--primary); flex: 1; }
   .btn-spk {
     border: 1px solid #cbd5e1; background: #fff; color: var(--primary);
-    border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
-  .btn-spk.active { background: var(--primary); color: #fff; }
+  .btn-spk.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .g-row { font-size: 13px; line-height: 1.65; margin: 3px 0; color: #334155; }
   .g-ex {
-    margin-top: 8px; padding: 9px 12px; border-radius: 8px;
+    margin-top: 8px; padding: 10px 12px; border-radius: 8px;
     background: #eef6ff; border-left: 3px solid var(--accent);
+    cursor: pointer;
   }
   .g-ex .jp { font-size: 15px; font-weight: 600; color: #0f172a; }
   .g-ex .zh { font-size: 13px; color: #475569; margin-top: 2px; }
@@ -84,11 +102,16 @@
 </style>
 </head>
 <body>
-<div id="jlpt-home-back-bar" style="background:#163a5a;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;"><a href="../00_N3十六週課程總導覽.html" style="color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,0.18);padding:5px 12px;border-radius:999px;">← 回學習首頁</a><span style="color:rgba(255,255,255,0.8);font-size:11px;">JLPT 每日學習站</span></div>
+  <div id="jlpt-home-back-bar" class="top-back">
+    <a href="../00_N3十六週課程總導覽.html">← 回 16 週導覽</a>
+    <a href="../../index.html">🏠 首頁</a>
+  </div>
   <header>
     <div class="meta">📅 2027/03/08 ~ 03/14 ｜ JLPT N3 16 週通關計畫（W13）</div>
     <h1>第 13 週：文法考古題實戰①（2012 真題 ＋ 文法後半排序題）</h1>
   </header>
+
+  <audio id="wkAudio" preload="none" playsinline></audio>
 
   <div class="container">
     <div class="card">
@@ -102,17 +125,17 @@
     </div>
 
     <div class="card">
-      <h2>📚 本週核心文法與解題重點提煉（點 🔊 可朗讀例句）</h2>
+      <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
       
         <div class="g-card">
           <div class="g-head">
             <span class="g-badge">1</span>
             <span class="g-pat">★ 排序題（組句）3 步驟秒殺法</span>
-            <button type="button" class="btn-spk" onclick="speakJp('例：名詞修飾前常接「の／連體形」，句尾常接「こと／はず／べき」。', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_e7aeed7a0effb8ac.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>Step 1 找頭尾</div>
           <div class="g-row"><strong>繁中語感：</strong>先看空格「前面一個字」和「後面一個字」的詞性接續，直接鎖定第 1 格與第 4 格！</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_e7aeed7a0effb8ac.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">例：名詞修飾前常接「の／連體形」，句尾常接「こと／はず／べき」。</div>
             <div class="zh">鎖住頭尾就先刪掉一半排列組合。</div>
           </div>
@@ -121,11 +144,11 @@
           <div class="g-head">
             <span class="g-badge">2</span>
             <span class="g-pat">★ 排序題 Step 2 找固定搭檔</span>
-            <button type="button" class="btn-spk" onclick="speakJp('例：「いくら」一定配「ても」，「決して」一定配否定！', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_87255e4fb018ef60.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>成對句型捆綁</div>
           <div class="g-row"><strong>繁中語感：</strong>把 4 個選項裡一定連在一起的兩個塊先綁成一組（如：いくら＋～ても、～だけでなく＋～も）</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_87255e4fb018ef60.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">例：「いくら」一定配「ても」，「決して」一定配否定！</div>
             <div class="zh">綁成一組後 4 選變 3 選超簡單。</div>
           </div>
@@ -134,11 +157,11 @@
           <div class="g-head">
             <span class="g-badge">3</span>
             <span class="g-pat">★ 排序題 Step 3 唸一遍驗順口</span>
-            <button type="button" class="btn-spk" onclick="speakJp('確認無誤再看哪個選項落在 ★ 號位置！', this)">🔊 唸例句</button>
+            <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_91420a8ccf40c7e0.m4a', this)">🔊 唸例句</button>
           </div>
           <div class="g-row"><strong>接續／要點：</strong>語感驗算</div>
           <div class="g-row"><strong>繁中語感：</strong>填完後整句默唸一遍，確認主詞「は／が」與動詞「を／に」格助詞有沒有漏或重複。</div>
-          <div class="g-ex">
+          <div class="g-ex" onclick="playClip('../../audio/wk_91420a8ccf40c7e0.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">確認無誤再看哪個選項落在 ★ 號位置！</div>
             <div class="zh">切記答題卡要填「★ 號」的數字，不是第 1 格！</div>
           </div>
@@ -162,16 +185,43 @@
   noteEl.value = localStorage.getItem(STORAGE_KEY) || "";
   noteEl.addEventListener("input", () => localStorage.setItem(STORAGE_KEY, noteEl.value));
 
-  function speakJp(text, btn) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ja-JP";
-    u.rate = 0.92;
-    document.querySelectorAll(".btn-spk").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    u.onend = () => btn.classList.remove("active");
-    window.speechSynthesis.speak(u);
+  const wkAudio = document.getElementById("wkAudio");
+  let activeBtn = null;
+
+  function playClip(url, btn) {
+    if (activeBtn) {
+      activeBtn.classList.remove("active");
+      activeBtn.textContent = "🔊 唸例句";
+    }
+    activeBtn = btn;
+    if (activeBtn) {
+      activeBtn.classList.add("active");
+      activeBtn.textContent = "🔈 播放中";
+    }
+    wkAudio.pause();
+    wkAudio.src = url;
+    wkAudio.load();
+    wkAudio.onended = () => {
+      if (activeBtn) {
+        activeBtn.classList.remove("active");
+        activeBtn.textContent = "🔊 唸例句";
+      }
+    };
+    wkAudio.onerror = () => {
+      if (activeBtn) {
+        activeBtn.classList.remove("active");
+        activeBtn.textContent = "🔊 重試";
+      }
+    };
+    const p = wkAudio.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        if (activeBtn) {
+          activeBtn.classList.remove("active");
+          activeBtn.textContent = "🔊 再點一次";
+        }
+      });
+    }
   }
 </script>
 </body>

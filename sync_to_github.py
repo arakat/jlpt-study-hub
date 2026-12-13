@@ -90,14 +90,16 @@ def optimize_nhk_html(raw_html: str, rel_audio_prefix: str, rel_home: str) -> st
                 data_obj["vocabAudio"] = urls
                 new_json = json.dumps(data_obj, ensure_ascii=False)
                 out = out[: m_data.start(1)] + new_json + out[m_data.end(1) :]
-                # 將前端播放程式碼從 data URI 改為直接播 URL
+                # 將前端播放程式碼從 data URI 改為直接播 URL（修正 iOS Safari currentTime=0 報錯）
                 out = out.replace(
                     'vocabPlayer.src = "data:audio/mp4;base64," + b64;',
-                    'vocabPlayer.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64);',
-                )
+                    'vocabPlayer.setAttribute("playsinline", ""); vocabPlayer.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64); vocabPlayer.load();',
+                ).replace("vocabPlayer.currentTime = 0;\n", "")
         except Exception:
             pass
 
+    # 主音檔 <audio> 也補上 playsinline 確保 iPhone 內嵌直播
+    out = out.replace('<audio id="audio" preload="none"', '<audio id="audio" preload="none" playsinline')
     return inject_home_bar(out, rel_home)
 
 
@@ -119,11 +121,13 @@ def optimize_vocab_html(raw_html: str, rel_audio_prefix: str, rel_home: str) -> 
             out = out[: m_audio.start(1)] + new_json + out[m_audio.end(1) :]
             out = out.replace(
                 'player.src = "data:audio/mp4;base64," + b64;',
-                'player.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64);',
-            )
+                'player.setAttribute("playsinline", ""); player.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64); player.load();',
+            ).replace("player.currentTime = 0;\n", "")
         except Exception:
             pass
 
+    # 主音檔 <audio> 也補上 playsinline 確保 iPhone 內嵌直播
+    out = out.replace('<audio id="audio" preload="none"', '<audio id="audio" preload="none" playsinline')
     return inject_home_bar(out, rel_home)
 
 
