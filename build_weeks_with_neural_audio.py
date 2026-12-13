@@ -110,6 +110,63 @@ JP_RUBY = {
     "例：もう宿題やっちゃった？ → うん、さっき終わったよ。": "例：もう[宿題|しゅくだい]やっちゃった？ → うん、さっき[終|お]わったよ。",
 }
 
+# 把「Ｖる／Ｖている／Ｎの」等教科書縮寫全面改為一看就懂的繁體中文白話＋具體示範
+CONN_PLAIN = {
+    "Ｖる／Ｖている／Ｖない／い形／な形な／Ｎの ＋ うちに": "動詞原形（[忘|わす]れる）／進行形（[食|た]べている）／否定形（[忘|わす]れない）／い形容詞（[温|あたた]かい）／な形容詞＋な（[元気|げんき]な）／名詞＋の（[学生|がくせい]の）＋ うちに",
+    "Ｖている／Ｎの ＋ 間に": "動詞進行・狀態形（〜ている，例：[寝|ね]ている）／名詞＋の（例：[留守|るす]の）＋ [間|あいだ]に",
+    "Ｖている／Ｎの ＋ 最中に": "動詞進行形（〜ている，例：[話|はな]している）／名詞＋の（例：[会議|かいぎ]の）＋ [最中|さいちゅう]に",
+    "Ｖた＋ばかり（剛…）／Ｖる＋ばかりだ（只會越來越…）": "動詞過去形（〜た，例：[来|き]た）＋ばかり＝「剛做完…」｜動詞原形（例：[増|ふ]える）＋ばかりだ＝「只會越來越…」",
+    "Ｖた ＋ ところ": "動詞過去形（〜た，例：[聞|き]いた・[着|つ]いた）＋ ところ",
+    "Ｖて／Ｎ ＋ 以来": "動詞て形（〜て，例：[卒業|そつぎょう]して）／名詞（例：[去年|きょねん]）＋ [以来|いらい]",
+    "Ｖる／Ｎの ＋ たびに": "動詞原形（例：[見|み]る・[会|あ]う）／名詞＋の（例：[旅行|りょこう]の）＋ たびに",
+    "Ｖる／Ｖた／Ｎの ＋ ついでに": "動詞原形（例：[行|い]く）／動詞過去形（例：[行|い]った）／名詞＋の（例：[散歩|さんぽ]の）＋ ついでに",
+    "Ｖた ＋ かと思うと": "動詞過去形（〜た，例：[晴|は]れた・[着|つ]いた）＋ かと[思|おも]うと",
+    "Ｖて ＋ からでないと（＋否定）": "動詞て形（〜て，例：[考|かんが]えて）＋ からでないと（後面一定接否定句）",
+    "普通形（な形な／Ｎの）＋ おかげで": "動詞・い形容詞常體（原形／過去形／否定形）／な形容詞＋な／名詞＋の ＋ おかげで",
+    "普通形（な形な／Ｎの）＋ せいで": "動詞・い形容詞常體（原形／過去形／否定形）／な形容詞＋な／名詞＋の ＋ せいで",
+    "普通形（な形な／Ｎの）＋ ために": "動詞・い形容詞常體／な形容詞＋な／名詞＋の ＋ ために（表原因時常省「に」）",
+    "Ｎ ＋ によって": "名詞（例：[人|ひと]・[台風|たいふう]）＋ によって",
+    "普通形（な形な／Ｎである）＋ ことから": "動詞・い形容詞常體／な形容詞＋な／名詞＋である ＋ ことから",
+    "Ｖる／な形な／Ｎの ＋ あまり": "動詞原形（例：[喜|よろこ]ぶ）／な形容詞＋な／名詞＋の（例：[緊張|きんちょう]の）＋ あまり",
+    "Ｖない形去ない＋ずにはいられない（する→せずには）": "動詞否定形去掉「ない」（例：[笑|わら]わない→[笑|わら]わ）＋ ずにはいられない（例外：する→せずにはいられない）",
+    "普通形（な形な／Ｎの）＋ わけではない": "動詞・い形容詞常體／な形容詞＋な／名詞＋の ＋ わけではない",
+    "普通形（な形な／Ｎの）＋ くせに": "動詞・い形容詞常體／な形容詞＋な／名詞＋の ＋ くせに",
+    "普通形（な形な／Ｎである）＋ ものの": "動詞・い形容詞常體／な形容詞＋な／名詞＋である ＋ ものの",
+    "普通形（な形な／Ｎの）＋ わりに": "動詞・い形容詞常體（例：[安|やす]い）／な形容詞＋な／名詞＋の ＋ わりに",
+    "Ｎ／普通形＋の ＋ に対して": "名詞（例：[質問|しつもん]）／動詞・形容詞常體＋の（例：[静|しず]かなの）＋ に[対|たい]して",
+    "普通形（な形な／Ｎの）＋ 一方で": "動詞・い形容詞常體／な形容詞＋な／名詞＋の ＋ [一方|いっぽう]で",
+    "普通形（な形な／Ｎの）＋ 反面": "動詞・い形容詞常體／な形容詞＋な（例：[便利|べんり]な）／名詞＋の ＋ [反面|はんめん]",
+    "普通形（な形／Ｎ直接接）＋ にもかかわらず": "動詞・い形容詞常體／な形容詞（不加だ）／名詞直接接（例：[大雨|おおあめ]）＋ にもかかわらず",
+    "Ｎ ＋ にとって": "名詞（人或組織，例：[私|わたし]・[学生|がくせい]）＋ にとって",
+    "Ｎ ＋ に関して": "名詞（例：この[件|けん]）＋ に[関|かん]して",
+    "Ｎ ＋ として": "名詞（身分・立場，例：[留学生|りゅうがくせい]）＋ として",
+    "Ｎ ＋ において": "名詞（地點・時代・領域，例：[大阪|おおさか]）＋ において",
+    "Ｎ ＋ を通じて": "名詞（媒介或一段時間，例：ニュース・[一年|いちねん]）＋ を[通|つう]じて",
+    "Ｎ ＋ をはじめ": "名詞（代表例子，例：[社長|しゃちょう]）＋ をはじめ",
+    "Ｎ ＋ に限らず": "名詞（例：[子供|こども]）＋ に[限|かぎ]らず",
+    "Ｎ ＋ をもとに": "名詞（素材・依據，例：[実話|じつわ]）＋ をもとに",
+    "Ｎ ＋ に沿って": "名詞（方針・手冊・路線，例：マニュアル）＋ に[沿|そ]って",
+    "Ｖる／Ｎ ＋ に従って": "動詞原形（例：[年|とし]をとる）／名詞（例：[指示|しじ]）＋ に[従|したが]って",
+    "Ｖる／Ｎ ＋ につれて": "動詞原形（例：[深|ふか]まる）／名詞（例：[成長|せいちょう]）＋ につれて",
+    "普通形（な形な／Ｎの）＋ はずだ": "動詞・い形容詞常體（例：[届|とど]く）／な形容詞＋な／名詞＋の ＋ はずだ",
+    "普通形（な形／Ｎ直接接）＋ に違いない": "動詞・い形容詞常體／な形容詞（不加だ）／名詞直接接（例：おいしい[店|みせ]）＋ に[違|ちが]いない",
+    "普通形（な形／Ｎ直接接）＋ らしい": "動詞・い形容詞常體／な形容詞（不加だ）／名詞直接接 ＋ らしい",
+    "ようだ：な形な／Ｎの；みたいだ：直接接": "ようだ：動詞常體／な形容詞＋な／名詞＋の ｜ みたいだ：動詞常體／な形容詞・名詞直接接",
+    "普通形 ＋ ということだ": "動詞・形容詞・名詞常體（不加です・ます）＋ ということだ",
+    "普通形 ＋ と言われている": "動詞・形容詞・名詞常體 ＋ と[言|い]われている",
+    "Ｖる ＋ べきだ（する→すべき／するべき）": "動詞原形（例：[守|まも]る）＋ べきだ（例外：する → すべき 或 するべき）",
+    "Ｖる ＋ ことはない": "動詞原形（例：[心配|しんぱい]する）＋ ことはない",
+    "Ｖる ＋ しかない": "動詞原形（例：[帰|かえ]る）＋ しかない",
+    "い形く／な形・Ｖて ＋ たまらない": "い形容詞去「い」改「くて」（例：[嬉|うれ]しくて）／な形容詞＋「で」／動詞て形（例：[気|き]になって）＋ たまらない",
+    "い形く／な形・Ｖて ＋ しょうがない": "い形容詞去「い」改「くて」（例：[寂|さび]しくて）／な形容詞＋「で」／動詞て形 ＋ しょうがない",
+    "普通形（な形な／Ｎ）＋ ばかりでなく": "動詞・い形容詞常體／な形容詞＋な／名詞直接接（例：[英語|えいご]）＋ ばかりでなく",
+    "Ｖます去ます ＋ っぱなし": "動詞ます形去掉「ます」（例：つけます→つけ）＋ っぱなし",
+}
+
+MEANING_PLAIN = {
+    "Ｖます去ます＋そうだ（快要…）；普通形＋そうだ（聽說…）": "動詞ます形去「ます」＋そうだ（看起來快要…）；動詞常體＋そうだ（聽說…）",
+}
+
 
 def hira_to_kata(s: str) -> str:
     return "".join(chr(ord(c) + 0x60) if "\u3041" <= c <= "\u3096" else c for c in s)
@@ -206,6 +263,8 @@ def render_week_html_with_audio(w: dict, audio_lookup: dict) -> str:
         fname = audio_lookup[jp]
         audio_url = f"../../audio/{fname}"
         pat_html = render_ruby_markup(PAT_RUBY.get(pat, pat))
+        conn_html = render_ruby_markup(CONN_PLAIN.get(conn, conn))
+        meaning_html = render_ruby_markup(MEANING_PLAIN.get(meaning, meaning))
         jp_html = render_ruby_markup(JP_RUBY.get(jp, jp))
         grammar_cards.append(f"""
         <div class="g-card">
@@ -214,8 +273,8 @@ def render_week_html_with_audio(w: dict, audio_lookup: dict) -> str:
             <span class="g-pat">{pat_html}</span>
             <button type="button" class="btn-spk" onclick="playClip('{audio_url}', this)">🔊 唸例句</button>
           </div>
-          <div class="g-row"><strong>接續／要點：</strong>{html_lib.escape(conn)}</div>
-          <div class="g-row"><strong>繁中語感：</strong>{html_lib.escape(meaning)}</div>
+          <div class="g-row"><strong>接續方式：</strong>{conn_html}</div>
+          <div class="g-row"><strong>繁中語感：</strong>{meaning_html}</div>
           <div class="g-ex" onclick="playClip('{audio_url}', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">{jp_html}</div>
             <div class="zh">{html_lib.escape(zh)}</div>
@@ -312,7 +371,37 @@ def render_week_html_with_audio(w: dict, audio_lookup: dict) -> str:
     border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
   }}
   .btn-spk.active {{ background: var(--primary); color: #fff; border-color: var(--primary); }}
-  .g-row {{ font-size: 13px; line-height: 1.65; margin: 3px 0; color: #334155; }}
+  .g-row {{ font-size: 13.5px; line-height: 1.9; margin: 4px 0; color: #334155; }}
+  .conn-guide {{
+    margin: 0 0 14px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #334155;
+  }}
+  .conn-guide summary {{
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+  }}
+  .conn-guide summary::-webkit-details-marker {{ display: none; }}
+  .conn-tbl {{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.85;
+  }}
+  .conn-tbl th, .conn-tbl td {{
+    padding: 6px 6px;
+    border-bottom: 1px dashed #cbd5e1;
+    text-align: left;
+    vertical-align: top;
+  }}
+  .conn-tbl th {{ color: var(--primary); background: #eef6ff; }}
   .g-ex {{
     margin-top: 8px; padding: 11px 13px; border-radius: 8px;
     background: #eef6ff; border-left: 3px solid var(--accent);
@@ -394,6 +483,23 @@ def render_week_html_with_audio(w: dict, audio_lookup: dict) -> str:
         <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
         <button type="button" class="kana-pill" id="btnKanaCard" onclick="cycleKana()">ア 漢字標音：片假名</button>
       </div>
+      <details class="conn-guide">
+        <summary>❓ 接續怎麼變化？點我看 10 秒白話速查表（附日文實例）▾</summary>
+        <table class="conn-tbl">
+          <thead><tr><th>說法</th><th>白話意思</th><th>實例示範</th></tr></thead>
+          <tbody>
+            <tr><td><strong>動詞原形</strong><br/>（舊寫法 Vる）</td><td>字典上的基本形</td><td>{render_ruby_markup("[食|た]べる、[行|い]く、[忘|わす]れる")}</td></tr>
+            <tr><td><strong>動詞進行／狀態形</strong><br/>（舊寫法 Vている）</td><td>正在做／維持某狀態</td><td>{render_ruby_markup("[食|た]べている、[住|す]んでいる")}</td></tr>
+            <tr><td><strong>動詞否定形</strong><br/>（舊寫法 Vない）</td><td>「不…」的常體</td><td>{render_ruby_markup("[食|た]べない、[忘|わす]れない")}</td></tr>
+            <tr><td><strong>動詞過去形</strong><br/>（舊寫法 Vた）</td><td>「…過／已經…」</td><td>{render_ruby_markup("[食|た]べた、[来|き]た、[聞|き]いた")}</td></tr>
+            <tr><td><strong>動詞て形</strong><br/>（舊寫法 Vて）</td><td>連接動作用的「て形」</td><td>{render_ruby_markup("[考|かんが]えて、[卒業|そつぎょう]して")}</td></tr>
+            <tr><td><strong>ます形去「ます」</strong></td><td>禮貌形去掉尾巴「ます」</td><td>{render_ruby_markup("[降|ふ]ります → [降|ふ]り、つけます → つけ")}</td></tr>
+            <tr><td><strong>普通形（常體）</strong></td><td>不用 です／ます 的簡體（含原形・過去・否定）</td><td>{render_ruby_markup("[食|た]べる・[食|た]べた・[高|たか]い・[静|しず]かだ")}</td></tr>
+            <tr><td><strong>い形容詞／な形容詞</strong></td><td>「い」結尾 ／ 接名詞要加「な」</td><td>{render_ruby_markup("[高|たか]い・[温|あたた]かい ／ [静|しず]かな・[便利|べんり]な")}</td></tr>
+            <tr><td><strong>名詞＋の</strong></td><td>名詞後面加「の」再接文法</td><td>{render_ruby_markup("[会議|かいぎ]の、[留守|るす]の、[緊張|きんちょう]の")}</td></tr>
+          </tbody>
+        </table>
+      </details>
       {"".join(grammar_cards)}
     </div>
 

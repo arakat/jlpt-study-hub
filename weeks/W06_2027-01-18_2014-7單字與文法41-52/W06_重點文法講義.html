@@ -86,7 +86,37 @@
     border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .btn-spk.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .g-row { font-size: 13px; line-height: 1.65; margin: 3px 0; color: #334155; }
+  .g-row { font-size: 13.5px; line-height: 1.9; margin: 4px 0; color: #334155; }
+  .conn-guide {
+    margin: 0 0 14px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    color: #334155;
+  }
+  .conn-guide summary {
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+  }
+  .conn-guide summary::-webkit-details-marker { display: none; }
+  .conn-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.85;
+  }
+  .conn-tbl th, .conn-tbl td {
+    padding: 6px 6px;
+    border-bottom: 1px dashed #cbd5e1;
+    text-align: left;
+    vertical-align: top;
+  }
+  .conn-tbl th { color: var(--primary); background: #eef6ff; }
   .g-ex {
     margin-top: 8px; padding: 11px 13px; border-radius: 8px;
     background: #eef6ff; border-left: 3px solid var(--accent);
@@ -168,6 +198,23 @@
         <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
         <button type="button" class="kana-pill" id="btnKanaCard" onclick="cycleKana()">ア 漢字標音：片假名</button>
       </div>
+      <details class="conn-guide">
+        <summary>❓ 接續怎麼變化？點我看 10 秒白話速查表（附日文實例）▾</summary>
+        <table class="conn-tbl">
+          <thead><tr><th>說法</th><th>白話意思</th><th>實例示範</th></tr></thead>
+          <tbody>
+            <tr><td><strong>動詞原形</strong><br/>（舊寫法 Vる）</td><td>字典上的基本形</td><td><ruby>食<rt data-hira="た">タ</rt></ruby>べる、<ruby>行<rt data-hira="い">イ</rt></ruby>く、<ruby>忘<rt data-hira="わす">ワス</rt></ruby>れる</td></tr>
+            <tr><td><strong>動詞進行／狀態形</strong><br/>（舊寫法 Vている）</td><td>正在做／維持某狀態</td><td><ruby>食<rt data-hira="た">タ</rt></ruby>べている、<ruby>住<rt data-hira="す">ス</rt></ruby>んでいる</td></tr>
+            <tr><td><strong>動詞否定形</strong><br/>（舊寫法 Vない）</td><td>「不…」的常體</td><td><ruby>食<rt data-hira="た">タ</rt></ruby>べない、<ruby>忘<rt data-hira="わす">ワス</rt></ruby>れない</td></tr>
+            <tr><td><strong>動詞過去形</strong><br/>（舊寫法 Vた）</td><td>「…過／已經…」</td><td><ruby>食<rt data-hira="た">タ</rt></ruby>べた、<ruby>来<rt data-hira="き">キ</rt></ruby>た、<ruby>聞<rt data-hira="き">キ</rt></ruby>いた</td></tr>
+            <tr><td><strong>動詞て形</strong><br/>（舊寫法 Vて）</td><td>連接動作用的「て形」</td><td><ruby>考<rt data-hira="かんが">カンガ</rt></ruby>えて、<ruby>卒業<rt data-hira="そつぎょう">ソツギョウ</rt></ruby>して</td></tr>
+            <tr><td><strong>ます形去「ます」</strong></td><td>禮貌形去掉尾巴「ます」</td><td><ruby>降<rt data-hira="ふ">フ</rt></ruby>ります → <ruby>降<rt data-hira="ふ">フ</rt></ruby>り、つけます → つけ</td></tr>
+            <tr><td><strong>普通形（常體）</strong></td><td>不用 です／ます 的簡體（含原形・過去・否定）</td><td><ruby>食<rt data-hira="た">タ</rt></ruby>べる・<ruby>食<rt data-hira="た">タ</rt></ruby>べた・<ruby>高<rt data-hira="たか">タカ</rt></ruby>い・<ruby>静<rt data-hira="しず">シズ</rt></ruby>かだ</td></tr>
+            <tr><td><strong>い形容詞／な形容詞</strong></td><td>「い」結尾 ／ 接名詞要加「な」</td><td><ruby>高<rt data-hira="たか">タカ</rt></ruby>い・<ruby>温<rt data-hira="あたた">アタタ</rt></ruby>かい ／ <ruby>静<rt data-hira="しず">シズ</rt></ruby>かな・<ruby>便利<rt data-hira="べんり">ベンリ</rt></ruby>な</td></tr>
+            <tr><td><strong>名詞＋の</strong></td><td>名詞後面加「の」再接文法</td><td><ruby>会議<rt data-hira="かいぎ">カイギ</rt></ruby>の、<ruby>留守<rt data-hira="るす">ルス</rt></ruby>の、<ruby>緊張<rt data-hira="きんちょう">キンチョウ</rt></ruby>の</td></tr>
+          </tbody>
+        </table>
+      </details>
       
         <div class="g-card">
           <div class="g-head">
@@ -175,7 +222,7 @@
             <span class="g-pat">～に<ruby>関<rt data-hira="かん">カン</rt></ruby>して</span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_493cffa4a3d6c8ab.m4a', this)">🔊 唸例句</button>
           </div>
-          <div class="g-row"><strong>接續／要點：</strong>Ｎ ＋ に関して</div>
+          <div class="g-row"><strong>接續方式：</strong>名詞（例：この<ruby>件<rt data-hira="けん">ケン</rt></ruby>）＋ に<ruby>関<rt data-hira="かん">カン</rt></ruby>して</div>
           <div class="g-row"><strong>繁中語感：</strong>關於…（比 について 更正式，含相關周邊）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_493cffa4a3d6c8ab.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">この<ruby>件<rt data-hira="けん">ケン</rt></ruby>に<ruby>関<rt data-hira="かん">カン</rt></ruby>しては、<ruby>後<rt data-hira="のち">ノチ</rt></ruby>ほどメールでご<ruby>連絡<rt data-hira="れんらく">レンラク</rt></ruby>します。</div>
@@ -188,7 +235,7 @@
             <span class="g-pat">～として</span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_3942874581610ee0.m4a', this)">🔊 唸例句</button>
           </div>
-          <div class="g-row"><strong>接續／要點：</strong>Ｎ ＋ として</div>
+          <div class="g-row"><strong>接續方式：</strong>名詞（身分・立場，例：<ruby>留学生<rt data-hira="りゅうがくせい">リュウガクセイ</rt></ruby>）＋ として</div>
           <div class="g-row"><strong>繁中語感：</strong>作為…（身分、資格、立場）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_3942874581610ee0.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp"><ruby>留学生<rt data-hira="りゅうがくせい">リュウガクセイ</rt></ruby>として、2<ruby>年間<rt data-hira="ねんかん">ネンカン</rt></ruby><ruby>東京<rt data-hira="とうきょう">トウキョウ</rt></ruby>に<ruby>住<rt data-hira="す">ス</rt></ruby>んでいた。</div>
@@ -201,7 +248,7 @@
             <span class="g-pat">～において</span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_829d99928f31abd3.m4a', this)">🔊 唸例句</button>
           </div>
-          <div class="g-row"><strong>接續／要點：</strong>Ｎ ＋ において</div>
+          <div class="g-row"><strong>接續方式：</strong>名詞（地點・時代・領域，例：<ruby>大阪<rt data-hira="おおさか">オオサカ</rt></ruby>）＋ において</div>
           <div class="g-row"><strong>繁中語感：</strong>在…（地點、領域、時代；書面「で」）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_829d99928f31abd3.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp"><ruby>国際会議<rt data-hira="こくさいかいぎ">コクサイカイギ</rt></ruby>は<ruby>来月<rt data-hira="らいげつ">ライゲツ</rt></ruby>、<ruby>大阪<rt data-hira="おおさか">オオサカ</rt></ruby>において<ruby>開<rt data-hira="ひら">ヒラ</rt></ruby>かれる。</div>
@@ -214,7 +261,7 @@
             <span class="g-pat">～を<ruby>通<rt data-hira="つう">ツウ</rt></ruby>じて／～を<ruby>通<rt data-hira="とお">トオ</rt></ruby>して</span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_690ac5b43d5d7836.m4a', this)">🔊 唸例句</button>
           </div>
-          <div class="g-row"><strong>接續／要點：</strong>Ｎ ＋ を通じて</div>
+          <div class="g-row"><strong>接續方式：</strong>名詞（媒介或一段時間，例：ニュース・<ruby>一年<rt data-hira="いちねん">イチネン</rt></ruby>）＋ を<ruby>通<rt data-hira="つう">ツウ</rt></ruby>じて</div>
           <div class="g-row"><strong>繁中語感：</strong>透過…（媒介）；在整個…期間內</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_690ac5b43d5d7836.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">ニュースを<ruby>通<rt data-hira="つう">ツウ</rt></ruby>じて、<ruby>世界<rt data-hira="せかい">セカイ</rt></ruby>の<ruby>動<rt data-hira="うご">ウゴ</rt></ruby>きを<ruby>知<rt data-hira="し">シ</rt></ruby>ることができる。</div>
@@ -227,7 +274,7 @@
             <span class="g-pat">～をはじめ（として）</span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_ed44aedb81498f68.m4a', this)">🔊 唸例句</button>
           </div>
-          <div class="g-row"><strong>接續／要點：</strong>Ｎ ＋ をはじめ</div>
+          <div class="g-row"><strong>接續方式：</strong>名詞（代表例子，例：<ruby>社長<rt data-hira="しゃちょう">シャチョウ</rt></ruby>）＋ をはじめ</div>
           <div class="g-row"><strong>繁中語感：</strong>以…為首（舉最具代表性的例子）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_ed44aedb81498f68.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp"><ruby>社長<rt data-hira="しゃちょう">シャチョウ</rt></ruby>をはじめ、<ruby>社員全員<rt data-hira="しゃいんぜんいん">シャインゼンイン</rt></ruby>がイベントに<ruby>参加<rt data-hira="さんか">サンカ</rt></ruby>した。</div>
@@ -240,7 +287,7 @@
             <span class="g-pat">～に<ruby>限<rt data-hira="かぎ">カギ</rt></ruby>らず</span>
             <button type="button" class="btn-spk" onclick="playClip('../../audio/wk_8633b8b11f1ba21d.m4a', this)">🔊 唸例句</button>
           </div>
-          <div class="g-row"><strong>接續／要點：</strong>Ｎ ＋ に限らず</div>
+          <div class="g-row"><strong>接續方式：</strong>名詞（例：<ruby>子供<rt data-hira="こども">コドモ</rt></ruby>）＋ に<ruby>限<rt data-hira="かぎ">カギ</rt></ruby>らず</div>
           <div class="g-row"><strong>繁中語感：</strong>不只限於…（擴大範圍）</div>
           <div class="g-ex" onclick="playClip('../../audio/wk_8633b8b11f1ba21d.m4a', this.previousElementSibling.previousElementSibling.previousElementSibling.querySelector('.btn-spk'))">
             <div class="jp">このアニメは<ruby>子供<rt data-hira="こども">コドモ</rt></ruby>に<ruby>限<rt data-hira="かぎ">カギ</rt></ruby>らず、<ruby>大人<rt data-hira="おとな">オトナ</rt></ruby>にも<ruby>人気<rt data-hira="にんき">ニンキ</rt></ruby>がある。</div>
