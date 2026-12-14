@@ -173,7 +173,7 @@ def hira_to_kata(s: str) -> str:
 
 
 def render_ruby_markup(text: str) -> str:
-    """將 [漢字|平假名] 轉成 <ruby>漢字<rt data-hira="平假名">片假名</rt></ruby>。"""
+    """將 [漢字|平假名] 轉成 <ruby>漢字<rt data-hira="平假名">平假名</rt></ruby>。"""
     parts = []
     pos = 0
     for m in re.finditer(r"\[([^|\]]+)\|([^\]]+)\]", text):
@@ -181,8 +181,7 @@ def render_ruby_markup(text: str) -> str:
             parts.append(html_lib.escape(text[pos : m.start()]))
         kanji = html_lib.escape(m.group(1))
         hira = html_lib.escape(m.group(2))
-        kata = html_lib.escape(hira_to_kata(m.group(2)))
-        parts.append(f'<ruby>{kanji}<rt data-hira="{hira}">{kata}</rt></ruby>')
+        parts.append(f'<ruby>{kanji}<rt data-hira="{hira}">{hira}</rt></ruby>')
         pos = m.end()
     if pos < len(text):
         parts.append(html_lib.escape(text[pos:]))
@@ -456,7 +455,7 @@ def render_week_html_with_audio(w: dict, audio_lookup: dict) -> str:
   <div id="jlpt-home-back-bar" class="top-back">
     <a href="../00_N3十六週課程總導覽.html">← 回 16 週導覽</a>
     <div style="display:flex;align-items:center;gap:8px;">
-      <button type="button" class="kana-btn" id="btnKanaTop" onclick="cycleKana()">ア 片假名</button>
+      <button type="button" class="kana-btn" id="btnKanaTop" onclick="cycleKana()">あ 平假名</button>
       <a href="../../index.html">🏠 首頁</a>
     </div>
   </div>
@@ -481,7 +480,7 @@ def render_week_html_with_audio(w: dict, audio_lookup: dict) -> str:
     <div class="card">
       <div class="card-head-row">
         <h2>📚 本週核心文法與解題重點提煉（點 🔊 真人級元氣女聲朗讀）</h2>
-        <button type="button" class="kana-pill" id="btnKanaCard" onclick="cycleKana()">ア 漢字標音：片假名</button>
+        <button type="button" class="kana-pill" id="btnKanaCard" onclick="cycleKana()">あ 漢字標音：平假名</button>
       </div>
       <details class="conn-guide">
         <summary>❓ 接續怎麼變化？點我看 10 秒白話速查表（附日文實例）▾</summary>
@@ -523,7 +522,7 @@ def render_week_html_with_audio(w: dict, audio_lookup: dict) -> str:
   function toKata(s) {{
     return String(s || "").replace(/[\\u3041-\\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
   }}
-  let kanaMode = localStorage.getItem("jlpt_kana_mode") || "kata";
+  let kanaMode = localStorage.getItem("jlpt_kana_mode_v2") || "hira";
   function applyKanaMode() {{
     document.body.classList.toggle("hide-ruby", kanaMode === "off");
     document.querySelectorAll("rt[data-hira]").forEach(rt => {{
@@ -533,15 +532,15 @@ def render_week_html_with_audio(w: dict, audio_lookup: dict) -> str:
     const topBtn = document.getElementById("btnKanaTop");
     const cardBtn = document.getElementById("btnKanaCard");
     if (topBtn) {{
-      topBtn.textContent = kanaMode === "kata" ? "ア 片假名" : (kanaMode === "hira" ? "あ 平假名" : "仮 隱藏假名");
+      topBtn.textContent = kanaMode === "hira" ? "あ 平假名" : (kanaMode === "kata" ? "ア 片假名" : "仮 隱藏假名");
     }}
     if (cardBtn) {{
-      cardBtn.textContent = kanaMode === "kata" ? "ア 漢字標音：片假名" : (kanaMode === "hira" ? "あ 漢字標音：平假名" : "仮 漢字標音：隱藏");
+      cardBtn.textContent = kanaMode === "hira" ? "あ 漢字標音：平假名" : (kanaMode === "kata" ? "ア 漢字標音：片假名" : "仮 漢字標音：隱藏");
     }}
   }}
   function cycleKana() {{
-    kanaMode = kanaMode === "kata" ? "hira" : (kanaMode === "hira" ? "off" : "kata");
-    localStorage.setItem("jlpt_kana_mode", kanaMode);
+    kanaMode = kanaMode === "hira" ? "kata" : (kanaMode === "kata" ? "off" : "hira");
+    localStorage.setItem("jlpt_kana_mode_v2", kanaMode);
     applyKanaMode();
   }}
   applyKanaMode();

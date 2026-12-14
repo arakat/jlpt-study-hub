@@ -497,7 +497,7 @@
     <div class="topbar-inner">
       <h1>📖 日文單字複習庫</h1>
       <div style="display:flex;align-items:center;gap:6px;">
-        <button type="button" class="pill-btn" id="btnKana" onclick="cycleKana()">ア 片假名</button>
+        <button type="button" class="pill-btn" id="btnKana" onclick="cycleKana()">あ 平假名</button>
         <span class="pill-mini" id="topBadge">N3・N2・敬語</span>
       </div>
     </div>
@@ -599,7 +599,7 @@
   let progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { progress = {}; }
 
-  let kanaMode = localStorage.getItem("jlpt_kana_mode") || "kata";
+  let kanaMode = localStorage.getItem("jlpt_kana_mode_v2") || "hira";
   function toKata(s) {
     return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
   }
@@ -613,12 +613,12 @@
     document.body.classList.toggle("hide-ruby", kanaMode === "off");
     const btn = document.getElementById("btnKana");
     if (btn) {
-      btn.textContent = kanaMode === "kata" ? "ア 片假名" : (kanaMode === "hira" ? "あ 平假名" : "仮 隱藏");
+      btn.textContent = kanaMode === "hira" ? "あ 平假名" : (kanaMode === "kata" ? "ア 片假名" : "仮 隱藏");
     }
   }
   function cycleKana() {
-    kanaMode = kanaMode === "kata" ? "hira" : (kanaMode === "hira" ? "off" : "kata");
-    localStorage.setItem("jlpt_kana_mode", kanaMode);
+    kanaMode = kanaMode === "hira" ? "kata" : (kanaMode === "kata" ? "off" : "hira");
+    localStorage.setItem("jlpt_kana_mode_v2", kanaMode);
     syncKanaUi();
     const active = document.querySelector(".view.active");
     const vid = active ? active.id.replace("view-", "") : "library";
