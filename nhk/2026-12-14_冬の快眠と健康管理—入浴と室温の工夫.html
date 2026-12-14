@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>📰 2026-12-14 每日 NHK 主題精讀短文：冬の快眠と健康管理—入浴と室温の工夫</title>
+<style>
+  :root {
+    --primary: #1f4e78;
+    --accent: #2e75b6;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --sent-hi: #e0f2fe;
+    --tok-hi: #fde047;
+    --tok-hi-text: #0f172a;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    padding: 18px 16px 14px;
+  }
+  header h1 { margin: 0; font-size: 18px; line-height: 1.4; }
+  header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+
+  .player-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+    padding: 10px 14px;
+  }
+  .player-inner { max-width: 820px; margin: 0 auto; }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-play {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 108px;
+  }
+  .btn-chip {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .speed-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+
+  .jp-para {
+    font-size: 20px;
+    line-height: 2.35;
+    margin: 0 0 16px;
+    letter-spacing: 0.03em;
+  }
+  .jp-para:last-child { margin-bottom: 0; }
+  .hide-ruby rt { display: none; }
+  ruby rt {
+    font-size: 11px;
+    color: #475569;
+    font-weight: 500;
+  }
+  .sent {
+    border-radius: 6px;
+    padding: 2px 1px;
+    transition: background-color 0.15s ease;
+  }
+  .sent.active-sent {
+    background: var(--sent-hi);
+  }
+  .tok {
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 1px 1px;
+    transition: background-color 0.08s ease;
+  }
+  .tok:hover {
+    background: #fef9c3;
+  }
+  .tok.active-tok {
+    background: var(--tok-hi);
+    color: var(--tok-hi-text);
+    box-shadow: 0 0 0 2px var(--tok-hi);
+    font-weight: 700;
+  }
+
+  .zh-box {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #334155;
+  }
+  .zh-box.hidden { display: none; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+
+  .g-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .g-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .g-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; font-size: 15px; }
+  .g-item ul { margin: 4px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+
+  .quiz-card { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .quiz-card:last-child { border-bottom: none; margin-bottom: 0; }
+  .q-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; line-height: 1.5; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .q-opt:hover { background: #f8fafc; }
+  .opt-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .q-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .q-opt.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .q-feedback { margin-top: 10px; font-size: 13px; line-height: 1.65; padding: 10px 12px; border-radius: 8px; display: none; }
+  .q-feedback.show { display: block; background: #f8fafc; border-left: 4px solid var(--accent); }
+
+  .tip { font-size: 12px; color: var(--muted); margin: -4px 0 12px; }
+  .v-row { cursor: pointer; transition: background-color 0.15s ease; }
+  .v-row:hover { background: #f0f9ff; }
+  .v-row.v-playing { background: #fef08a !important; }
+  .v-word-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .v-spk {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 999px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .v-row.v-playing .v-spk { background: var(--primary); color: #fff; border-color: var(--primary); }
+</style>
+</head>
+<body>
+<div id="jlpt-home-back-bar" style="background:#163a5a;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;"><a href="../index.html" style="color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,0.18);padding:5px 12px;border-radius:999px;">← 回學習首頁</a><span style="color:rgba(255,255,255,0.8);font-size:11px;">JLPT 每日學習站</span></div>
+  <header>
+    <h1>📰 2026-12-14 每日 NHK 主題精讀短文：冬の快眠と健康管理—入浴と室温の工夫</h1>
+    <p>JLPT N3→N2 每日精讀互動網頁｜點任意文字即可跳播｜支援變速即時逐詞高光</p>
+  </header>
+
+  <div class="player-bar">
+    <div class="player-inner">
+      <div class="ctrl-row">
+        <button id="btnPlay" class="btn-play" onclick="togglePlay()">▶ 播放朗讀</button>
+        <button id="btnLoopSent" class="btn-chip" onclick="toggleLoopSentence()">🔁 單句循環：關</button>
+        <button id="btnRuby" class="btn-chip active" onclick="toggleRuby()">ア 假名：片假名</button>
+        <button id="btnZh" class="btn-chip" onclick="toggleZh()">譯 翻譯：隱藏</button>
+      </div>
+      <div class="progress-row">
+        <span id="curTime">00:00</span>
+        <input id="seekBar" type="range" min="0" max="100" step="0.05" value="0" oninput="onSeek(this.value)" />
+        <span id="totTime">00:00</span>
+      </div>
+      <div class="speed-row">
+        <span>播放速度：</span>
+        <button class="btn-chip spd-btn" data-spd="0.7" onclick="setSpeed(0.7)">0.7x 慢速</button>
+        <button class="btn-chip spd-btn" data-spd="0.85" onclick="setSpeed(0.85)">0.85x 跟讀</button>
+        <button class="btn-chip spd-btn active" data-spd="1" onclick="setSpeed(1)">1.0x 標準</button>
+        <button class="btn-chip spd-btn" data-spd="1.2" onclick="setSpeed(1.2)">1.2x 進階</button>
+        <button class="btn-chip spd-btn" data-spd="1.4" onclick="setSpeed(1.4)">1.4x 挑戰</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="none" playsinline src="../audio/905d9af14dbd8aa3.m4a"></audio>
+
+  <div class="container">
+    <div class="card">
+      <h2>📖 日文本文（跟著語音同步高光）</h2>
+      <div class="tip">💡 點擊任何一個日文字詞，語音會立刻跳到該處開始唸；開啟「🔁 單句循環」可無限重複練習同一句！</div>
+      <div id="articleBox"><p class="jp-para"><span class="sent" id="sent-0" data-sid="0"><span class="tok" data-sid="0" data-start="0.06" data-end="0.349" onclick="jumpTo(0.06, 0)"><ruby>冬<rt data-hira="ふゆ">フユ</rt></ruby></span><span class="tok" data-sid="0" data-start="0.349" data-end="0.479" onclick="jumpTo(0.349, 0)">の</span><span class="tok" data-sid="0" data-start="0.479" data-end="0.768" onclick="jumpTo(0.479, 0)"><ruby>寒<rt data-hira="さむ">サム</rt></ruby></span><span class="tok" data-sid="0" data-start="0.768" data-end="1.028" onclick="jumpTo(0.768, 0)">さが</span><span class="tok" data-sid="0" data-start="1.028" data-end="1.317" onclick="jumpTo(1.028, 0)"><ruby>厳<rt data-hira="きび">キビ</rt></ruby></span><span class="tok" data-sid="0" data-start="1.317" data-end="1.837" onclick="jumpTo(1.317, 0)">しくなる</span><span class="tok" data-sid="0" data-start="1.837" data-end="2.357" onclick="jumpTo(1.837, 0)">につれて</span><span class="tok" data-sid="0" data-start="2.357" data-end="2.588" onclick="jumpTo(2.357, 0)">、</span><span class="tok" data-sid="0" data-start="2.588" data-end="3.311" onclick="jumpTo(2.588, 0)"><ruby>住宅<rt data-hira="じゅうたく">ジュウタク</rt></ruby></span><span class="tok" data-sid="0" data-start="3.311" data-end="3.441" onclick="jumpTo(3.311, 0)">の</span><span class="tok" data-sid="0" data-start="3.441" data-end="4.019" onclick="jumpTo(3.441, 0)"><ruby>室温<rt data-hira="しつおん">シツオン</rt></ruby></span><span class="tok" data-sid="0" data-start="4.019" data-end="4.452" onclick="jumpTo(4.019, 0)"><ruby>管理<rt data-hira="かんり">カンリ</rt></ruby></span><span class="tok" data-sid="0" data-start="4.452" data-end="4.582" onclick="jumpTo(4.452, 0)">が</span><span class="tok" data-sid="0" data-start="4.582" data-end="5.16" onclick="jumpTo(4.582, 0)"><ruby>健康<rt data-hira="けんこう">ケンコウ</rt></ruby></span><span class="tok" data-sid="0" data-start="5.16" data-end="5.29" onclick="jumpTo(5.16, 0)">に</span><span class="tok" data-sid="0" data-start="5.29" data-end="5.579" onclick="jumpTo(5.29, 0)"><ruby>与<rt data-hira="あた">アタ</rt></ruby></span><span class="tok" data-sid="0" data-start="5.579" data-end="5.839" onclick="jumpTo(5.579, 0)">える</span><span class="tok" data-sid="0" data-start="5.839" data-end="6.561" onclick="jumpTo(5.839, 0)"><ruby>影響<rt data-hira="えいきょう">エイキョウ</rt></ruby></span><span class="tok" data-sid="0" data-start="6.561" data-end="6.691" onclick="jumpTo(6.561, 0)">が</span><span class="tok" data-sid="0" data-start="6.691" data-end="7.414" onclick="jumpTo(6.691, 0)"><ruby>注目<rt data-hira="ちゅうもく">チュウモク</rt></ruby></span><span class="tok" data-sid="0" data-start="7.414" data-end="7.934" onclick="jumpTo(7.414, 0)">されてい</span><span class="tok" data-sid="0" data-start="7.934" data-end="8.064" onclick="jumpTo(7.934, 0)">る</span><span class="tok" data-sid="0" data-start="8.064" data-end="8.136" onclick="jumpTo(8.064, 0)">。</span></span><span class="sent" id="sent-1" data-sid="1"><span class="tok" data-sid="1" data-start="8.596" data-end="9.071" onclick="jumpTo(8.596, 1)">とくに</span><span class="tok" data-sid="1" data-start="9.071" data-end="9.248" onclick="jumpTo(9.071, 1)"><ruby>気<rt data-hira="き">キ</rt></ruby></span><span class="tok" data-sid="1" data-start="9.248" data-end="9.882" onclick="jumpTo(9.248, 1)">をつけた</span><span class="tok" data-sid="1" data-start="9.882" data-end="10.357" onclick="jumpTo(9.882, 1)">いのは</span><span class="tok" data-sid="1" data-start="10.357" data-end="10.639" onclick="jumpTo(10.357, 1)">、</span><span class="tok" data-sid="1" data-start="10.639" data-end="11.519" onclick="jumpTo(10.639, 1)"><ruby>脱衣所<rt data-hira="だついじょ">ダツイジョ</rt></ruby></span><span class="tok" data-sid="1" data-start="11.519" data-end="11.678" onclick="jumpTo(11.519, 1)">と</span><span class="tok" data-sid="1" data-start="11.678" data-end="12.382" onclick="jumpTo(11.678, 1)"><ruby>浴室<rt data-hira="よくしつ">ヨクシツ</rt></ruby></span><span class="tok" data-sid="1" data-start="12.382" data-end="12.664" onclick="jumpTo(12.382, 1)">、</span><span class="tok" data-sid="1" data-start="12.664" data-end="13.139" onclick="jumpTo(12.664, 1)">そして</span><span class="tok" data-sid="1" data-start="13.139" data-end="13.844" onclick="jumpTo(13.139, 1)"><ruby>寝室<rt data-hira="しんしつ">シンシツ</rt></ruby></span><span class="tok" data-sid="1" data-start="13.844" data-end="14.002" onclick="jumpTo(13.844, 1)">の</span><span class="tok" data-sid="1" data-start="14.002" data-end="14.531" onclick="jumpTo(14.002, 1)"><ruby>間<rt data-hira="あいだ">アイダ</rt></ruby></span><span class="tok" data-sid="1" data-start="14.531" data-end="14.689" onclick="jumpTo(14.531, 1)">の</span><span class="tok" data-sid="1" data-start="14.689" data-end="15.393" onclick="jumpTo(14.689, 1)"><ruby>温度差<rt data-hira="おんどさ">オンドサ</rt></ruby></span><span class="tok" data-sid="1" data-start="15.393" data-end="15.552" onclick="jumpTo(15.393, 1)">だ</span><span class="tok" data-sid="1" data-start="15.552" data-end="15.64" onclick="jumpTo(15.552, 1)">。</span></span><span class="sent" id="sent-2" data-sid="2"><span class="tok" data-sid="2" data-start="16.1" data-end="16.394" onclick="jumpTo(16.1, 2)"><ruby>寒<rt data-hira="さむ">サム</rt></ruby></span><span class="tok" data-sid="2" data-start="16.394" data-end="16.527" onclick="jumpTo(16.394, 2)">い</span><span class="tok" data-sid="2" data-start="16.527" data-end="16.969" onclick="jumpTo(16.527, 2)"><ruby>場所<rt data-hira="ばしょ">バショ</rt></ruby></span><span class="tok" data-sid="2" data-start="16.969" data-end="17.234" onclick="jumpTo(16.969, 2)">から</span><span class="tok" data-sid="2" data-start="17.234" data-end="17.675" onclick="jumpTo(17.234, 2)"><ruby>暖<rt data-hira="あたた">アタタ</rt></ruby></span><span class="tok" data-sid="2" data-start="17.675" data-end="17.94" onclick="jumpTo(17.675, 2)">かい</span><span class="tok" data-sid="2" data-start="17.94" data-end="18.382" onclick="jumpTo(17.94, 2)"><ruby>場所<rt data-hira="ばしょ">バショ</rt></ruby></span><span class="tok" data-sid="2" data-start="18.382" data-end="18.515" onclick="jumpTo(18.382, 2)">へ</span><span class="tok" data-sid="2" data-start="18.515" data-end="18.956" onclick="jumpTo(18.515, 2)"><ruby>急<rt data-hira="きゅう">キュウ</rt></ruby></span><span class="tok" data-sid="2" data-start="18.956" data-end="19.089" onclick="jumpTo(18.956, 2)">に</span><span class="tok" data-sid="2" data-start="19.089" data-end="19.531" onclick="jumpTo(19.089, 2)"><ruby>移動<rt data-hira="いどう">イドウ</rt></ruby></span><span class="tok" data-sid="2" data-start="19.531" data-end="19.928" onclick="jumpTo(19.531, 2)">すると</span><span class="tok" data-sid="2" data-start="19.928" data-end="20.164" onclick="jumpTo(19.928, 2)">、</span><span class="tok" data-sid="2" data-start="20.164" data-end="20.753" onclick="jumpTo(20.164, 2)"><ruby>血圧<rt data-hira="けつあつ">ケツアツ</rt></ruby></span><span class="tok" data-sid="2" data-start="20.753" data-end="20.885" onclick="jumpTo(20.753, 2)">が</span><span class="tok" data-sid="2" data-start="20.885" data-end="21.18" onclick="jumpTo(20.885, 2)"><ruby>大<rt data-hira="おお">オオ</rt></ruby></span><span class="tok" data-sid="2" data-start="21.18" data-end="21.445" onclick="jumpTo(21.18, 2)">きく</span><span class="tok" data-sid="2" data-start="21.445" data-end="21.886" onclick="jumpTo(21.445, 2)"><ruby>変化<rt data-hira="へんか">ヘンカ</rt></ruby></span><span class="tok" data-sid="2" data-start="21.886" data-end="22.019" onclick="jumpTo(21.886, 2)">し</span><span class="tok" data-sid="2" data-start="22.019" data-end="22.254" onclick="jumpTo(22.019, 2)">、</span><span class="tok" data-sid="2" data-start="22.254" data-end="22.843" onclick="jumpTo(22.254, 2)"><ruby>心臓<rt data-hira="しんぞう">シンゾウ</rt></ruby></span><span class="tok" data-sid="2" data-start="22.843" data-end="22.976" onclick="jumpTo(22.843, 2)">や</span><span class="tok" data-sid="2" data-start="22.976" data-end="23.27" onclick="jumpTo(22.976, 2)"><ruby>脳<rt data-hira="のう">ノウ</rt></ruby></span><span class="tok" data-sid="2" data-start="23.27" data-end="23.403" onclick="jumpTo(23.27, 2)">に</span><span class="tok" data-sid="2" data-start="23.403" data-end="23.845" onclick="jumpTo(23.403, 2)"><ruby>負担<rt data-hira="ふたん">フタン</rt></ruby></span><span class="tok" data-sid="2" data-start="23.845" data-end="24.375" onclick="jumpTo(23.845, 2)">がかかる</span><span class="tok" data-sid="2" data-start="24.375" data-end="24.448" onclick="jumpTo(24.375, 2)">「</span><span class="tok" data-sid="2" data-start="24.448" data-end="24.978" onclick="jumpTo(24.448, 2)">ヒートシ</span><span class="tok" data-sid="2" data-start="24.978" data-end="25.376" onclick="jumpTo(24.978, 2)">ョック</span><span class="tok" data-sid="2" data-start="25.376" data-end="25.449" onclick="jumpTo(25.376, 2)">」</span><span class="tok" data-sid="2" data-start="25.449" data-end="25.582" onclick="jumpTo(25.449, 2)">の</span><span class="tok" data-sid="2" data-start="25.582" data-end="25.876" onclick="jumpTo(25.582, 2)"><ruby>恐<rt data-hira="おそ">オソ</rt></ruby></span><span class="tok" data-sid="2" data-start="25.876" data-end="26.406" onclick="jumpTo(25.876, 2)">れがある</span><span class="tok" data-sid="2" data-start="26.406" data-end="26.48" onclick="jumpTo(26.406, 2)">。</span></span></p><p class="jp-para"><span class="sent" id="sent-3" data-sid="3"><span class="tok" data-sid="3" data-start="26.94" data-end="27.689" onclick="jumpTo(26.94, 3)"><ruby>入浴<rt data-hira="にゅうよく">ニュウヨク</rt></ruby></span><span class="tok" data-sid="3" data-start="27.689" data-end="27.824" onclick="jumpTo(27.689, 3)">は</span><span class="tok" data-sid="3" data-start="27.824" data-end="28.124" onclick="jumpTo(27.824, 3)"><ruby>深<rt data-hira="ふか">フカ</rt></ruby></span><span class="tok" data-sid="3" data-start="28.124" data-end="28.259" onclick="jumpTo(28.124, 3)">い</span><span class="tok" data-sid="3" data-start="28.259" data-end="28.558" onclick="jumpTo(28.259, 3)"><ruby>眠<rt data-hira="ねむ">ネム</rt></ruby></span><span class="tok" data-sid="3" data-start="28.558" data-end="29.098" onclick="jumpTo(28.558, 3)">りにつな</span><span class="tok" data-sid="3" data-start="29.098" data-end="29.367" onclick="jumpTo(29.098, 3)">がる</span><span class="tok" data-sid="3" data-start="29.367" data-end="29.817" onclick="jumpTo(29.367, 3)"><ruby>効果<rt data-hira="こうか">コウカ</rt></ruby></span><span class="tok" data-sid="3" data-start="29.817" data-end="30.356" onclick="jumpTo(29.817, 3)">があると</span><span class="tok" data-sid="3" data-start="30.356" data-end="30.896" onclick="jumpTo(30.356, 3)">されるが</span><span class="tok" data-sid="3" data-start="30.896" data-end="31.135" onclick="jumpTo(30.896, 3)">、</span><span class="tok" data-sid="3" data-start="31.135" data-end="31.675" onclick="jumpTo(31.135, 3)">タイミン</span><span class="tok" data-sid="3" data-start="31.675" data-end="31.944" onclick="jumpTo(31.675, 3)">グを</span><span class="tok" data-sid="3" data-start="31.944" data-end="32.394" onclick="jumpTo(31.944, 3)"><ruby>誤<rt data-hira="あやま">アヤマ</rt></ruby></span><span class="tok" data-sid="3" data-start="32.394" data-end="32.664" onclick="jumpTo(32.394, 3)">ると</span><span class="tok" data-sid="3" data-start="32.664" data-end="33.113" onclick="jumpTo(32.664, 3)"><ruby>逆<rt data-hira="ぎゃく">ギャク</rt></ruby></span><span class="tok" data-sid="3" data-start="33.113" data-end="33.248" onclick="jumpTo(33.113, 3)">の</span><span class="tok" data-sid="3" data-start="33.248" data-end="33.697" onclick="jumpTo(33.248, 3)"><ruby>結果<rt data-hira="けっか">ケッカ</rt></ruby></span><span class="tok" data-sid="3" data-start="33.697" data-end="33.832" onclick="jumpTo(33.697, 3)">を</span><span class="tok" data-sid="3" data-start="33.832" data-end="34.132" onclick="jumpTo(33.832, 3)"><ruby>招<rt data-hira="まね">マネ</rt></ruby></span><span class="tok" data-sid="3" data-start="34.132" data-end="34.671" onclick="jumpTo(34.132, 3)">くことも</span><span class="tok" data-sid="3" data-start="34.671" data-end="34.941" onclick="jumpTo(34.671, 3)">ある</span><span class="tok" data-sid="3" data-start="34.941" data-end="35.016" onclick="jumpTo(34.941, 3)">。</span></span><span class="sent" id="sent-4" data-sid="4"><span class="tok" data-sid="4" data-start="35.476" data-end="35.616" onclick="jumpTo(35.476, 4)"><ruby>寝<rt data-hira="ね">ネ</rt></ruby></span><span class="tok" data-sid="4" data-start="35.616" data-end="35.743" onclick="jumpTo(35.616, 4)">る</span><span class="tok" data-sid="4" data-start="35.743" data-end="36.444" onclick="jumpTo(35.743, 4)"><ruby>直前<rt data-hira="ちょくぜん">チョクゼン</rt></ruby></span><span class="tok" data-sid="4" data-start="36.444" data-end="36.57" onclick="jumpTo(36.444, 4)">の</span><span class="tok" data-sid="4" data-start="36.57" data-end="37.272" onclick="jumpTo(36.57, 4)"><ruby>入浴<rt data-hira="にゅうよく">ニュウヨク</rt></ruby></span><span class="tok" data-sid="4" data-start="37.272" data-end="37.398" onclick="jumpTo(37.272, 4)">は</span><span class="tok" data-sid="4" data-start="37.398" data-end="37.959" onclick="jumpTo(37.398, 4)"><ruby>体温<rt data-hira="たいおん">タイオン</rt></ruby></span><span class="tok" data-sid="4" data-start="37.959" data-end="38.085" onclick="jumpTo(37.959, 4)">を</span><span class="tok" data-sid="4" data-start="38.085" data-end="38.225" onclick="jumpTo(38.085, 4)"><ruby>上<rt data-hira="あ">ア</rt></ruby></span><span class="tok" data-sid="4" data-start="38.225" data-end="38.73" onclick="jumpTo(38.225, 4)">げすぎて</span><span class="tok" data-sid="4" data-start="38.73" data-end="39.432" onclick="jumpTo(38.73, 4)"><ruby>入眠<rt data-hira="にゅうみん">ニュウミン</rt></ruby></span><span class="tok" data-sid="4" data-start="39.432" data-end="39.558" onclick="jumpTo(39.432, 4)">を</span><span class="tok" data-sid="4" data-start="39.558" data-end="39.979" onclick="jumpTo(39.558, 4)"><ruby>妨<rt data-hira="さまた">サマタ</rt></ruby></span><span class="tok" data-sid="4" data-start="39.979" data-end="40.484" onclick="jumpTo(39.979, 4)">げるため</span><span class="tok" data-sid="4" data-start="40.484" data-end="40.708" onclick="jumpTo(40.484, 4)">、</span><span class="tok" data-sid="4" data-start="40.708" data-end="41.41" onclick="jumpTo(40.708, 4)"><ruby>就寝<rt data-hira="しゅうしん">シュウシン</rt></ruby></span><span class="tok" data-sid="4" data-start="41.41" data-end="41.536" onclick="jumpTo(41.41, 4)">の</span><span class="tok" data-sid="4" data-start="41.536" data-end="42.237" onclick="jumpTo(41.536, 4)"><ruby>1時間<rt data-hira="いちじかん">イチジカン</rt></ruby></span><span class="tok" data-sid="4" data-start="42.237" data-end="42.49" onclick="jumpTo(42.237, 4)">から</span><span class="tok" data-sid="4" data-start="42.49" data-end="43.472" onclick="jumpTo(42.49, 4)"><ruby>1時間半<rt data-hira="いちじかんはん">イチジカンハン</rt></ruby></span><span class="tok" data-sid="4" data-start="43.472" data-end="43.752" onclick="jumpTo(43.472, 4)"><ruby>前<rt data-hira="まえ">マエ</rt></ruby></span><span class="tok" data-sid="4" data-start="43.752" data-end="44.131" onclick="jumpTo(43.752, 4)">までに</span><span class="tok" data-sid="4" data-start="44.131" data-end="44.272" onclick="jumpTo(44.131, 4)"><ruby>済<rt data-hira="す">ス</rt></ruby></span><span class="tok" data-sid="4" data-start="44.272" data-end="44.777" onclick="jumpTo(44.272, 4)">ませるの</span><span class="tok" data-sid="4" data-start="44.777" data-end="44.903" onclick="jumpTo(44.777, 4)">が</span><span class="tok" data-sid="4" data-start="44.903" data-end="45.324" onclick="jumpTo(44.903, 4)"><ruby>理想<rt data-hira="りそう">リソウ</rt></ruby></span><span class="tok" data-sid="4" data-start="45.324" data-end="45.45" onclick="jumpTo(45.324, 4)">だ</span><span class="tok" data-sid="4" data-start="45.45" data-end="45.52" onclick="jumpTo(45.45, 4)">。</span></span><span class="sent" id="sent-5" data-sid="5"><span class="tok" data-sid="5" data-start="45.98" data-end="46.298" onclick="jumpTo(45.98, 5)"><ruby>湯上<rt data-hira="ゆあ">ユア</rt></ruby></span><span class="tok" data-sid="5" data-start="46.298" data-end="46.727" onclick="jumpTo(46.298, 5)">がりは</span><span class="tok" data-sid="5" data-start="46.727" data-end="47.203" onclick="jumpTo(46.727, 5)"><ruby>体<rt data-hira="からだ">カラダ</rt></ruby></span><span class="tok" data-sid="5" data-start="47.203" data-end="47.346" onclick="jumpTo(47.203, 5)">が</span><span class="tok" data-sid="5" data-start="47.346" data-end="47.505" onclick="jumpTo(47.346, 5)"><ruby>冷<rt data-hira="さ">サ</rt></ruby></span><span class="tok" data-sid="5" data-start="47.505" data-end="48.077" onclick="jumpTo(47.505, 5)">めやすい</span><span class="tok" data-sid="5" data-start="48.077" data-end="48.362" onclick="jumpTo(48.077, 5)">ため</span><span class="tok" data-sid="5" data-start="48.362" data-end="48.617" onclick="jumpTo(48.362, 5)">、</span><span class="tok" data-sid="5" data-start="48.617" data-end="49.093" onclick="jumpTo(48.617, 5)"><ruby>上着<rt data-hira="うわぎ">ウワギ</rt></ruby></span><span class="tok" data-sid="5" data-start="49.093" data-end="49.236" onclick="jumpTo(49.093, 5)">を</span><span class="tok" data-sid="5" data-start="49.236" data-end="49.554" onclick="jumpTo(49.236, 5)"><ruby>羽織<rt data-hira="はお">ハオ</rt></ruby></span><span class="tok" data-sid="5" data-start="49.554" data-end="50.126" onclick="jumpTo(49.554, 5)">るなどし</span><span class="tok" data-sid="5" data-start="50.126" data-end="50.268" onclick="jumpTo(50.126, 5)">て</span><span class="tok" data-sid="5" data-start="50.268" data-end="50.745" onclick="jumpTo(50.268, 5)"><ruby>保温<rt data-hira="ほおん">ホオン</rt></ruby></span><span class="tok" data-sid="5" data-start="50.745" data-end="51.317" onclick="jumpTo(50.745, 5)">するよう</span><span class="tok" data-sid="5" data-start="51.317" data-end="51.889" onclick="jumpTo(51.317, 5)">にしたい</span><span class="tok" data-sid="5" data-start="51.889" data-end="51.968" onclick="jumpTo(51.889, 5)">。</span></span></p><p class="jp-para"><span class="sent" id="sent-6" data-sid="6"><span class="tok" data-sid="6" data-start="52.428" data-end="53.174" onclick="jumpTo(52.428, 6)"><ruby>専門家<rt data-hira="せんもんか">センモンカ</rt></ruby></span><span class="tok" data-sid="6" data-start="53.174" data-end="53.309" onclick="jumpTo(53.174, 6)">は</span><span class="tok" data-sid="6" data-start="53.309" data-end="53.548" onclick="jumpTo(53.309, 6)">、</span><span class="tok" data-sid="6" data-start="53.548" data-end="54.145" onclick="jumpTo(53.548, 6)"><ruby>寝室<rt data-hira="しんしつ">シンシツ</rt></ruby></span><span class="tok" data-sid="6" data-start="54.145" data-end="54.279" onclick="jumpTo(54.145, 6)">の</span><span class="tok" data-sid="6" data-start="54.279" data-end="54.876" onclick="jumpTo(54.279, 6)"><ruby>室温<rt data-hira="しつおん">シツオン</rt></ruby></span><span class="tok" data-sid="6" data-start="54.876" data-end="55.011" onclick="jumpTo(54.876, 6)">を</span><span class="tok" data-sid="6" data-start="55.011" data-end="55.907" onclick="jumpTo(55.011, 6)"><ruby>16度<rt data-hira="じゅうろくど">ジュウロクド</rt></ruby></span><span class="tok" data-sid="6" data-start="55.907" data-end="56.175" onclick="jumpTo(55.907, 6)">から</span><span class="tok" data-sid="6" data-start="56.175" data-end="57.071" onclick="jumpTo(56.175, 6)"><ruby>18度<rt data-hira="じゅうはちど">ジュウハチド</rt></ruby></span><span class="tok" data-sid="6" data-start="57.071" data-end="57.519" onclick="jumpTo(57.071, 6)"><ruby>前後<rt data-hira="ぜんご">ゼンゴ</rt></ruby></span><span class="tok" data-sid="6" data-start="57.519" data-end="57.653" onclick="jumpTo(57.519, 6)">に</span><span class="tok" data-sid="6" data-start="57.653" data-end="57.952" onclick="jumpTo(57.653, 6)"><ruby>保<rt data-hira="たも">タモ</rt></ruby></span><span class="tok" data-sid="6" data-start="57.952" data-end="58.086" onclick="jumpTo(57.952, 6)">ち</span><span class="tok" data-sid="6" data-start="58.086" data-end="58.325" onclick="jumpTo(58.086, 6)">、</span><span class="tok" data-sid="6" data-start="58.325" data-end="58.474" onclick="jumpTo(58.325, 6)"><ruby>寝<rt data-hira="ね">ネ</rt></ruby></span><span class="tok" data-sid="6" data-start="58.474" data-end="58.609" onclick="jumpTo(58.474, 6)">る</span><span class="tok" data-sid="6" data-start="58.609" data-end="58.907" onclick="jumpTo(58.609, 6)"><ruby>前<rt data-hira="まえ">マエ</rt></ruby></span><span class="tok" data-sid="6" data-start="58.907" data-end="59.042" onclick="jumpTo(58.907, 6)">に</span><span class="tok" data-sid="6" data-start="59.042" data-end="59.788" onclick="jumpTo(59.042, 6)"><ruby>脱衣所<rt data-hira="だついじょ">ダツイジョ</rt></ruby></span><span class="tok" data-sid="6" data-start="59.788" data-end="60.326" onclick="jumpTo(59.788, 6)">もあらか</span><span class="tok" data-sid="6" data-start="60.326" data-end="60.594" onclick="jumpTo(60.326, 6)">じめ</span><span class="tok" data-sid="6" data-start="60.594" data-end="61.042" onclick="jumpTo(60.594, 6)"><ruby>暖<rt data-hira="あたた">アタタ</rt></ruby></span><span class="tok" data-sid="6" data-start="61.042" data-end="61.58" onclick="jumpTo(61.042, 6)">めておく</span><span class="tok" data-sid="6" data-start="61.58" data-end="62.177" onclick="jumpTo(61.58, 6)"><ruby>方法<rt data-hira="ほうほう">ホウホウ</rt></ruby></span><span class="tok" data-sid="6" data-start="62.177" data-end="62.714" onclick="jumpTo(62.177, 6)">をすすめ</span><span class="tok" data-sid="6" data-start="62.714" data-end="63.117" onclick="jumpTo(62.714, 6)">ている</span><span class="tok" data-sid="6" data-start="63.117" data-end="63.192" onclick="jumpTo(63.117, 6)">。</span></span><span class="sent" id="sent-7" data-sid="7"><span class="tok" data-sid="7" data-start="63.652" data-end="64.076" onclick="jumpTo(63.652, 7)">さらに</span><span class="tok" data-sid="7" data-start="64.076" data-end="64.328" onclick="jumpTo(64.076, 7)">、</span><span class="tok" data-sid="7" data-start="64.328" data-end="65.113" onclick="jumpTo(64.328, 7)"><ruby>日中<rt data-hira="にっちゅう">ニッチュウ</rt></ruby></span><span class="tok" data-sid="7" data-start="65.113" data-end="65.679" onclick="jumpTo(65.113, 7)">からこま</span><span class="tok" data-sid="7" data-start="65.679" data-end="65.961" onclick="jumpTo(65.679, 7)">めに</span><span class="tok" data-sid="7" data-start="65.961" data-end="66.59" onclick="jumpTo(65.961, 7)"><ruby>水分<rt data-hira="すいぶん">スイブン</rt></ruby></span><span class="tok" data-sid="7" data-start="66.59" data-end="67.014" onclick="jumpTo(66.59, 7)">をとり</span><span class="tok" data-sid="7" data-start="67.014" data-end="67.265" onclick="jumpTo(67.014, 7)">、</span><span class="tok" data-sid="7" data-start="67.265" data-end="67.894" onclick="jumpTo(67.265, 7)"><ruby>夕方<rt data-hira="ゆうがた">ユウガタ</rt></ruby></span><span class="tok" data-sid="7" data-start="67.894" data-end="68.365" onclick="jumpTo(67.894, 7)"><ruby>以降<rt data-hira="いこう">イコウ</rt></ruby></span><span class="tok" data-sid="7" data-start="68.365" data-end="68.93" onclick="jumpTo(68.365, 7)">はカフェ</span><span class="tok" data-sid="7" data-start="68.93" data-end="69.355" onclick="jumpTo(68.93, 7)">インを</span><span class="tok" data-sid="7" data-start="69.355" data-end="69.669" onclick="jumpTo(69.355, 7)"><ruby>控<rt data-hira="ひか">ヒカ</rt></ruby></span><span class="tok" data-sid="7" data-start="69.669" data-end="70.234" onclick="jumpTo(69.669, 7)">えること</span><span class="tok" data-sid="7" data-start="70.234" data-end="70.376" onclick="jumpTo(70.234, 7)">も</span><span class="tok" data-sid="7" data-start="70.376" data-end="71.004" onclick="jumpTo(70.376, 7)"><ruby>大切<rt data-hira="たいせつ">タイセツ</rt></ruby></span><span class="tok" data-sid="7" data-start="71.004" data-end="71.145" onclick="jumpTo(71.004, 7)">だ</span><span class="tok" data-sid="7" data-start="71.145" data-end="71.224" onclick="jumpTo(71.145, 7)">。</span></span><span class="sent" id="sent-8" data-sid="8"><span class="tok" data-sid="8" data-start="71.684" data-end="72.002" onclick="jumpTo(71.684, 8)"><ruby>小<rt data-hira="ちい">チイ</rt></ruby></span><span class="tok" data-sid="8" data-start="72.002" data-end="72.289" onclick="jumpTo(72.002, 8)">さな</span><span class="tok" data-sid="8" data-start="72.289" data-end="72.766" onclick="jumpTo(72.289, 8)"><ruby>工夫<rt data-hira="くふう">クフウ</rt></ruby></span><span class="tok" data-sid="8" data-start="72.766" data-end="72.909" onclick="jumpTo(72.766, 8)">を</span><span class="tok" data-sid="8" data-start="72.909" data-end="73.068" onclick="jumpTo(72.909, 8)"><ruby>積<rt data-hira="つ">ツ</rt></ruby></span><span class="tok" data-sid="8" data-start="73.068" data-end="73.212" onclick="jumpTo(73.068, 8)">み</span><span class="tok" data-sid="8" data-start="73.212" data-end="73.53" onclick="jumpTo(73.212, 8)"><ruby>重<rt data-hira="かさ">カサ</rt></ruby></span><span class="tok" data-sid="8" data-start="73.53" data-end="74.103" onclick="jumpTo(73.53, 8)">ねること</span><span class="tok" data-sid="8" data-start="74.103" data-end="74.246" onclick="jumpTo(74.103, 8)">で</span><span class="tok" data-sid="8" data-start="74.246" data-end="74.5" onclick="jumpTo(74.246, 8)">、</span><span class="tok" data-sid="8" data-start="74.5" data-end="74.819" onclick="jumpTo(74.5, 8)"><ruby>冬<rt data-hira="ふゆ">フユ</rt></ruby></span><span class="tok" data-sid="8" data-start="74.819" data-end="74.962" onclick="jumpTo(74.819, 8)">の</span><span class="tok" data-sid="8" data-start="74.962" data-end="75.598" onclick="jumpTo(74.962, 8)"><ruby>健康<rt data-hira="けんこう">ケンコウ</rt></ruby></span><span class="tok" data-sid="8" data-start="75.598" data-end="76.171" onclick="jumpTo(75.598, 8)">リスクを</span><span class="tok" data-sid="8" data-start="76.171" data-end="76.33" onclick="jumpTo(76.171, 8)"><ruby>減<rt data-hira="へ">ヘ</rt></ruby></span><span class="tok" data-sid="8" data-start="76.33" data-end="76.617" onclick="jumpTo(76.33, 8)">らし</span><span class="tok" data-sid="8" data-start="76.617" data-end="76.871" onclick="jumpTo(76.617, 8)">、</span><span class="tok" data-sid="8" data-start="76.871" data-end="77.19" onclick="jumpTo(76.871, 8)"><ruby>質<rt data-hira="しつ">シツ</rt></ruby></span><span class="tok" data-sid="8" data-start="77.19" data-end="77.333" onclick="jumpTo(77.19, 8)">の</span><span class="tok" data-sid="8" data-start="77.333" data-end="77.651" onclick="jumpTo(77.333, 8)"><ruby>高<rt data-hira="たか">タカ</rt></ruby></span><span class="tok" data-sid="8" data-start="77.651" data-end="77.794" onclick="jumpTo(77.651, 8)">い</span><span class="tok" data-sid="8" data-start="77.794" data-end="78.112" onclick="jumpTo(77.794, 8)"><ruby>眠<rt data-hira="ねむ">ネム</rt></ruby></span><span class="tok" data-sid="8" data-start="78.112" data-end="78.399" onclick="jumpTo(78.112, 8)">りを</span><span class="tok" data-sid="8" data-start="78.399" data-end="78.558" onclick="jumpTo(78.399, 8)"><ruby>得<rt data-hira="え">エ</rt></ruby></span><span class="tok" data-sid="8" data-start="78.558" data-end="79.131" onclick="jumpTo(78.558, 8)">ることが</span><span class="tok" data-sid="8" data-start="79.131" data-end="79.56" onclick="jumpTo(79.131, 8)">できる</span><span class="tok" data-sid="8" data-start="79.56" data-end="79.64" onclick="jumpTo(79.56, 8)">。</span></span></p></div>
+    </div>
+
+    <div class="card">
+      <h2>🇹🇼 全文繁體中文翻譯</h2>
+      <div id="zhBox" class="zh-box hidden"><p>隨著冬季的寒氣日益嚴峻，住宅的室溫管理對健康造成的影響正受到關注。特別需要注意的，是更衣間（脫衣所）、浴室與臥室之間的溫差。如果從寒冷的地方突然移動到溫暖的地方，血壓會產生大幅變化，恐怕會對心臟與大腦造成負擔，引發所謂「熱休克（Heat Shock）」的風險。</p>
+<p>泡澡被認為有助於進入深層睡眠，但如果時機不對，有時反而會招致相反的結果。睡前立刻泡澡會讓體溫升得太高而妨礙入睡，因此最理想的做法是在就寢前 1 小時到 1 個半小時前洗完澡。剛洗完澡時身體容易散熱變冷，因此應該披件外套等方式注意保暖。</p>
+<p>專家建議，將臥室室溫維持在 16 度到 18 度左右，並在睡前預先將更衣間暖起來。此外，從白天開始就勤補充水分，傍晚以後則節制咖啡因的攝取也很重要。透過累積這些小小的生活巧思，就能降低冬季的健康風險，並獲得高品質的睡眠。</p></div>
+      <div id="zhHint" class="tip" style="margin:0;">（預設隱藏以便先練習純日文閱讀，請點上方「譯 翻譯」按鈕顯示）</div>
+    </div>
+
+    <div class="card">
+      <h2>📝 本篇必背 N3／N2 核心單字（點一下即可發音）</h2>
+      <div class="tip">🔊 點擊任一單字列或喇叭圖示，立即播放真人級日文標準發音！</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>單字</th><th>讀音</th><th>級別</th><th>詞性</th><th>繁體中文意思</th></tr></thead>
+          <tbody><tr class="v-row" id="vrow-0" onclick="playVocab(0)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>室温</strong></td><td class="v-read" data-hira="しつおん">シツオン</td><td>N3</td><td>名詞</td><td>室內溫度</td></tr>
+<tr class="v-row" id="vrow-1" onclick="playVocab(1)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>脱衣所</strong></td><td class="v-read" data-hira="だついじょ">ダツイジョ</td><td>N2</td><td>名詞</td><td>更衣間、脫衣所</td></tr>
+<tr class="v-row" id="vrow-2" onclick="playVocab(2)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>温度差</strong></td><td class="v-read" data-hira="おんどさ">オンドサ</td><td>N2</td><td>名詞</td><td>溫差</td></tr>
+<tr class="v-row" id="vrow-3" onclick="playVocab(3)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>血圧</strong></td><td class="v-read" data-hira="けつあつ">ケツアツ</td><td>N3</td><td>名詞</td><td>血壓</td></tr>
+<tr class="v-row" id="vrow-4" onclick="playVocab(4)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>招く</strong></td><td class="v-read" data-hira="まねく">マネク</td><td>N2</td><td>五段他動詞</td><td>招致、引起（多指不良結果）</td></tr>
+<tr class="v-row" id="vrow-5" onclick="playVocab(5)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>就寝</strong></td><td class="v-read" data-hira="しゅうしん">シュウシン</td><td>N2</td><td>名詞／サ變</td><td>就寢、上床睡覺</td></tr>
+<tr class="v-row" id="vrow-6" onclick="playVocab(6)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>済ませる</strong></td><td class="v-read" data-hira="すませる">スマセル</td><td>N3</td><td>一段他動詞</td><td>完成、辦妥、結束</td></tr>
+<tr class="v-row" id="vrow-7" onclick="playVocab(7)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>羽織る</strong></td><td class="v-read" data-hira="はおる">ハオル</td><td>N2</td><td>五段他動詞</td><td>披上、罩上（外套）</td></tr>
+<tr class="v-row" id="vrow-8" onclick="playVocab(8)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>控える</strong></td><td class="v-read" data-hira="ひかえる">ヒカエル</td><td>N2</td><td>一段他動詞</td><td>節制、避免、克制</td></tr>
+<tr class="v-row" id="vrow-9" onclick="playVocab(9)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>以降</strong></td><td class="v-read" data-hira="いこう">イコウ</td><td>N3</td><td>名詞／接尾詞</td><td>以後、之後</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧩 本篇核心文法拆解</h2>
+      <div class="g-item"><div class="g-title">「〜につれて」（N3～N2 核心：隨著…一起變化）</div><ul><li>接續：動詞原形（表變化的動詞）／名詞 ＋ につれて</li><li>意思：隨著前項自然變化，後項也同步產生變化。</li><li>本文用法：`冬の寒さが厳しくなるにつれて、住宅の室温管理が健康に与える影響が注目されている`（隨著冬天越來越冷，住宅室溫管理對健康的影響也受到關注）。</li></ul></div><div class="g-item"><div class="g-title">「〜恐れがある」（N2 高頻新聞句型：恐怕有…之虞）</div><ul><li>接續：動詞原形／名詞＋の ＋ 恐れがある</li><li>意思：表示有可能發生某種危險或不好的結果，常見於新聞與安全提醒。</li><li>本文用法：`心臓や脳に負担がかかる「ヒートショック」の恐れがある`（恐怕有對心臟和大腦造成負擔的「熱休克」之虞）。</li></ul></div><div class="g-item"><div class="g-title">「〜ようにする／〜ようにしたい」（N3 實用：有意識地盡量做到…）</div><ul><li>接續：動詞原形／動詞否定形（〜ない）＋ ようにする</li><li>意思：刻意努力養成習慣、提醒自己做到某件事。</li><li>本文用法：`上着を羽織るなどして保温するようにしたい`（希望能透過披外套等方式注意保暖）。</li></ul></div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 JLPT 仿真閱讀測驗（點擊選項立即對答案）</h2>
+      <div class="quiz-card" id="quiz-1"><div class="q-title">第 1 題：この記事によると、冬に入浴する理想的なタイミングはいつですか。</div><div class="q-opts"><button class="q-opt" data-q="1" data-opt="1" onclick="pickOpt(1,1)"><span class="opt-num">1</span><span>寝る直前に入って、体温をしっかり上げてからすぐ布団に入る</span></button><button class="q-opt" data-q="1" data-opt="2" onclick="pickOpt(1,2)"><span class="opt-num">2</span><span>就寝の1時間から1時間半前までに入浴を済ませる</span></button><button class="q-opt" data-q="1" data-opt="3" onclick="pickOpt(1,3)"><span class="opt-num">3</span><span>朝起きてすぐに入って、日中の体温を上げる</span></button><button class="q-opt" data-q="1" data-opt="4" onclick="pickOpt(1,4)"><span class="opt-num">4</span><span>夕食を食べた直後に、なるべく熱いお湯に長くつかる</span></button></div><div class="q-feedback" id="qfb-1"></div></div><div class="quiz-card" id="quiz-2"><div class="q-title">第 2 題：専門家がすすめている冬の健康管理・快眠の方法として、本文の内容と合っていないものはどれですか。</div><div class="q-opts"><button class="q-opt" data-q="2" data-opt="1" onclick="pickOpt(2,1)"><span class="opt-num">1</span><span>寝室の室温を16度から18度前後に保つこと</span></button><button class="q-opt" data-q="2" data-opt="2" onclick="pickOpt(2,2)"><span class="opt-num">2</span><span>寝る前に脱衣所をあらかじめ暖めておくこと</span></button><button class="q-opt" data-q="2" data-opt="3" onclick="pickOpt(2,3)"><span class="opt-num">3</span><span>日中からこまめに水分をとること</span></button><button class="q-opt" data-q="2" data-opt="4" onclick="pickOpt(2,4)"><span class="opt-num">4</span><span>夕方以降もカフェインを多くとって体を温めること</span></button></div><div class="q-feedback" id="qfb-2"></div></div>
+    </div>
+  </div>
+
+<script>
+  const DATA = {"sentences": [{"id": 0, "paraIdx": 0, "start": 0.0, "end": 8.256, "plain": "冬の寒さが厳しくなるにつれて、住宅の室温管理が健康に与える影響が注目されている。", "tokens": [{"base": "冬", "ruby": "ふゆ", "start": 0.06, "end": 0.349, "isPunct": false}, {"base": "の", "ruby": "", "start": 0.349, "end": 0.479, "isPunct": false}, {"base": "寒", "ruby": "さむ", "start": 0.479, "end": 0.768, "isPunct": false}, {"base": "さが", "ruby": "", "start": 0.768, "end": 1.028, "isPunct": false}, {"base": "厳", "ruby": "きび", "start": 1.028, "end": 1.317, "isPunct": false}, {"base": "しくなる", "ruby": "", "start": 1.317, "end": 1.837, "isPunct": false}, {"base": "につれて", "ruby": "", "start": 1.837, "end": 2.357, "isPunct": false}, {"base": "、", "ruby": "", "start": 2.357, "end": 2.588, "isPunct": true}, {"base": "住宅", "ruby": "じゅうたく", "start": 2.588, "end": 3.311, "isPunct": false}, {"base": "の", "ruby": "", "start": 3.311, "end": 3.441, "isPunct": false}, {"base": "室温", "ruby": "しつおん", "start": 3.441, "end": 4.019, "isPunct": false}, {"base": "管理", "ruby": "かんり", "start": 4.019, "end": 4.452, "isPunct": false}, {"base": "が", "ruby": "", "start": 4.452, "end": 4.582, "isPunct": false}, {"base": "健康", "ruby": "けんこう", "start": 4.582, "end": 5.16, "isPunct": false}, {"base": "に", "ruby": "", "start": 5.16, "end": 5.29, "isPunct": false}, {"base": "与", "ruby": "あた", "start": 5.29, "end": 5.579, "isPunct": false}, {"base": "える", "ruby": "", "start": 5.579, "end": 5.839, "isPunct": false}, {"base": "影響", "ruby": "えいきょう", "start": 5.839, "end": 6.561, "isPunct": false}, {"base": "が", "ruby": "", "start": 6.561, "end": 6.691, "isPunct": false}, {"base": "注目", "ruby": "ちゅうもく", "start": 6.691, "end": 7.414, "isPunct": false}, {"base": "されてい", "ruby": "", "start": 7.414, "end": 7.934, "isPunct": false}, {"base": "る", "ruby": "", "start": 7.934, "end": 8.064, "isPunct": false}, {"base": "。", "ruby": "", "start": 8.064, "end": 8.136, "isPunct": true}]}, {"id": 1, "paraIdx": 0, "start": 8.536, "end": 15.76, "plain": "とくに気をつけたいのは、脱衣所と浴室、そして寝室の間の温度差だ。", "tokens": [{"base": "とくに", "ruby": "", "start": 8.596, "end": 9.071, "isPunct": false}, {"base": "気", "ruby": "き", "start": 9.071, "end": 9.248, "isPunct": false}, {"base": "をつけた", "ruby": "", "start": 9.248, "end": 9.882, "isPunct": false}, {"base": "いのは", "ruby": "", "start": 9.882, "end": 10.357, "isPunct": false}, {"base": "、", "ruby": "", "start": 10.357, "end": 10.639, "isPunct": true}, {"base": "脱衣所", "ruby": "だついじょ", "start": 10.639, "end": 11.519, "isPunct": false}, {"base": "と", "ruby": "", "start": 11.519, "end": 11.678, "isPunct": false}, {"base": "浴室", "ruby": "よくしつ", "start": 11.678, "end": 12.382, "isPunct": false}, {"base": "、", "ruby": "", "start": 12.382, "end": 12.664, "isPunct": true}, {"base": "そして", "ruby": "", "start": 12.664, "end": 13.139, "isPunct": false}, {"base": "寝室", "ruby": "しんしつ", "start": 13.139, "end": 13.844, "isPunct": false}, {"base": "の", "ruby": "", "start": 13.844, "end": 14.002, "isPunct": false}, {"base": "間", "ruby": "あいだ", "start": 14.002, "end": 14.531, "isPunct": false}, {"base": "の", "ruby": "", "start": 14.531, "end": 14.689, "isPunct": false}, {"base": "温度差", "ruby": "おんどさ", "start": 14.689, "end": 15.393, "isPunct": false}, {"base": "だ", "ruby": "", "start": 15.393, "end": 15.552, "isPunct": false}, {"base": "。", "ruby": "", "start": 15.552, "end": 15.64, "isPunct": true}]}, {"id": 2, "paraIdx": 0, "start": 16.04, "end": 26.6, "plain": "寒い場所から暖かい場所へ急に移動すると、血圧が大きく変化し、心臓や脳に負担がかかる「ヒートショック」の恐れがある。", "tokens": [{"base": "寒", "ruby": "さむ", "start": 16.1, "end": 16.394, "isPunct": false}, {"base": "い", "ruby": "", "start": 16.394, "end": 16.527, "isPunct": false}, {"base": "場所", "ruby": "ばしょ", "start": 16.527, "end": 16.969, "isPunct": false}, {"base": "から", "ruby": "", "start": 16.969, "end": 17.234, "isPunct": false}, {"base": "暖", "ruby": "あたた", "start": 17.234, "end": 17.675, "isPunct": false}, {"base": "かい", "ruby": "", "start": 17.675, "end": 17.94, "isPunct": false}, {"base": "場所", "ruby": "ばしょ", "start": 17.94, "end": 18.382, "isPunct": false}, {"base": "へ", "ruby": "", "start": 18.382, "end": 18.515, "isPunct": false}, {"base": "急", "ruby": "きゅう", "start": 18.515, "end": 18.956, "isPunct": false}, {"base": "に", "ruby": "", "start": 18.956, "end": 19.089, "isPunct": false}, {"base": "移動", "ruby": "いどう", "start": 19.089, "end": 19.531, "isPunct": false}, {"base": "すると", "ruby": "", "start": 19.531, "end": 19.928, "isPunct": false}, {"base": "、", "ruby": "", "start": 19.928, "end": 20.164, "isPunct": true}, {"base": "血圧", "ruby": "けつあつ", "start": 20.164, "end": 20.753, "isPunct": false}, {"base": "が", "ruby": "", "start": 20.753, "end": 20.885, "isPunct": false}, {"base": "大", "ruby": "おお", "start": 20.885, "end": 21.18, "isPunct": false}, {"base": "きく", "ruby": "", "start": 21.18, "end": 21.445, "isPunct": false}, {"base": "変化", "ruby": "へんか", "start": 21.445, "end": 21.886, "isPunct": false}, {"base": "し", "ruby": "", "start": 21.886, "end": 22.019, "isPunct": false}, {"base": "、", "ruby": "", "start": 22.019, "end": 22.254, "isPunct": true}, {"base": "心臓", "ruby": "しんぞう", "start": 22.254, "end": 22.843, "isPunct": false}, {"base": "や", "ruby": "", "start": 22.843, "end": 22.976, "isPunct": false}, {"base": "脳", "ruby": "のう", "start": 22.976, "end": 23.27, "isPunct": false}, {"base": "に", "ruby": "", "start": 23.27, "end": 23.403, "isPunct": false}, {"base": "負担", "ruby": "ふたん", "start": 23.403, "end": 23.845, "isPunct": false}, {"base": "がかかる", "ruby": "", "start": 23.845, "end": 24.375, "isPunct": false}, {"base": "「", "ruby": "", "start": 24.375, "end": 24.448, "isPunct": true}, {"base": "ヒートシ", "ruby": "", "start": 24.448, "end": 24.978, "isPunct": false}, {"base": "ョック", "ruby": "", "start": 24.978, "end": 25.376, "isPunct": false}, {"base": "」", "ruby": "", "start": 25.376, "end": 25.449, "isPunct": true}, {"base": "の", "ruby": "", "start": 25.449, "end": 25.582, "isPunct": false}, {"base": "恐", "ruby": "おそ", "start": 25.582, "end": 25.876, "isPunct": false}, {"base": "れがある", "ruby": "", "start": 25.876, "end": 26.406, "isPunct": false}, {"base": "。", "ruby": "", "start": 26.406, "end": 26.48, "isPunct": true}]}, {"id": 3, "paraIdx": 1, "start": 26.88, "end": 35.136, "plain": "入浴は深い眠りにつながる効果があるとされるが、タイミングを誤ると逆の結果を招くこともある。", "tokens": [{"base": "入浴", "ruby": "にゅうよく", "start": 26.94, "end": 27.689, "isPunct": false}, {"base": "は", "ruby": "", "start": 27.689, "end": 27.824, "isPunct": false}, {"base": "深", "ruby": "ふか", "start": 27.824, "end": 28.124, "isPunct": false}, {"base": "い", "ruby": "", "start": 28.124, "end": 28.259, "isPunct": false}, {"base": "眠", "ruby": "ねむ", "start": 28.259, "end": 28.558, "isPunct": false}, {"base": "りにつな", "ruby": "", "start": 28.558, "end": 29.098, "isPunct": false}, {"base": "がる", "ruby": "", "start": 29.098, "end": 29.367, "isPunct": false}, {"base": "効果", "ruby": "こうか", "start": 29.367, "end": 29.817, "isPunct": false}, {"base": "があると", "ruby": "", "start": 29.817, "end": 30.356, "isPunct": false}, {"base": "されるが", "ruby": "", "start": 30.356, "end": 30.896, "isPunct": false}, {"base": "、", "ruby": "", "start": 30.896, "end": 31.135, "isPunct": true}, {"base": "タイミン", "ruby": "", "start": 31.135, "end": 31.675, "isPunct": false}, {"base": "グを", "ruby": "", "start": 31.675, "end": 31.944, "isPunct": false}, {"base": "誤", "ruby": "あやま", "start": 31.944, "end": 32.394, "isPunct": false}, {"base": "ると", "ruby": "", "start": 32.394, "end": 32.664, "isPunct": false}, {"base": "逆", "ruby": "ぎゃく", "start": 32.664, "end": 33.113, "isPunct": false}, {"base": "の", "ruby": "", "start": 33.113, "end": 33.248, "isPunct": false}, {"base": "結果", "ruby": "けっか", "start": 33.248, "end": 33.697, "isPunct": false}, {"base": "を", "ruby": "", "start": 33.697, "end": 33.832, "isPunct": false}, {"base": "招", "ruby": "まね", "start": 33.832, "end": 34.132, "isPunct": false}, {"base": "くことも", "ruby": "", "start": 34.132, "end": 34.671, "isPunct": false}, {"base": "ある", "ruby": "", "start": 34.671, "end": 34.941, "isPunct": false}, {"base": "。", "ruby": "", "start": 34.941, "end": 35.016, "isPunct": true}]}, {"id": 4, "paraIdx": 1, "start": 35.416, "end": 45.64, "plain": "寝る直前の入浴は体温を上げすぎて入眠を妨げるため、就寝の1時間から1時間半前までに済ませるのが理想だ。", "tokens": [{"base": "寝", "ruby": "ね", "start": 35.476, "end": 35.616, "isPunct": false}, {"base": "る", "ruby": "", "start": 35.616, "end": 35.743, "isPunct": false}, {"base": "直前", "ruby": "ちょくぜん", "start": 35.743, "end": 36.444, "isPunct": false}, {"base": "の", "ruby": "", "start": 36.444, "end": 36.57, "isPunct": false}, {"base": "入浴", "ruby": "にゅうよく", "start": 36.57, "end": 37.272, "isPunct": false}, {"base": "は", "ruby": "", "start": 37.272, "end": 37.398, "isPunct": false}, {"base": "体温", "ruby": "たいおん", "start": 37.398, "end": 37.959, "isPunct": false}, {"base": "を", "ruby": "", "start": 37.959, "end": 38.085, "isPunct": false}, {"base": "上", "ruby": "あ", "start": 38.085, "end": 38.225, "isPunct": false}, {"base": "げすぎて", "ruby": "", "start": 38.225, "end": 38.73, "isPunct": false}, {"base": "入眠", "ruby": "にゅうみん", "start": 38.73, "end": 39.432, "isPunct": false}, {"base": "を", "ruby": "", "start": 39.432, "end": 39.558, "isPunct": false}, {"base": "妨", "ruby": "さまた", "start": 39.558, "end": 39.979, "isPunct": false}, {"base": "げるため", "ruby": "", "start": 39.979, "end": 40.484, "isPunct": false}, {"base": "、", "ruby": "", "start": 40.484, "end": 40.708, "isPunct": true}, {"base": "就寝", "ruby": "しゅうしん", "start": 40.708, "end": 41.41, "isPunct": false}, {"base": "の", "ruby": "", "start": 41.41, "end": 41.536, "isPunct": false}, {"base": "1時間", "ruby": "いちじかん", "start": 41.536, "end": 42.237, "isPunct": false}, {"base": "から", "ruby": "", "start": 42.237, "end": 42.49, "isPunct": false}, {"base": "1時間半", "ruby": "いちじかんはん", "start": 42.49, "end": 43.472, "isPunct": false}, {"base": "前", "ruby": "まえ", "start": 43.472, "end": 43.752, "isPunct": false}, {"base": "までに", "ruby": "", "start": 43.752, "end": 44.131, "isPunct": false}, {"base": "済", "ruby": "す", "start": 44.131, "end": 44.272, "isPunct": false}, {"base": "ませるの", "ruby": "", "start": 44.272, "end": 44.777, "isPunct": false}, {"base": "が", "ruby": "", "start": 44.777, "end": 44.903, "isPunct": false}, {"base": "理想", "ruby": "りそう", "start": 44.903, "end": 45.324, "isPunct": false}, {"base": "だ", "ruby": "", "start": 45.324, "end": 45.45, "isPunct": false}, {"base": "。", "ruby": "", "start": 45.45, "end": 45.52, "isPunct": true}]}, {"id": 5, "paraIdx": 1, "start": 45.92, "end": 52.088, "plain": "湯上がりは体が冷めやすいため、上着を羽織るなどして保温するようにしたい。", "tokens": [{"base": "湯上", "ruby": "ゆあ", "start": 45.98, "end": 46.298, "isPunct": false}, {"base": "がりは", "ruby": "", "start": 46.298, "end": 46.727, "isPunct": false}, {"base": "体", "ruby": "からだ", "start": 46.727, "end": 47.203, "isPunct": false}, {"base": "が", "ruby": "", "start": 47.203, "end": 47.346, "isPunct": false}, {"base": "冷", "ruby": "さ", "start": 47.346, "end": 47.505, "isPunct": false}, {"base": "めやすい", "ruby": "", "start": 47.505, "end": 48.077, "isPunct": false}, {"base": "ため", "ruby": "", "start": 48.077, "end": 48.362, "isPunct": false}, {"base": "、", "ruby": "", "start": 48.362, "end": 48.617, "isPunct": true}, {"base": "上着", "ruby": "うわぎ", "start": 48.617, "end": 49.093, "isPunct": false}, {"base": "を", "ruby": "", "start": 49.093, "end": 49.236, "isPunct": false}, {"base": "羽織", "ruby": "はお", "start": 49.236, "end": 49.554, "isPunct": false}, {"base": "るなどし", "ruby": "", "start": 49.554, "end": 50.126, "isPunct": false}, {"base": "て", "ruby": "", "start": 50.126, "end": 50.268, "isPunct": false}, {"base": "保温", "ruby": "ほおん", "start": 50.268, "end": 50.745, "isPunct": false}, {"base": "するよう", "ruby": "", "start": 50.745, "end": 51.317, "isPunct": false}, {"base": "にしたい", "ruby": "", "start": 51.317, "end": 51.889, "isPunct": false}, {"base": "。", "ruby": "", "start": 51.889, "end": 51.968, "isPunct": true}]}, {"id": 6, "paraIdx": 2, "start": 52.368, "end": 63.312, "plain": "専門家は、寝室の室温を16度から18度前後に保ち、寝る前に脱衣所もあらかじめ暖めておく方法をすすめている。", "tokens": [{"base": "専門家", "ruby": "せんもんか", "start": 52.428, "end": 53.174, "isPunct": false}, {"base": "は", "ruby": "", "start": 53.174, "end": 53.309, "isPunct": false}, {"base": "、", "ruby": "", "start": 53.309, "end": 53.548, "isPunct": true}, {"base": "寝室", "ruby": "しんしつ", "start": 53.548, "end": 54.145, "isPunct": false}, {"base": "の", "ruby": "", "start": 54.145, "end": 54.279, "isPunct": false}, {"base": "室温", "ruby": "しつおん", "start": 54.279, "end": 54.876, "isPunct": false}, {"base": "を", "ruby": "", "start": 54.876, "end": 55.011, "isPunct": false}, {"base": "16度", "ruby": "じゅうろくど", "start": 55.011, "end": 55.907, "isPunct": false}, {"base": "から", "ruby": "", "start": 55.907, "end": 56.175, "isPunct": false}, {"base": "18度", "ruby": "じゅうはちど", "start": 56.175, "end": 57.071, "isPunct": false}, {"base": "前後", "ruby": "ぜんご", "start": 57.071, "end": 57.519, "isPunct": false}, {"base": "に", "ruby": "", "start": 57.519, "end": 57.653, "isPunct": false}, {"base": "保", "ruby": "たも", "start": 57.653, "end": 57.952, "isPunct": false}, {"base": "ち", "ruby": "", "start": 57.952, "end": 58.086, "isPunct": false}, {"base": "、", "ruby": "", "start": 58.086, "end": 58.325, "isPunct": true}, {"base": "寝", "ruby": "ね", "start": 58.325, "end": 58.474, "isPunct": false}, {"base": "る", "ruby": "", "start": 58.474, "end": 58.609, "isPunct": false}, {"base": "前", "ruby": "まえ", "start": 58.609, "end": 58.907, "isPunct": false}, {"base": "に", "ruby": "", "start": 58.907, "end": 59.042, "isPunct": false}, {"base": "脱衣所", "ruby": "だついじょ", "start": 59.042, "end": 59.788, "isPunct": false}, {"base": "もあらか", "ruby": "", "start": 59.788, "end": 60.326, "isPunct": false}, {"base": "じめ", "ruby": "", "start": 60.326, "end": 60.594, "isPunct": false}, {"base": "暖", "ruby": "あたた", "start": 60.594, "end": 61.042, "isPunct": false}, {"base": "めておく", "ruby": "", "start": 61.042, "end": 61.58, "isPunct": false}, {"base": "方法", "ruby": "ほうほう", "start": 61.58, "end": 62.177, "isPunct": false}, {"base": "をすすめ", "ruby": "", "start": 62.177, "end": 62.714, "isPunct": false}, {"base": "ている", "ruby": "", "start": 62.714, "end": 63.117, "isPunct": false}, {"base": "。", "ruby": "", "start": 63.117, "end": 63.192, "isPunct": true}]}, {"id": 7, "paraIdx": 2, "start": 63.592, "end": 71.344, "plain": "さらに、日中からこまめに水分をとり、夕方以降はカフェインを控えることも大切だ。", "tokens": [{"base": "さらに", "ruby": "", "start": 63.652, "end": 64.076, "isPunct": false}, {"base": "、", "ruby": "", "start": 64.076, "end": 64.328, "isPunct": true}, {"base": "日中", "ruby": "にっちゅう", "start": 64.328, "end": 65.113, "isPunct": false}, {"base": "からこま", "ruby": "", "start": 65.113, "end": 65.679, "isPunct": false}, {"base": "めに", "ruby": "", "start": 65.679, "end": 65.961, "isPunct": false}, {"base": "水分", "ruby": "すいぶん", "start": 65.961, "end": 66.59, "isPunct": false}, {"base": "をとり", "ruby": "", "start": 66.59, "end": 67.014, "isPunct": false}, {"base": "、", "ruby": "", "start": 67.014, "end": 67.265, "isPunct": true}, {"base": "夕方", "ruby": "ゆうがた", "start": 67.265, "end": 67.894, "isPunct": false}, {"base": "以降", "ruby": "いこう", "start": 67.894, "end": 68.365, "isPunct": false}, {"base": "はカフェ", "ruby": "", "start": 68.365, "end": 68.93, "isPunct": false}, {"base": "インを", "ruby": "", "start": 68.93, "end": 69.355, "isPunct": false}, {"base": "控", "ruby": "ひか", "start": 69.355, "end": 69.669, "isPunct": false}, {"base": "えること", "ruby": "", "start": 69.669, "end": 70.234, "isPunct": false}, {"base": "も", "ruby": "", "start": 70.234, "end": 70.376, "isPunct": false}, {"base": "大切", "ruby": "たいせつ", "start": 70.376, "end": 71.004, "isPunct": false}, {"base": "だ", "ruby": "", "start": 71.004, "end": 71.145, "isPunct": false}, {"base": "。", "ruby": "", "start": 71.145, "end": 71.224, "isPunct": true}]}, {"id": 8, "paraIdx": 2, "start": 71.624, "end": 79.76, "plain": "小さな工夫を積み重ねることで、冬の健康リスクを減らし、質の高い眠りを得ることができる。", "tokens": [{"base": "小", "ruby": "ちい", "start": 71.684, "end": 72.002, "isPunct": false}, {"base": "さな", "ruby": "", "start": 72.002, "end": 72.289, "isPunct": false}, {"base": "工夫", "ruby": "くふう", "start": 72.289, "end": 72.766, "isPunct": false}, {"base": "を", "ruby": "", "start": 72.766, "end": 72.909, "isPunct": false}, {"base": "積", "ruby": "つ", "start": 72.909, "end": 73.068, "isPunct": false}, {"base": "み", "ruby": "", "start": 73.068, "end": 73.212, "isPunct": false}, {"base": "重", "ruby": "かさ", "start": 73.212, "end": 73.53, "isPunct": false}, {"base": "ねること", "ruby": "", "start": 73.53, "end": 74.103, "isPunct": false}, {"base": "で", "ruby": "", "start": 74.103, "end": 74.246, "isPunct": false}, {"base": "、", "ruby": "", "start": 74.246, "end": 74.5, "isPunct": true}, {"base": "冬", "ruby": "ふゆ", "start": 74.5, "end": 74.819, "isPunct": false}, {"base": "の", "ruby": "", "start": 74.819, "end": 74.962, "isPunct": false}, {"base": "健康", "ruby": "けんこう", "start": 74.962, "end": 75.598, "isPunct": false}, {"base": "リスクを", "ruby": "", "start": 75.598, "end": 76.171, "isPunct": false}, {"base": "減", "ruby": "へ", "start": 76.171, "end": 76.33, "isPunct": false}, {"base": "らし", "ruby": "", "start": 76.33, "end": 76.617, "isPunct": false}, {"base": "、", "ruby": "", "start": 76.617, "end": 76.871, "isPunct": true}, {"base": "質", "ruby": "しつ", "start": 76.871, "end": 77.19, "isPunct": false}, {"base": "の", "ruby": "", "start": 77.19, "end": 77.333, "isPunct": false}, {"base": "高", "ruby": "たか", "start": 77.333, "end": 77.651, "isPunct": false}, {"base": "い", "ruby": "", "start": 77.651, "end": 77.794, "isPunct": false}, {"base": "眠", "ruby": "ねむ", "start": 77.794, "end": 78.112, "isPunct": false}, {"base": "りを", "ruby": "", "start": 78.112, "end": 78.399, "isPunct": false}, {"base": "得", "ruby": "え", "start": 78.399, "end": 78.558, "isPunct": false}, {"base": "ることが", "ruby": "", "start": 78.558, "end": 79.131, "isPunct": false}, {"base": "できる", "ruby": "", "start": 79.131, "end": 79.56, "isPunct": false}, {"base": "。", "ruby": "", "start": 79.56, "end": 79.64, "isPunct": true}]}], "quiz": [{"num": 1, "question": "この記事によると、冬に入浴する理想的なタイミングはいつですか。", "options": [{"num": 1, "text": "寝る直前に入って、体温をしっかり上げてからすぐ布団に入る"}, {"num": 2, "text": "就寝の1時間から1時間半前までに入浴を済ませる"}, {"num": 3, "text": "朝起きてすぐに入って、日中の体温を上げる"}, {"num": 4, "text": "夕食を食べた直後に、なるべく熱いお湯に長くつかる"}], "answer": 2, "explanation": ""}, {"num": 2, "question": "専門家がすすめている冬の健康管理・快眠の方法として、本文の内容と合っていないものはどれですか。", "options": [{"num": 1, "text": "寝室の室温を16度から18度前後に保つこと"}, {"num": 2, "text": "寝る前に脱衣所をあらかじめ暖めておくこと"}, {"num": 3, "text": "日中からこまめに水分をとること"}, {"num": 4, "text": "夕方以降もカフェインを多くとって体を温めること"}], "answer": 4, "explanation": ""}], "vocabAudio": ["../audio/ea446402154ecaf0.m4a", "../audio/ede5512d3fce45b3.m4a", "../audio/4fbdb7aec42e442e.m4a", "../audio/d11468dc178b48db.m4a", "../audio/200e2c1857e5d294.m4a", "../audio/884dd5706537d56b.m4a", "../audio/d380c556f4461433.m4a", "../audio/2a654b96646c26c6.m4a", "../audio/98ed2743350b702d.m4a", "../audio/9c5084ec9376ae66.m4a"]};
+  const audio = document.getElementById("audio");
+  const btnPlay = document.getElementById("btnPlay");
+  const seekBar = document.getElementById("seekBar");
+  const curTimeEl = document.getElementById("curTime");
+  const totTimeEl = document.getElementById("totTime");
+  const tokEls = Array.from(document.querySelectorAll(".tok"));
+  const sentEls = Array.from(document.querySelectorAll(".sent"));
+
+  let loopSentence = false;
+  let activeSid = 0;
+  let kanaMode = localStorage.getItem("jlpt_kana_mode") || "kata";
+  let showZh = false;
+  let rafId = null;
+
+  function toKata(s) {
+    return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  }
+
+  function applyKanaMode() {
+    const isOff = kanaMode === "off";
+    document.getElementById("articleBox").classList.toggle("hide-ruby", isOff);
+    document.querySelectorAll("rt[data-hira]").forEach(rt => {
+      const h = rt.dataset.hira || "";
+      rt.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    document.querySelectorAll(".v-read[data-hira]").forEach(td => {
+      const h = td.dataset.hira || "";
+      td.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    const btn = document.getElementById("btnRuby");
+    if (btn) {
+      btn.classList.toggle("active", !isOff);
+      btn.textContent = kanaMode === "kata" ? "ア 假名：片假名" : (kanaMode === "hira" ? "あ 假名：平假名" : "仮 假名：隱藏");
+    }
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  audio.addEventListener("loadedmetadata", () => {
+    seekBar.max = audio.duration || 100;
+    totTimeEl.textContent = fmtTime(audio.duration);
+  });
+
+  audio.addEventListener("play", () => {
+    btnPlay.textContent = "⏸ 暫停朗讀";
+    startSyncLoop();
+  });
+
+  audio.addEventListener("pause", () => {
+    btnPlay.textContent = "▶ 播放朗讀";
+    stopSyncLoop();
+  });
+
+  audio.addEventListener("ended", () => {
+    btnPlay.textContent = "▶ 重新播放";
+    stopSyncLoop();
+  });
+
+  function togglePlay() {
+    if (audio.paused) audio.play();
+    else audio.pause();
+  }
+
+  function setSpeed(rate) {
+    audio.playbackRate = rate;
+    document.querySelectorAll(".spd-btn").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.spd) === rate);
+    });
+  }
+
+  function toggleLoopSentence() {
+    loopSentence = !loopSentence;
+    const btn = document.getElementById("btnLoopSent");
+    btn.classList.toggle("active", loopSentence);
+    btn.textContent = loopSentence ? "🔁 單句循環：開" : "🔁 單句循環：關";
+  }
+
+  function toggleRuby() {
+    kanaMode = kanaMode === "kata" ? "hira" : (kanaMode === "hira" ? "off" : "kata");
+    localStorage.setItem("jlpt_kana_mode", kanaMode);
+    applyKanaMode();
+  }
+  applyKanaMode();
+
+  function toggleZh() {
+    showZh = !showZh;
+    document.getElementById("zhBox").classList.toggle("hidden", !showZh);
+    document.getElementById("zhHint").style.display = showZh ? "none" : "block";
+    const btn = document.getElementById("btnZh");
+    btn.classList.toggle("active", showZh);
+    btn.textContent = showZh ? "譯 翻譯：顯示" : "譯 翻譯：隱藏";
+  }
+
+  function jumpTo(sec, sid) {
+    activeSid = sid;
+    audio.currentTime = Math.max(0, sec - 0.03);
+    updateHighlight(audio.currentTime);
+    if (audio.paused) audio.play();
+  }
+
+  function onSeek(val) {
+    audio.currentTime = Number(val);
+    updateHighlight(audio.currentTime);
+  }
+
+  function updateHighlight(t) {
+    seekBar.value = t;
+    curTimeEl.textContent = fmtTime(t);
+
+    // 單句循環偵測
+    if (loopSentence && !audio.paused) {
+      const curSent = DATA.sentences[activeSid];
+      if (curSent && t >= curSent.end) {
+        audio.currentTime = curSent.start;
+        t = curSent.start;
+      }
+    }
+
+    // 找目前所在句子
+    let foundSid = -1;
+    for (const s of DATA.sentences) {
+      if (t >= s.start - 0.05 && t <= s.end + 0.15) {
+        foundSid = s.id;
+        break;
+      }
+    }
+    if (foundSid !== -1 && !loopSentence) activeSid = foundSid;
+
+    sentEls.forEach(el => {
+      el.classList.toggle("active-sent", Number(el.dataset.sid) === foundSid);
+    });
+
+    let activeTokEl = null;
+    for (const el of tokEls) {
+      const st = Number(el.dataset.start);
+      const ed = Number(el.dataset.end);
+      const isNow = t >= st && t < ed;
+      el.classList.toggle("active-tok", isNow);
+      if (isNow) activeTokEl = el;
+    }
+  }
+
+  function startSyncLoop() {
+    stopSyncLoop();
+    const tick = () => {
+      updateHighlight(audio.currentTime);
+      if (!audio.paused) rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopSyncLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  const vocabPlayer = new Audio();
+
+  function playVocab(idx) {
+    const b64 = (DATA.vocabAudio || [])[idx];
+    if (!b64) return;
+    if (!audio.paused) audio.pause();
+    document.querySelectorAll(".v-row").forEach(r => r.classList.remove("v-playing"));
+    const rowEl = document.getElementById("vrow-" + idx);
+    if (rowEl) rowEl.classList.add("v-playing");
+    vocabPlayer.pause();
+    vocabPlayer.setAttribute("playsinline", "");
+    vocabPlayer.setAttribute("playsinline", ""); vocabPlayer.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64); vocabPlayer.load();
+    vocabPlayer.load();
+    vocabPlayer.onended = () => { if (rowEl) rowEl.classList.remove("v-playing"); };
+    vocabPlayer.play();
+  }
+
+  function pickOpt(qNum, optNum) {
+    const q = DATA.quiz.find(x => x.num === qNum);
+    if (!q) return;
+    const btns = document.querySelectorAll(`.q-opt[data-q="${qNum}"]`);
+    btns.forEach(b => {
+      const n = Number(b.dataset.opt);
+      b.classList.remove("correct", "wrong");
+      if (n === q.answer) b.classList.add("correct");
+      else if (n === optNum && optNum !== q.answer) b.classList.add("wrong");
+    });
+    const fb = document.getElementById(`qfb-${qNum}`);
+    const isOk = optNum === q.answer;
+    fb.innerHTML = `<strong>${isOk ? "✅ 答對了！" : "❌ 再看一次喔！正解是選項 " + q.answer}</strong><br/>${q.explanation}`;
+    fb.classList.add("show");
+  }
+</script>
+</body>
+</html>
