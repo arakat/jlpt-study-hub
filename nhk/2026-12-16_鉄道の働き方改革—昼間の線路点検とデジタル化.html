@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>📰 2026-12-16 每日 NHK 主題精讀短文：鉄道の働き方改革—昼間の線路点検とデジタル化</title>
+<style>
+  :root {
+    --primary: #1f4e78;
+    --accent: #2e75b6;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --sent-hi: #e0f2fe;
+    --tok-hi: #fde047;
+    --tok-hi-text: #0f172a;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    padding: 18px 16px 14px;
+  }
+  header h1 { margin: 0; font-size: 18px; line-height: 1.4; }
+  header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+
+  .player-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+    padding: 10px 14px;
+  }
+  .player-inner { max-width: 820px; margin: 0 auto; }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-play {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 108px;
+  }
+  .btn-chip {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .speed-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+
+  .jp-para {
+    font-size: 20px;
+    line-height: 2.35;
+    margin: 0 0 16px;
+    letter-spacing: 0.03em;
+  }
+  .jp-para:last-child { margin-bottom: 0; }
+  .hide-ruby rt { display: none; }
+  ruby rt {
+    font-size: 11px;
+    color: #475569;
+    font-weight: 500;
+  }
+  .sent {
+    border-radius: 6px;
+    padding: 2px 1px;
+    transition: background-color 0.15s ease;
+  }
+  .sent.active-sent {
+    background: var(--sent-hi);
+  }
+  .tok {
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 1px 1px;
+    transition: background-color 0.08s ease;
+  }
+  .tok:hover {
+    background: #fef9c3;
+  }
+  .tok.active-tok {
+    background: var(--tok-hi);
+    color: var(--tok-hi-text);
+    box-shadow: 0 0 0 2px var(--tok-hi);
+    font-weight: 700;
+  }
+
+  .zh-box {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #334155;
+  }
+  .zh-box.hidden { display: none; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+
+  .g-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .g-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .g-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; font-size: 15px; }
+  .g-item ul { margin: 4px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+
+  .quiz-card { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .quiz-card:last-child { border-bottom: none; margin-bottom: 0; }
+  .q-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; line-height: 1.5; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .q-opt:hover { background: #f8fafc; }
+  .opt-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .q-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .q-opt.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .q-feedback { margin-top: 10px; font-size: 13px; line-height: 1.65; padding: 10px 12px; border-radius: 8px; display: none; }
+  .q-feedback.show { display: block; background: #f8fafc; border-left: 4px solid var(--accent); }
+
+  .tip { font-size: 12px; color: var(--muted); margin: -4px 0 12px; }
+  .v-row { cursor: pointer; transition: background-color 0.15s ease; }
+  .v-row:hover { background: #f0f9ff; }
+  .v-row.v-playing { background: #fef08a !important; }
+  .v-word-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .v-spk {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 999px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .v-row.v-playing .v-spk { background: var(--primary); color: #fff; border-color: var(--primary); }
+</style>
+</head>
+<body>
+<div id="jlpt-home-back-bar" style="background:#163a5a;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;"><a href="../index.html" style="color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,0.18);padding:5px 12px;border-radius:999px;">← 回學習首頁</a><span style="color:rgba(255,255,255,0.8);font-size:11px;">JLPT 每日學習站</span></div>
+  <header>
+    <h1>📰 2026-12-16 每日 NHK 主題精讀短文：鉄道の働き方改革—昼間の線路点検とデジタル化</h1>
+    <p>JLPT N3→N2 每日精讀互動網頁｜點任意文字即可跳播｜支援變速即時逐詞高光</p>
+  </header>
+
+  <div class="player-bar">
+    <div class="player-inner">
+      <div class="ctrl-row">
+        <button id="btnPlay" class="btn-play" onclick="togglePlay()">▶ 播放朗讀</button>
+        <button id="btnLoopSent" class="btn-chip" onclick="toggleLoopSentence()">🔁 單句循環：關</button>
+        <button id="btnRuby" class="btn-chip active" onclick="toggleRuby()">あ 假名：平假名</button>
+        <button id="btnZh" class="btn-chip" onclick="toggleZh()">譯 翻譯：隱藏</button>
+      </div>
+      <div class="progress-row">
+        <span id="curTime">00:00</span>
+        <input id="seekBar" type="range" min="0" max="100" step="0.05" value="0" oninput="onSeek(this.value)" />
+        <span id="totTime">00:00</span>
+      </div>
+      <div class="speed-row">
+        <span>播放速度：</span>
+        <button class="btn-chip spd-btn" data-spd="0.7" onclick="setSpeed(0.7)">0.7x 慢速</button>
+        <button class="btn-chip spd-btn" data-spd="0.85" onclick="setSpeed(0.85)">0.85x 跟讀</button>
+        <button class="btn-chip spd-btn active" data-spd="1" onclick="setSpeed(1)">1.0x 標準</button>
+        <button class="btn-chip spd-btn" data-spd="1.2" onclick="setSpeed(1.2)">1.2x 進階</button>
+        <button class="btn-chip spd-btn" data-spd="1.4" onclick="setSpeed(1.4)">1.4x 挑戰</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="none" playsinline src="../audio/6f79852c0eaa5b87.m4a"></audio>
+
+  <div class="container">
+    <div class="card">
+      <h2>📖 日文本文（跟著語音同步高光）</h2>
+      <div class="tip">💡 點擊任何一個日文字詞，語音會立刻跳到該處開始唸；開啟「🔁 單句循環」可無限重複練習同一句！</div>
+      <div id="articleBox"><p class="jp-para"><span class="sent" id="sent-0" data-sid="0"><span class="tok" data-sid="0" data-start="0.06" data-end="0.637" onclick="jumpTo(0.06, 0)"><ruby>鉄道<rt data-hira="てつどう">てつどう</rt></ruby></span><span class="tok" data-sid="0" data-start="0.637" data-end="0.767" onclick="jumpTo(0.637, 0)">を</span><span class="tok" data-sid="0" data-start="0.767" data-end="1.344" onclick="jumpTo(0.767, 0)"><ruby>運行<rt data-hira="うんこう">うんこう</rt></ruby></span><span class="tok" data-sid="0" data-start="1.344" data-end="1.603" onclick="jumpTo(1.344, 0)">する</span><span class="tok" data-sid="0" data-start="1.603" data-end="2.18" onclick="jumpTo(1.603, 0)"><ruby>各社<rt data-hira="かくしゃ">かくしゃ</rt></ruby></span><span class="tok" data-sid="0" data-start="2.18" data-end="2.31" onclick="jumpTo(2.18, 0)">は</span><span class="tok" data-sid="0" data-start="2.31" data-end="2.541" onclick="jumpTo(2.31, 0)">、</span><span class="tok" data-sid="0" data-start="2.541" data-end="3.406" onclick="jumpTo(2.541, 0)"><ruby>人手不足<rt data-hira="ひとでぶそく">ひとでぶそく</rt></ruby></span><span class="tok" data-sid="0" data-start="3.406" data-end="3.536" onclick="jumpTo(3.406, 0)">と</span><span class="tok" data-sid="0" data-start="3.536" data-end="3.969" onclick="jumpTo(3.536, 0)"><ruby>働<rt data-hira="はたら">はたら</rt></ruby></span><span class="tok" data-sid="0" data-start="3.969" data-end="4.099" onclick="jumpTo(3.969, 0)">き</span><span class="tok" data-sid="0" data-start="4.099" data-end="4.387" onclick="jumpTo(4.099, 0)"><ruby>方<rt data-hira="かた">かた</rt></ruby></span><span class="tok" data-sid="0" data-start="4.387" data-end="4.964" onclick="jumpTo(4.387, 0)"><ruby>改革<rt data-hira="かいかく">かいかく</rt></ruby></span><span class="tok" data-sid="0" data-start="4.964" data-end="5.094" onclick="jumpTo(4.964, 0)">を</span><span class="tok" data-sid="0" data-start="5.094" data-end="5.671" onclick="jumpTo(5.094, 0)"><ruby>背景<rt data-hira="はいけい">はいけい</rt></ruby></span><span class="tok" data-sid="0" data-start="5.671" data-end="5.801" onclick="jumpTo(5.671, 0)">に</span><span class="tok" data-sid="0" data-start="5.801" data-end="6.031" onclick="jumpTo(5.801, 0)">、</span><span class="tok" data-sid="0" data-start="6.031" data-end="6.464" onclick="jumpTo(6.031, 0)"><ruby>線路<rt data-hira="せんろ">せんろ</rt></ruby></span><span class="tok" data-sid="0" data-start="6.464" data-end="6.594" onclick="jumpTo(6.464, 0)">の</span><span class="tok" data-sid="0" data-start="6.594" data-end="7.171" onclick="jumpTo(6.594, 0)"><ruby>点検<rt data-hira="てんけん">てんけん</rt></ruby></span><span class="tok" data-sid="0" data-start="7.171" data-end="7.748" onclick="jumpTo(7.171, 0)"><ruby>作業<rt data-hira="さぎょう">さぎょう</rt></ruby></span><span class="tok" data-sid="0" data-start="7.748" data-end="7.878" onclick="jumpTo(7.748, 0)">の</span><span class="tok" data-sid="0" data-start="7.878" data-end="8.31" onclick="jumpTo(7.878, 0)"><ruby>時間<rt data-hira="じかん">じかん</rt></ruby></span><span class="tok" data-sid="0" data-start="8.31" data-end="8.44" onclick="jumpTo(8.31, 0)">を</span><span class="tok" data-sid="0" data-start="8.44" data-end="8.729" onclick="jumpTo(8.44, 0)"><ruby>大<rt data-hira="おお">おお</rt></ruby></span><span class="tok" data-sid="0" data-start="8.729" data-end="8.988" onclick="jumpTo(8.729, 0)">きく</span><span class="tok" data-sid="0" data-start="8.988" data-end="9.133" onclick="jumpTo(8.988, 0)"><ruby>変<rt data-hira="か">か</rt></ruby></span><span class="tok" data-sid="0" data-start="9.133" data-end="9.262" onclick="jumpTo(9.133, 0)">え</span><span class="tok" data-sid="0" data-start="9.262" data-end="9.551" onclick="jumpTo(9.262, 0)"><ruby>始<rt data-hira="はじ">はじ</rt></ruby></span><span class="tok" data-sid="0" data-start="9.551" data-end="10.07" onclick="jumpTo(9.551, 0)">めていま</span><span class="tok" data-sid="0" data-start="10.07" data-end="10.2" onclick="jumpTo(10.07, 0)">す</span><span class="tok" data-sid="0" data-start="10.2" data-end="10.272" onclick="jumpTo(10.2, 0)">。</span></span><span class="sent" id="sent-1" data-sid="1"><span class="tok" data-sid="1" data-start="10.732" data-end="11.238" onclick="jumpTo(10.732, 1)">これまで</span><span class="tok" data-sid="1" data-start="11.238" data-end="11.799" onclick="jumpTo(11.238, 1)"><ruby>点検<rt data-hira="てんけん">てんけん</rt></ruby></span><span class="tok" data-sid="1" data-start="11.799" data-end="11.926" onclick="jumpTo(11.799, 1)">は</span><span class="tok" data-sid="1" data-start="11.926" data-end="12.151" onclick="jumpTo(11.926, 1)">、</span><span class="tok" data-sid="1" data-start="12.151" data-end="12.572" onclick="jumpTo(12.151, 1)"><ruby>最後<rt data-hira="さいご">さいご</rt></ruby></span><span class="tok" data-sid="1" data-start="12.572" data-end="12.698" onclick="jumpTo(12.572, 1)">の</span><span class="tok" data-sid="1" data-start="12.698" data-end="13.26" onclick="jumpTo(12.698, 1)"><ruby>電車<rt data-hira="でんしゃ">でんしゃ</rt></ruby></span><span class="tok" data-sid="1" data-start="13.26" data-end="13.387" onclick="jumpTo(13.26, 1)">が</span><span class="tok" data-sid="1" data-start="13.387" data-end="13.667" onclick="jumpTo(13.387, 1)"><ruby>走<rt data-hira="はし">はし</rt></ruby></span><span class="tok" data-sid="1" data-start="13.667" data-end="13.92" onclick="jumpTo(13.667, 1)">った</span><span class="tok" data-sid="1" data-start="13.92" data-end="14.201" onclick="jumpTo(13.92, 1)"><ruby>後<rt data-hira="あと">あと</rt></ruby></span><span class="tok" data-sid="1" data-start="14.201" data-end="14.328" onclick="jumpTo(14.201, 1)">の</span><span class="tok" data-sid="1" data-start="14.328" data-end="14.749" onclick="jumpTo(14.328, 1)"><ruby>深夜<rt data-hira="しんや">しんや</rt></ruby></span><span class="tok" data-sid="1" data-start="14.749" data-end="14.875" onclick="jumpTo(14.749, 1)">に</span><span class="tok" data-sid="1" data-start="14.875" data-end="15.718" onclick="jumpTo(14.875, 1)"><ruby>集中<rt data-hira="しゅうちゅう">しゅうちゅう</rt></ruby></span><span class="tok" data-sid="1" data-start="15.718" data-end="16.224" onclick="jumpTo(15.718, 1)">していま</span><span class="tok" data-sid="1" data-start="16.224" data-end="16.603" onclick="jumpTo(16.224, 1)">したが</span><span class="tok" data-sid="1" data-start="16.603" data-end="16.828" onclick="jumpTo(16.603, 1)">、</span><span class="tok" data-sid="1" data-start="16.828" data-end="17.67" onclick="jumpTo(16.828, 1)"><ruby>作業員<rt data-hira="さぎょういん">さぎょういん</rt></ruby></span><span class="tok" data-sid="1" data-start="17.67" data-end="17.797" onclick="jumpTo(17.67, 1)">が</span><span class="tok" data-sid="1" data-start="17.797" data-end="18.218" onclick="jumpTo(17.797, 1)"><ruby>不足<rt data-hira="ふそく">ふそく</rt></ruby></span><span class="tok" data-sid="1" data-start="18.218" data-end="18.471" onclick="jumpTo(18.218, 1)">する</span><span class="tok" data-sid="1" data-start="18.471" data-end="18.752" onclick="jumpTo(18.471, 1)"><ruby>中<rt data-hira="なか">なか</rt></ruby></span><span class="tok" data-sid="1" data-start="18.752" data-end="18.977" onclick="jumpTo(18.752, 1)">、</span><span class="tok" data-sid="1" data-start="18.977" data-end="19.398" onclick="jumpTo(18.977, 1)"><ruby>夜勤<rt data-hira="やきん">やきん</rt></ruby></span><span class="tok" data-sid="1" data-start="19.398" data-end="19.777" onclick="jumpTo(19.398, 1)">による</span><span class="tok" data-sid="1" data-start="19.777" data-end="20.198" onclick="jumpTo(19.777, 1)"><ruby>体<rt data-hira="からだ">からだ</rt></ruby></span><span class="tok" data-sid="1" data-start="20.198" data-end="20.451" onclick="jumpTo(20.198, 1)">への</span><span class="tok" data-sid="1" data-start="20.451" data-end="20.873" onclick="jumpTo(20.451, 1)"><ruby>負担<rt data-hira="ふたん">ふたん</rt></ruby></span><span class="tok" data-sid="1" data-start="20.873" data-end="20.999" onclick="jumpTo(20.873, 1)">が</span><span class="tok" data-sid="1" data-start="20.999" data-end="21.28" onclick="jumpTo(20.999, 1)"><ruby>大<rt data-hira="おお">おお</rt></ruby></span><span class="tok" data-sid="1" data-start="21.28" data-end="21.533" onclick="jumpTo(21.28, 1)">きな</span><span class="tok" data-sid="1" data-start="21.533" data-end="22.095" onclick="jumpTo(21.533, 1)"><ruby>問題<rt data-hira="もんだい">もんだい</rt></ruby></span><span class="tok" data-sid="1" data-start="22.095" data-end="22.6" onclick="jumpTo(22.095, 1)">になって</span><span class="tok" data-sid="1" data-start="22.6" data-end="23.106" onclick="jumpTo(22.6, 1)">いました</span><span class="tok" data-sid="1" data-start="23.106" data-end="23.176" onclick="jumpTo(23.106, 1)">。</span></span></p><p class="jp-para"><span class="sent" id="sent-2" data-sid="2"><span class="tok" data-sid="2" data-start="23.636" data-end="24.154" onclick="jumpTo(23.636, 2)">そのため</span><span class="tok" data-sid="2" data-start="24.154" data-end="24.384" onclick="jumpTo(24.154, 2)">、</span><span class="tok" data-sid="2" data-start="24.384" data-end="25.103" onclick="jumpTo(24.384, 2)"><ruby>利用者<rt data-hira="りようしゃ">りようしゃ</rt></ruby></span><span class="tok" data-sid="2" data-start="25.103" data-end="25.39" onclick="jumpTo(25.103, 2)"><ruby>数<rt data-hira="すう">すう</rt></ruby></span><span class="tok" data-sid="2" data-start="25.39" data-end="25.52" onclick="jumpTo(25.39, 2)">が</span><span class="tok" data-sid="2" data-start="25.52" data-end="25.807" onclick="jumpTo(25.52, 2)"><ruby>少<rt data-hira="すく">すく</rt></ruby></span><span class="tok" data-sid="2" data-start="25.807" data-end="26.066" onclick="jumpTo(25.807, 2)">ない</span><span class="tok" data-sid="2" data-start="26.066" data-end="26.785" onclick="jumpTo(26.066, 2)"><ruby>日中<rt data-hira="にっちゅう">にっちゅう</rt></ruby></span><span class="tok" data-sid="2" data-start="26.785" data-end="26.915" onclick="jumpTo(26.785, 2)">の</span><span class="tok" data-sid="2" data-start="26.915" data-end="27.634" onclick="jumpTo(26.915, 2)"><ruby>時間帯<rt data-hira="じかんたい">じかんたい</rt></ruby></span><span class="tok" data-sid="2" data-start="27.634" data-end="27.763" onclick="jumpTo(27.634, 2)">を</span><span class="tok" data-sid="2" data-start="27.763" data-end="28.626" onclick="jumpTo(27.763, 2)"><ruby>計画的<rt data-hira="けいかくてき">けいかくてき</rt></ruby></span><span class="tok" data-sid="2" data-start="28.626" data-end="28.755" onclick="jumpTo(28.626, 2)">に</span><span class="tok" data-sid="2" data-start="28.755" data-end="28.899" onclick="jumpTo(28.755, 2)"><ruby>止<rt data-hira="と">と</rt></ruby></span><span class="tok" data-sid="2" data-start="28.899" data-end="29.029" onclick="jumpTo(28.899, 2)">め</span><span class="tok" data-sid="2" data-start="29.029" data-end="29.259" onclick="jumpTo(29.029, 2)">、</span><span class="tok" data-sid="2" data-start="29.259" data-end="29.546" onclick="jumpTo(29.259, 2)"><ruby>昼<rt data-hira="ひる">ひる</rt></ruby></span><span class="tok" data-sid="2" data-start="29.546" data-end="29.676" onclick="jumpTo(29.546, 2)">の</span><span class="tok" data-sid="2" data-start="29.676" data-end="30.251" onclick="jumpTo(29.676, 2)"><ruby>作業<rt data-hira="さぎょう">さぎょう</rt></ruby></span><span class="tok" data-sid="2" data-start="30.251" data-end="30.38" onclick="jumpTo(30.251, 2)">に</span><span class="tok" data-sid="2" data-start="30.38" data-end="30.524" onclick="jumpTo(30.38, 2)"><ruby>切<rt data-hira="き">き</rt></ruby></span><span class="tok" data-sid="2" data-start="30.524" data-end="30.654" onclick="jumpTo(30.524, 2)">り</span><span class="tok" data-sid="2" data-start="30.654" data-end="30.797" onclick="jumpTo(30.654, 2)"><ruby>替<rt data-hira="か">か</rt></ruby></span><span class="tok" data-sid="2" data-start="30.797" data-end="31.056" onclick="jumpTo(30.797, 2)">える</span><span class="tok" data-sid="2" data-start="31.056" data-end="31.488" onclick="jumpTo(31.056, 2)"><ruby>線路<rt data-hira="せんろ">せんろ</rt></ruby></span><span class="tok" data-sid="2" data-start="31.488" data-end="31.617" onclick="jumpTo(31.488, 2)">も</span><span class="tok" data-sid="2" data-start="31.617" data-end="31.761" onclick="jumpTo(31.617, 2)"><ruby>出<rt data-hira="で">で</rt></ruby></span><span class="tok" data-sid="2" data-start="31.761" data-end="32.279" onclick="jumpTo(31.761, 2)">てきまし</span><span class="tok" data-sid="2" data-start="32.279" data-end="32.408" onclick="jumpTo(32.279, 2)">た</span><span class="tok" data-sid="2" data-start="32.408" data-end="32.48" onclick="jumpTo(32.408, 2)">。</span></span><span class="sent" id="sent-3" data-sid="3"><span class="tok" data-sid="3" data-start="32.94" data-end="33.522" onclick="jumpTo(32.94, 3)"><ruby>点検<rt data-hira="てんけん">てんけん</rt></ruby></span><span class="tok" data-sid="3" data-start="33.522" data-end="33.653" onclick="jumpTo(33.522, 3)">の</span><span class="tok" data-sid="3" data-start="33.653" data-end="34.236" onclick="jumpTo(33.653, 3)"><ruby>内容<rt data-hira="ないよう">ないよう</rt></ruby></span><span class="tok" data-sid="3" data-start="34.236" data-end="34.367" onclick="jumpTo(34.236, 3)">を</span><span class="tok" data-sid="3" data-start="34.367" data-end="34.658" onclick="jumpTo(34.367, 3)"><ruby>細<rt data-hira="こま">こま</rt></ruby></span><span class="tok" data-sid="3" data-start="34.658" data-end="34.92" onclick="jumpTo(34.658, 3)">かく</span><span class="tok" data-sid="3" data-start="34.92" data-end="35.066" onclick="jumpTo(34.92, 3)"><ruby>分<rt data-hira="わ">わ</rt></ruby></span><span class="tok" data-sid="3" data-start="35.066" data-end="35.197" onclick="jumpTo(35.066, 3)">け</span><span class="tok" data-sid="3" data-start="35.197" data-end="35.43" onclick="jumpTo(35.197, 3)">、</span><span class="tok" data-sid="3" data-start="35.43" data-end="36.012" onclick="jumpTo(35.43, 3)"><ruby>必要<rt data-hira="ひつよう">ひつよう</rt></ruby></span><span class="tok" data-sid="3" data-start="36.012" data-end="36.143" onclick="jumpTo(36.012, 3)">な</span><span class="tok" data-sid="3" data-start="36.143" data-end="36.58" onclick="jumpTo(36.143, 3)"><ruby>区間<rt data-hira="くかん">くかん</rt></ruby></span><span class="tok" data-sid="3" data-start="36.58" data-end="36.973" onclick="jumpTo(36.58, 3)">だけを</span><span class="tok" data-sid="3" data-start="36.973" data-end="37.119" onclick="jumpTo(36.973, 3)"><ruby>止<rt data-hira="と">と</rt></ruby></span><span class="tok" data-sid="3" data-start="37.119" data-end="37.643" onclick="jumpTo(37.119, 3)">めること</span><span class="tok" data-sid="3" data-start="37.643" data-end="37.774" onclick="jumpTo(37.643, 3)">で</span><span class="tok" data-sid="3" data-start="37.774" data-end="38.007" onclick="jumpTo(37.774, 3)">、</span><span class="tok" data-sid="3" data-start="38.007" data-end="38.881" onclick="jumpTo(38.007, 3)"><ruby>利用客<rt data-hira="りようきゃく">りようきゃく</rt></ruby></span><span class="tok" data-sid="3" data-start="38.881" data-end="39.143" onclick="jumpTo(38.881, 3)">への</span><span class="tok" data-sid="3" data-start="39.143" data-end="39.871" onclick="jumpTo(39.143, 3)"><ruby>影響<rt data-hira="えいきょう">えいきょう</rt></ruby></span><span class="tok" data-sid="3" data-start="39.871" data-end="40.002" onclick="jumpTo(39.871, 3)">は</span><span class="tok" data-sid="3" data-start="40.002" data-end="41.021" onclick="jumpTo(40.002, 3)"><ruby>最小限<rt data-hira="さいしょうげん">さいしょうげん</rt></ruby></span><span class="tok" data-sid="3" data-start="41.021" data-end="41.152" onclick="jumpTo(41.021, 3)">に</span><span class="tok" data-sid="3" data-start="41.152" data-end="41.298" onclick="jumpTo(41.152, 3)"><ruby>抑<rt data-hira="お">お</rt></ruby></span><span class="tok" data-sid="3" data-start="41.298" data-end="41.822" onclick="jumpTo(41.298, 3)">えるねら</span><span class="tok" data-sid="3" data-start="41.822" data-end="42.215" onclick="jumpTo(41.822, 3)">いです</span><span class="tok" data-sid="3" data-start="42.215" data-end="42.288" onclick="jumpTo(42.215, 3)">。</span></span><span class="sent" id="sent-4" data-sid="4"><span class="tok" data-sid="4" data-start="42.748" data-end="43.028" onclick="jumpTo(42.748, 4)">ある</span><span class="tok" data-sid="4" data-start="43.028" data-end="43.649" onclick="jumpTo(43.028, 4)"><ruby>会社<rt data-hira="かいしゃ">かいしゃ</rt></ruby></span><span class="tok" data-sid="4" data-start="43.649" data-end="43.929" onclick="jumpTo(43.649, 4)">では</span><span class="tok" data-sid="4" data-start="43.929" data-end="44.178" onclick="jumpTo(43.929, 4)">、</span><span class="tok" data-sid="4" data-start="44.178" data-end="44.333" onclick="jumpTo(44.178, 4)"><ruby>切<rt data-hira="き">き</rt></ruby></span><span class="tok" data-sid="4" data-start="44.333" data-end="44.473" onclick="jumpTo(44.333, 4)">り</span><span class="tok" data-sid="4" data-start="44.473" data-end="44.628" onclick="jumpTo(44.473, 4)"><ruby>替<rt data-hira="か">か</rt></ruby></span><span class="tok" data-sid="4" data-start="44.628" data-end="45.188" onclick="jumpTo(44.628, 4)">えによっ</span><span class="tok" data-sid="4" data-start="45.188" data-end="45.328" onclick="jumpTo(45.188, 4)">て</span><span class="tok" data-sid="4" data-start="45.328" data-end="46.26" onclick="jumpTo(45.328, 4)"><ruby>作業員<rt data-hira="さぎょういん">さぎょういん</rt></ruby></span><span class="tok" data-sid="4" data-start="46.26" data-end="46.4" onclick="jumpTo(46.26, 4)">の</span><span class="tok" data-sid="4" data-start="46.4" data-end="47.021" onclick="jumpTo(46.4, 4)"><ruby>半数<rt data-hira="はんすう">はんすう</rt></ruby></span><span class="tok" data-sid="4" data-start="47.021" data-end="47.161" onclick="jumpTo(47.021, 4)">が</span><span class="tok" data-sid="4" data-start="47.161" data-end="47.627" onclick="jumpTo(47.161, 4)"><ruby>深夜<rt data-hira="しんや">しんや</rt></ruby></span><span class="tok" data-sid="4" data-start="47.627" data-end="48.404" onclick="jumpTo(47.627, 4)"><ruby>出勤<rt data-hira="しゅっきん">しゅっきん</rt></ruby></span><span class="tok" data-sid="4" data-start="48.404" data-end="48.544" onclick="jumpTo(48.404, 4)">を</span><span class="tok" data-sid="4" data-start="48.544" data-end="48.7" onclick="jumpTo(48.544, 4)"><ruby>減<rt data-hira="へ">へ</rt></ruby></span><span class="tok" data-sid="4" data-start="48.7" data-end="49.259" onclick="jumpTo(48.7, 4)">らせたと</span><span class="tok" data-sid="4" data-start="49.259" data-end="49.819" onclick="jumpTo(49.259, 4)">いうこと</span><span class="tok" data-sid="4" data-start="49.819" data-end="50.098" onclick="jumpTo(49.819, 4)">です</span><span class="tok" data-sid="4" data-start="50.098" data-end="50.176" onclick="jumpTo(50.098, 4)">。</span></span></p><p class="jp-para"><span class="sent" id="sent-5" data-sid="5"><span class="tok" data-sid="5" data-start="50.636" data-end="51.029" onclick="jumpTo(50.636, 5)">さらに</span><span class="tok" data-sid="5" data-start="51.029" data-end="51.262" onclick="jumpTo(51.029, 5)">、</span><span class="tok" data-sid="5" data-start="51.262" data-end="51.785" onclick="jumpTo(51.262, 5)">カメラと</span><span class="tok" data-sid="5" data-start="51.785" data-end="52.309" onclick="jumpTo(51.785, 5)">センサー</span><span class="tok" data-sid="5" data-start="52.309" data-end="52.44" onclick="jumpTo(52.309, 5)">で</span><span class="tok" data-sid="5" data-start="52.44" data-end="52.876" onclick="jumpTo(52.44, 5)"><ruby>線路<rt data-hira="せんろ">せんろ</rt></ruby></span><span class="tok" data-sid="5" data-start="52.876" data-end="53.007" onclick="jumpTo(52.876, 5)">の</span><span class="tok" data-sid="5" data-start="53.007" data-end="53.735" onclick="jumpTo(53.007, 5)"><ruby>状態<rt data-hira="じょうたい">じょうたい</rt></ruby></span><span class="tok" data-sid="5" data-start="53.735" data-end="53.866" onclick="jumpTo(53.735, 5)">を</span><span class="tok" data-sid="5" data-start="53.866" data-end="54.448" onclick="jumpTo(53.866, 5)"><ruby>遠隔<rt data-hira="えんかく">えんかく</rt></ruby></span><span class="tok" data-sid="5" data-start="54.448" data-end="54.71" onclick="jumpTo(54.448, 5)">から</span><span class="tok" data-sid="5" data-start="54.71" data-end="55.146" onclick="jumpTo(54.71, 5)"><ruby>監視<rt data-hira="かんし">かんし</rt></ruby></span><span class="tok" data-sid="5" data-start="55.146" data-end="55.408" onclick="jumpTo(55.146, 5)">する</span><span class="tok" data-sid="5" data-start="55.408" data-end="55.699" onclick="jumpTo(55.408, 5)"><ruby>仕組<rt data-hira="しく">しく</rt></ruby></span><span class="tok" data-sid="5" data-start="55.699" data-end="55.961" onclick="jumpTo(55.699, 5)">みや</span><span class="tok" data-sid="5" data-start="55.961" data-end="56.194" onclick="jumpTo(55.961, 5)">、</span><span class="tok" data-sid="5" data-start="56.194" data-end="56.485" onclick="jumpTo(56.194, 5)"><ruby>紙<rt data-hira="かみ">かみ</rt></ruby></span><span class="tok" data-sid="5" data-start="56.485" data-end="56.615" onclick="jumpTo(56.485, 5)">の</span><span class="tok" data-sid="5" data-start="56.615" data-end="57.052" onclick="jumpTo(56.615, 5)"><ruby>切符<rt data-hira="きっぷ">きっぷ</rt></ruby></span><span class="tok" data-sid="5" data-start="57.052" data-end="57.183" onclick="jumpTo(57.052, 5)">を</span><span class="tok" data-sid="5" data-start="57.183" data-end="57.474" onclick="jumpTo(57.183, 5)"><ruby>使<rt data-hira="つか">つか</rt></ruby></span><span class="tok" data-sid="5" data-start="57.474" data-end="57.998" onclick="jumpTo(57.474, 5)">わないデ</span><span class="tok" data-sid="5" data-start="57.998" data-end="58.39" onclick="jumpTo(57.998, 5)">ジタル</span><span class="tok" data-sid="5" data-start="58.39" data-end="59.118" onclick="jumpTo(58.39, 5)"><ruby>乗車<rt data-hira="じょうしゃ">じょうしゃ</rt></ruby></span><span class="tok" data-sid="5" data-start="59.118" data-end="59.249" onclick="jumpTo(59.118, 5)">も</span><span class="tok" data-sid="5" data-start="59.249" data-end="59.54" onclick="jumpTo(59.249, 5)"><ruby>広<rt data-hira="ひろ">ひろ</rt></ruby></span><span class="tok" data-sid="5" data-start="59.54" data-end="59.802" onclick="jumpTo(59.54, 5)">がり</span><span class="tok" data-sid="5" data-start="59.802" data-end="60.034" onclick="jumpTo(59.802, 5)">、</span><span class="tok" data-sid="5" data-start="60.034" data-end="60.616" onclick="jumpTo(60.034, 5)"><ruby>作業<rt data-hira="さぎょう">さぎょう</rt></ruby></span><span class="tok" data-sid="5" data-start="60.616" data-end="60.747" onclick="jumpTo(60.616, 5)">の</span><span class="tok" data-sid="5" data-start="60.747" data-end="61.475" onclick="jumpTo(60.747, 5)"><ruby>効率化<rt data-hira="こうりつか">こうりつか</rt></ruby></span><span class="tok" data-sid="5" data-start="61.475" data-end="61.606" onclick="jumpTo(61.475, 5)">が</span><span class="tok" data-sid="5" data-start="61.606" data-end="61.897" onclick="jumpTo(61.606, 5)"><ruby>進<rt data-hira="すす">すす</rt></ruby></span><span class="tok" data-sid="5" data-start="61.897" data-end="62.42" onclick="jumpTo(61.897, 5)">んでいま</span><span class="tok" data-sid="5" data-start="62.42" data-end="62.551" onclick="jumpTo(62.42, 5)">す</span><span class="tok" data-sid="5" data-start="62.551" data-end="62.624" onclick="jumpTo(62.551, 5)">。</span></span><span class="sent" id="sent-6" data-sid="6"><span class="tok" data-sid="6" data-start="63.084" data-end="63.701" onclick="jumpTo(63.084, 6)"><ruby>点検<rt data-hira="てんけん">てんけん</rt></ruby></span><span class="tok" data-sid="6" data-start="63.701" data-end="63.84" onclick="jumpTo(63.701, 6)">の</span><span class="tok" data-sid="6" data-start="63.84" data-end="64.303" onclick="jumpTo(63.84, 6)"><ruby>記録<rt data-hira="きろく">きろく</rt></ruby></span><span class="tok" data-sid="6" data-start="64.303" data-end="64.441" onclick="jumpTo(64.303, 6)">も</span><span class="tok" data-sid="6" data-start="64.441" data-end="64.75" onclick="jumpTo(64.441, 6)"><ruby>紙<rt data-hira="かみ">かみ</rt></ruby></span><span class="tok" data-sid="6" data-start="64.75" data-end="65.305" onclick="jumpTo(64.75, 6)">からデー</span><span class="tok" data-sid="6" data-start="65.305" data-end="65.583" onclick="jumpTo(65.305, 6)">タで</span><span class="tok" data-sid="6" data-start="65.583" data-end="65.891" onclick="jumpTo(65.583, 6)"><ruby>残<rt data-hira="のこ">のこ</rt></ruby></span><span class="tok" data-sid="6" data-start="65.891" data-end="66.447" onclick="jumpTo(65.891, 6)">すように</span><span class="tok" data-sid="6" data-start="66.447" data-end="66.724" onclick="jumpTo(66.447, 6)">なり</span><span class="tok" data-sid="6" data-start="66.724" data-end="66.971" onclick="jumpTo(66.724, 6)">、</span><span class="tok" data-sid="6" data-start="66.971" data-end="67.588" onclick="jumpTo(66.971, 6)"><ruby>確認<rt data-hira="かくにん">かくにん</rt></ruby></span><span class="tok" data-sid="6" data-start="67.588" data-end="67.727" onclick="jumpTo(67.588, 6)">の</span><span class="tok" data-sid="6" data-start="67.727" data-end="68.344" onclick="jumpTo(67.727, 6)"><ruby>作業<rt data-hira="さぎょう">さぎょう</rt></ruby></span><span class="tok" data-sid="6" data-start="68.344" data-end="68.483" onclick="jumpTo(68.344, 6)">が</span><span class="tok" data-sid="6" data-start="68.483" data-end="68.791" onclick="jumpTo(68.483, 6)"><ruby>速<rt data-hira="はや">はや</rt></ruby></span><span class="tok" data-sid="6" data-start="68.791" data-end="69.346" onclick="jumpTo(68.791, 6)">くなって</span><span class="tok" data-sid="6" data-start="69.346" data-end="69.763" onclick="jumpTo(69.346, 6)">います</span><span class="tok" data-sid="6" data-start="69.763" data-end="69.84" onclick="jumpTo(69.763, 6)">。</span></span><span class="sent" id="sent-7" data-sid="7"><span class="tok" data-sid="7" data-start="70.3" data-end="70.892" onclick="jumpTo(70.3, 7)"><ruby>各社<rt data-hira="かくしゃ">かくしゃ</rt></ruby></span><span class="tok" data-sid="7" data-start="70.892" data-end="71.025" onclick="jumpTo(70.892, 7)">は</span><span class="tok" data-sid="7" data-start="71.025" data-end="71.262" onclick="jumpTo(71.025, 7)">、</span><span class="tok" data-sid="7" data-start="71.262" data-end="71.854" onclick="jumpTo(71.262, 7)"><ruby>安全<rt data-hira="あんぜん">あんぜん</rt></ruby></span><span class="tok" data-sid="7" data-start="71.854" data-end="72.387" onclick="jumpTo(71.854, 7)">とサービ</span><span class="tok" data-sid="7" data-start="72.387" data-end="72.654" onclick="jumpTo(72.387, 7)">スを</span><span class="tok" data-sid="7" data-start="72.654" data-end="73.394" onclick="jumpTo(72.654, 7)"><ruby>両立<rt data-hira="りょうりつ">りょうりつ</rt></ruby></span><span class="tok" data-sid="7" data-start="73.394" data-end="73.926" onclick="jumpTo(73.394, 7)">させなが</span><span class="tok" data-sid="7" data-start="73.926" data-end="74.06" onclick="jumpTo(73.926, 7)">ら</span><span class="tok" data-sid="7" data-start="74.06" data-end="74.297" onclick="jumpTo(74.06, 7)">、</span><span class="tok" data-sid="7" data-start="74.297" data-end="74.889" onclick="jumpTo(74.297, 7)"><ruby>女性<rt data-hira="じょせい">じょせい</rt></ruby></span><span class="tok" data-sid="7" data-start="74.889" data-end="75.022" onclick="jumpTo(74.889, 7)">や</span><span class="tok" data-sid="7" data-start="75.022" data-end="75.318" onclick="jumpTo(75.022, 7)"><ruby>若<rt data-hira="わか">わか</rt></ruby></span><span class="tok" data-sid="7" data-start="75.318" data-end="75.451" onclick="jumpTo(75.318, 7)">い</span><span class="tok" data-sid="7" data-start="75.451" data-end="75.895" onclick="jumpTo(75.451, 7)"><ruby>世代<rt data-hira="せだい">せだい</rt></ruby></span><span class="tok" data-sid="7" data-start="75.895" data-end="76.028" onclick="jumpTo(75.895, 7)">も</span><span class="tok" data-sid="7" data-start="76.028" data-end="76.472" onclick="jumpTo(76.028, 7)"><ruby>働<rt data-hira="はたら">はたら</rt></ruby></span><span class="tok" data-sid="7" data-start="76.472" data-end="77.005" onclick="jumpTo(76.472, 7)">きやすい</span><span class="tok" data-sid="7" data-start="77.005" data-end="77.745" onclick="jumpTo(77.005, 7)"><ruby>環境<rt data-hira="かんきょう">かんきょう</rt></ruby></span><span class="tok" data-sid="7" data-start="77.745" data-end="78.278" onclick="jumpTo(77.745, 7)">づくりを</span><span class="tok" data-sid="7" data-start="78.278" data-end="78.574" onclick="jumpTo(78.278, 7)"><ruby>進<rt data-hira="すす">すす</rt></ruby></span><span class="tok" data-sid="7" data-start="78.574" data-end="78.974" onclick="jumpTo(78.574, 7)">めます</span><span class="tok" data-sid="7" data-start="78.974" data-end="79.048" onclick="jumpTo(78.974, 7)">。</span></span></p></div>
+    </div>
+
+    <div class="card">
+      <h2>🇹🇼 全文繁體中文翻譯</h2>
+      <div id="zhBox" class="zh-box hidden"><p>運行鐵路的各家公司，在人手不足與工作方式改革的背景下，開始大幅調整軌道檢修作業的時間。以往檢修集中在末班車行駛完畢後的深夜進行，但在作業員不足的情況下，大夜班對身體造成的負擔已成為一大問題。</p>
+<p>因此，開始出現利用乘客較少的白天時段、有計畫地停駛並改為日間作業的路線。透過將檢修內容細分、只封閉必要區間，目標是把對乘客的影響壓到最低。有公司表示，透過這項調整，約半數的作業員已經得以減少大夜班的出勤。</p>
+<p>此外，利用攝影機與感測器從遠端監控軌道狀態的系統，以及不使用紙本車票的數位乘車也日益普及，作業效率持續提升。檢修紀錄也從紙本改為數位資料保存，確認作業變得更加迅速。各公司在兼顧安全與服務的同時，也持續打造讓女性與年輕世代都能安心工作的職場環境。</p></div>
+      <div id="zhHint" class="tip" style="margin:0;">（預設隱藏以便先練習純日文閱讀，請點上方「譯 翻譯」按鈕顯示）</div>
+    </div>
+
+    <div class="card">
+      <h2>📝 本篇必背 N3／N2 核心單字（點一下即可發音）</h2>
+      <div class="tip">🔊 點擊任一單字列或喇叭圖示，立即播放真人級日文標準發音！</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>單字</th><th>讀音</th><th>級別</th><th>詞性</th><th>繁體中文意思</th></tr></thead>
+          <tbody><tr class="v-row" id="vrow-0" onclick="playVocab(0)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>運行</strong></td><td class="v-read" data-hira="うんこう">うんこう</td><td>N2</td><td>名詞／サ變</td><td>行駛、營運班次</td></tr>
+<tr class="v-row" id="vrow-1" onclick="playVocab(1)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>人手不足</strong></td><td class="v-read" data-hira="ひとでぶそく">ひとでぶそく</td><td>N2</td><td>名詞</td><td>人力短缺、人手不足</td></tr>
+<tr class="v-row" id="vrow-2" onclick="playVocab(2)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>点検</strong></td><td class="v-read" data-hira="てんけん">てんけん</td><td>N2</td><td>名詞／サ變</td><td>檢查、檢修</td></tr>
+<tr class="v-row" id="vrow-3" onclick="playVocab(3)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>深夜</strong></td><td class="v-read" data-hira="しんや">しんや</td><td>N3</td><td>名詞</td><td>深夜</td></tr>
+<tr class="v-row" id="vrow-4" onclick="playVocab(4)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>負担</strong></td><td class="v-read" data-hira="ふたん">ふたん</td><td>N3</td><td>名詞／サ變</td><td>負擔</td></tr>
+<tr class="v-row" id="vrow-5" onclick="playVocab(5)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>計画的</strong></td><td class="v-read" data-hira="けいかくてき">けいかくてき</td><td>N2</td><td>な形容詞</td><td>有計畫的、按計畫的</td></tr>
+<tr class="v-row" id="vrow-6" onclick="playVocab(6)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>区間</strong></td><td class="v-read" data-hira="くかん">くかん</td><td>N3</td><td>名詞</td><td>區間、區段</td></tr>
+<tr class="v-row" id="vrow-7" onclick="playVocab(7)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>最小限</strong></td><td class="v-read" data-hira="さいしょうげん">さいしょうげん</td><td>N2</td><td>名詞</td><td>最小限度</td></tr>
+<tr class="v-row" id="vrow-8" onclick="playVocab(8)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>監視</strong></td><td class="v-read" data-hira="かんし">かんし</td><td>N2</td><td>名詞／サ變</td><td>監控、監視</td></tr>
+<tr class="v-row" id="vrow-9" onclick="playVocab(9)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>両立</strong></td><td class="v-read" data-hira="りょうりつ">りょうりつ</td><td>N2</td><td>名詞／サ變</td><td>兼顧、並行不悖</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧩 本篇核心文法拆解</h2>
+      <div class="g-item"><div class="g-title">「〜を背景に」（N2 新聞高頻：以…為背景）</div><ul><li>接續：名詞 ＋ を背景に</li><li>意思：在…的大環境或社會背景之下（說明後面行動或變化的起因）。</li><li>本文用法：`人手不足と働き方改革を背景に`（在人手不足與工作方式改革的背景之下）。</li></ul></div><div class="g-item"><div class="g-title">「〜によって」（N3 必考：透過…、藉由…／因為…）</div><ul><li>接續：名詞 ＋ によって</li><li>意思：表示手段、方法（透過…）或原因（由於…）。</li><li>本文用法：`切り替えによって作業員の半数が深夜出勤を減らせた`（透過這項調整，半數作業員得以減少大夜班出勤）。</li></ul></div><div class="g-item"><div class="g-title">「〜ながら」（N4～N3 延伸：一邊…一邊…／在兼顧…的同時）</div><ul><li>接續：動詞ます形去掉「ます」＋ ながら</li><li>意思：表示兩個動作同時進行，或在維持某前提的同時推進另一件事。</li><li>本文用法：`安全とサービスを両立させながら`（在兼顧安全與服務的同時）。</li></ul></div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 JLPT 仿真閱讀測驗（點擊選項立即對答案）</h2>
+      <div class="quiz-card" id="quiz-1"><div class="q-title">第 1 題：なぜ鉄道各社は点検を昼間の作業に切り替えようとしているのですか。本文の内容と合っているものはどれですか。</div><div class="q-opts"><button class="q-opt" data-q="1" data-opt="1" onclick="pickOpt(1,1)"><span class="opt-num">1</span><span>昼間の作業のほうが費用が安くなるため</span></button><button class="q-opt" data-q="1" data-opt="2" onclick="pickOpt(1,2)"><span class="opt-num">2</span><span>作業員が不足する中、夜勤の負担を減らし、利用客への影響も最小限に抑えるため</span></button><button class="q-opt" data-q="1" data-opt="3" onclick="pickOpt(1,3)"><span class="opt-num">3</span><span>昼間は列車の数が夜より少ないため、安全上どうしても必要だから</span></button><button class="q-opt" data-q="1" data-opt="4" onclick="pickOpt(1,4)"><span class="opt-num">4</span><span>線路の寿命を延ばすために、毎日昼間に点検を行わなければならないから</span></button></div><div class="q-feedback" id="qfb-1"></div></div><div class="quiz-card" id="quiz-2"><div class="q-title">第 2 題：最後の段落にある「安全とサービスを両立させながら」について、各社が同時に進めていることはどれですか。</div><div class="q-opts"><button class="q-opt" data-q="2" data-opt="1" onclick="pickOpt(2,1)"><span class="opt-num">1</span><span>女性や若い世代も働きやすい環境づくり</span></button><button class="q-opt" data-q="2" data-opt="2" onclick="pickOpt(2,2)"><span class="opt-num">2</span><span>深夜作業の増加と紙の切符の復活</span></button><button class="q-opt" data-q="2" data-opt="3" onclick="pickOpt(2,3)"><span class="opt-num">3</span><span>運賃の値上げと利用者数の削減</span></button><button class="q-opt" data-q="2" data-opt="4" onclick="pickOpt(2,4)"><span class="opt-num">4</span><span>点検記録の紙媒体への切り替え</span></button></div><div class="q-feedback" id="qfb-2"></div></div>
+    </div>
+  </div>
+
+<script>
+  const DATA = {"sentences": [{"id": 0, "paraIdx": 0, "start": 0.0, "end": 10.392, "plain": "鉄道を運行する各社は、人手不足と働き方改革を背景に、線路の点検作業の時間を大きく変え始めています。", "tokens": [{"base": "鉄道", "ruby": "てつどう", "start": 0.06, "end": 0.637, "isPunct": false}, {"base": "を", "ruby": "", "start": 0.637, "end": 0.767, "isPunct": false}, {"base": "運行", "ruby": "うんこう", "start": 0.767, "end": 1.344, "isPunct": false}, {"base": "する", "ruby": "", "start": 1.344, "end": 1.603, "isPunct": false}, {"base": "各社", "ruby": "かくしゃ", "start": 1.603, "end": 2.18, "isPunct": false}, {"base": "は", "ruby": "", "start": 2.18, "end": 2.31, "isPunct": false}, {"base": "、", "ruby": "", "start": 2.31, "end": 2.541, "isPunct": true}, {"base": "人手不足", "ruby": "ひとでぶそく", "start": 2.541, "end": 3.406, "isPunct": false}, {"base": "と", "ruby": "", "start": 3.406, "end": 3.536, "isPunct": false}, {"base": "働", "ruby": "はたら", "start": 3.536, "end": 3.969, "isPunct": false}, {"base": "き", "ruby": "", "start": 3.969, "end": 4.099, "isPunct": false}, {"base": "方", "ruby": "かた", "start": 4.099, "end": 4.387, "isPunct": false}, {"base": "改革", "ruby": "かいかく", "start": 4.387, "end": 4.964, "isPunct": false}, {"base": "を", "ruby": "", "start": 4.964, "end": 5.094, "isPunct": false}, {"base": "背景", "ruby": "はいけい", "start": 5.094, "end": 5.671, "isPunct": false}, {"base": "に", "ruby": "", "start": 5.671, "end": 5.801, "isPunct": false}, {"base": "、", "ruby": "", "start": 5.801, "end": 6.031, "isPunct": true}, {"base": "線路", "ruby": "せんろ", "start": 6.031, "end": 6.464, "isPunct": false}, {"base": "の", "ruby": "", "start": 6.464, "end": 6.594, "isPunct": false}, {"base": "点検", "ruby": "てんけん", "start": 6.594, "end": 7.171, "isPunct": false}, {"base": "作業", "ruby": "さぎょう", "start": 7.171, "end": 7.748, "isPunct": false}, {"base": "の", "ruby": "", "start": 7.748, "end": 7.878, "isPunct": false}, {"base": "時間", "ruby": "じかん", "start": 7.878, "end": 8.31, "isPunct": false}, {"base": "を", "ruby": "", "start": 8.31, "end": 8.44, "isPunct": false}, {"base": "大", "ruby": "おお", "start": 8.44, "end": 8.729, "isPunct": false}, {"base": "きく", "ruby": "", "start": 8.729, "end": 8.988, "isPunct": false}, {"base": "変", "ruby": "か", "start": 8.988, "end": 9.133, "isPunct": false}, {"base": "え", "ruby": "", "start": 9.133, "end": 9.262, "isPunct": false}, {"base": "始", "ruby": "はじ", "start": 9.262, "end": 9.551, "isPunct": false}, {"base": "めていま", "ruby": "", "start": 9.551, "end": 10.07, "isPunct": false}, {"base": "す", "ruby": "", "start": 10.07, "end": 10.2, "isPunct": false}, {"base": "。", "ruby": "", "start": 10.2, "end": 10.272, "isPunct": true}]}, {"id": 1, "paraIdx": 0, "start": 10.672, "end": 23.296, "plain": "これまで点検は、最後の電車が走った後の深夜に集中していましたが、作業員が不足する中、夜勤による体への負担が大きな問題になっていました。", "tokens": [{"base": "これまで", "ruby": "", "start": 10.732, "end": 11.238, "isPunct": false}, {"base": "点検", "ruby": "てんけん", "start": 11.238, "end": 11.799, "isPunct": false}, {"base": "は", "ruby": "", "start": 11.799, "end": 11.926, "isPunct": false}, {"base": "、", "ruby": "", "start": 11.926, "end": 12.151, "isPunct": true}, {"base": "最後", "ruby": "さいご", "start": 12.151, "end": 12.572, "isPunct": false}, {"base": "の", "ruby": "", "start": 12.572, "end": 12.698, "isPunct": false}, {"base": "電車", "ruby": "でんしゃ", "start": 12.698, "end": 13.26, "isPunct": false}, {"base": "が", "ruby": "", "start": 13.26, "end": 13.387, "isPunct": false}, {"base": "走", "ruby": "はし", "start": 13.387, "end": 13.667, "isPunct": false}, {"base": "った", "ruby": "", "start": 13.667, "end": 13.92, "isPunct": false}, {"base": "後", "ruby": "あと", "start": 13.92, "end": 14.201, "isPunct": false}, {"base": "の", "ruby": "", "start": 14.201, "end": 14.328, "isPunct": false}, {"base": "深夜", "ruby": "しんや", "start": 14.328, "end": 14.749, "isPunct": false}, {"base": "に", "ruby": "", "start": 14.749, "end": 14.875, "isPunct": false}, {"base": "集中", "ruby": "しゅうちゅう", "start": 14.875, "end": 15.718, "isPunct": false}, {"base": "していま", "ruby": "", "start": 15.718, "end": 16.224, "isPunct": false}, {"base": "したが", "ruby": "", "start": 16.224, "end": 16.603, "isPunct": false}, {"base": "、", "ruby": "", "start": 16.603, "end": 16.828, "isPunct": true}, {"base": "作業員", "ruby": "さぎょういん", "start": 16.828, "end": 17.67, "isPunct": false}, {"base": "が", "ruby": "", "start": 17.67, "end": 17.797, "isPunct": false}, {"base": "不足", "ruby": "ふそく", "start": 17.797, "end": 18.218, "isPunct": false}, {"base": "する", "ruby": "", "start": 18.218, "end": 18.471, "isPunct": false}, {"base": "中", "ruby": "なか", "start": 18.471, "end": 18.752, "isPunct": false}, {"base": "、", "ruby": "", "start": 18.752, "end": 18.977, "isPunct": true}, {"base": "夜勤", "ruby": "やきん", "start": 18.977, "end": 19.398, "isPunct": false}, {"base": "による", "ruby": "", "start": 19.398, "end": 19.777, "isPunct": false}, {"base": "体", "ruby": "からだ", "start": 19.777, "end": 20.198, "isPunct": false}, {"base": "への", "ruby": "", "start": 20.198, "end": 20.451, "isPunct": false}, {"base": "負担", "ruby": "ふたん", "start": 20.451, "end": 20.873, "isPunct": false}, {"base": "が", "ruby": "", "start": 20.873, "end": 20.999, "isPunct": false}, {"base": "大", "ruby": "おお", "start": 20.999, "end": 21.28, "isPunct": false}, {"base": "きな", "ruby": "", "start": 21.28, "end": 21.533, "isPunct": false}, {"base": "問題", "ruby": "もんだい", "start": 21.533, "end": 22.095, "isPunct": false}, {"base": "になって", "ruby": "", "start": 22.095, "end": 22.6, "isPunct": false}, {"base": "いました", "ruby": "", "start": 22.6, "end": 23.106, "isPunct": false}, {"base": "。", "ruby": "", "start": 23.106, "end": 23.176, "isPunct": true}]}, {"id": 2, "paraIdx": 1, "start": 23.576, "end": 32.6, "plain": "そのため、利用者数が少ない日中の時間帯を計画的に止め、昼の作業に切り替える線路も出てきました。", "tokens": [{"base": "そのため", "ruby": "", "start": 23.636, "end": 24.154, "isPunct": false}, {"base": "、", "ruby": "", "start": 24.154, "end": 24.384, "isPunct": true}, {"base": "利用者", "ruby": "りようしゃ", "start": 24.384, "end": 25.103, "isPunct": false}, {"base": "数", "ruby": "すう", "start": 25.103, "end": 25.39, "isPunct": false}, {"base": "が", "ruby": "", "start": 25.39, "end": 25.52, "isPunct": false}, {"base": "少", "ruby": "すく", "start": 25.52, "end": 25.807, "isPunct": false}, {"base": "ない", "ruby": "", "start": 25.807, "end": 26.066, "isPunct": false}, {"base": "日中", "ruby": "にっちゅう", "start": 26.066, "end": 26.785, "isPunct": false}, {"base": "の", "ruby": "", "start": 26.785, "end": 26.915, "isPunct": false}, {"base": "時間帯", "ruby": "じかんたい", "start": 26.915, "end": 27.634, "isPunct": false}, {"base": "を", "ruby": "", "start": 27.634, "end": 27.763, "isPunct": false}, {"base": "計画的", "ruby": "けいかくてき", "start": 27.763, "end": 28.626, "isPunct": false}, {"base": "に", "ruby": "", "start": 28.626, "end": 28.755, "isPunct": false}, {"base": "止", "ruby": "と", "start": 28.755, "end": 28.899, "isPunct": false}, {"base": "め", "ruby": "", "start": 28.899, "end": 29.029, "isPunct": false}, {"base": "、", "ruby": "", "start": 29.029, "end": 29.259, "isPunct": true}, {"base": "昼", "ruby": "ひる", "start": 29.259, "end": 29.546, "isPunct": false}, {"base": "の", "ruby": "", "start": 29.546, "end": 29.676, "isPunct": false}, {"base": "作業", "ruby": "さぎょう", "start": 29.676, "end": 30.251, "isPunct": false}, {"base": "に", "ruby": "", "start": 30.251, "end": 30.38, "isPunct": false}, {"base": "切", "ruby": "き", "start": 30.38, "end": 30.524, "isPunct": false}, {"base": "り", "ruby": "", "start": 30.524, "end": 30.654, "isPunct": false}, {"base": "替", "ruby": "か", "start": 30.654, "end": 30.797, "isPunct": false}, {"base": "える", "ruby": "", "start": 30.797, "end": 31.056, "isPunct": false}, {"base": "線路", "ruby": "せんろ", "start": 31.056, "end": 31.488, "isPunct": false}, {"base": "も", "ruby": "", "start": 31.488, "end": 31.617, "isPunct": false}, {"base": "出", "ruby": "で", "start": 31.617, "end": 31.761, "isPunct": false}, {"base": "てきまし", "ruby": "", "start": 31.761, "end": 32.279, "isPunct": false}, {"base": "た", "ruby": "", "start": 32.279, "end": 32.408, "isPunct": false}, {"base": "。", "ruby": "", "start": 32.408, "end": 32.48, "isPunct": true}]}, {"id": 3, "paraIdx": 1, "start": 32.88, "end": 42.408, "plain": "点検の内容を細かく分け、必要な区間だけを止めることで、利用客への影響は最小限に抑えるねらいです。", "tokens": [{"base": "点検", "ruby": "てんけん", "start": 32.94, "end": 33.522, "isPunct": false}, {"base": "の", "ruby": "", "start": 33.522, "end": 33.653, "isPunct": false}, {"base": "内容", "ruby": "ないよう", "start": 33.653, "end": 34.236, "isPunct": false}, {"base": "を", "ruby": "", "start": 34.236, "end": 34.367, "isPunct": false}, {"base": "細", "ruby": "こま", "start": 34.367, "end": 34.658, "isPunct": false}, {"base": "かく", "ruby": "", "start": 34.658, "end": 34.92, "isPunct": false}, {"base": "分", "ruby": "わ", "start": 34.92, "end": 35.066, "isPunct": false}, {"base": "け", "ruby": "", "start": 35.066, "end": 35.197, "isPunct": false}, {"base": "、", "ruby": "", "start": 35.197, "end": 35.43, "isPunct": true}, {"base": "必要", "ruby": "ひつよう", "start": 35.43, "end": 36.012, "isPunct": false}, {"base": "な", "ruby": "", "start": 36.012, "end": 36.143, "isPunct": false}, {"base": "区間", "ruby": "くかん", "start": 36.143, "end": 36.58, "isPunct": false}, {"base": "だけを", "ruby": "", "start": 36.58, "end": 36.973, "isPunct": false}, {"base": "止", "ruby": "と", "start": 36.973, "end": 37.119, "isPunct": false}, {"base": "めること", "ruby": "", "start": 37.119, "end": 37.643, "isPunct": false}, {"base": "で", "ruby": "", "start": 37.643, "end": 37.774, "isPunct": false}, {"base": "、", "ruby": "", "start": 37.774, "end": 38.007, "isPunct": true}, {"base": "利用客", "ruby": "りようきゃく", "start": 38.007, "end": 38.881, "isPunct": false}, {"base": "への", "ruby": "", "start": 38.881, "end": 39.143, "isPunct": false}, {"base": "影響", "ruby": "えいきょう", "start": 39.143, "end": 39.871, "isPunct": false}, {"base": "は", "ruby": "", "start": 39.871, "end": 40.002, "isPunct": false}, {"base": "最小限", "ruby": "さいしょうげん", "start": 40.002, "end": 41.021, "isPunct": false}, {"base": "に", "ruby": "", "start": 41.021, "end": 41.152, "isPunct": false}, {"base": "抑", "ruby": "お", "start": 41.152, "end": 41.298, "isPunct": false}, {"base": "えるねら", "ruby": "", "start": 41.298, "end": 41.822, "isPunct": false}, {"base": "いです", "ruby": "", "start": 41.822, "end": 42.215, "isPunct": false}, {"base": "。", "ruby": "", "start": 42.215, "end": 42.288, "isPunct": true}]}, {"id": 4, "paraIdx": 1, "start": 42.688, "end": 50.296, "plain": "ある会社では、切り替えによって作業員の半数が深夜出勤を減らせたということです。", "tokens": [{"base": "ある", "ruby": "", "start": 42.748, "end": 43.028, "isPunct": false}, {"base": "会社", "ruby": "かいしゃ", "start": 43.028, "end": 43.649, "isPunct": false}, {"base": "では", "ruby": "", "start": 43.649, "end": 43.929, "isPunct": false}, {"base": "、", "ruby": "", "start": 43.929, "end": 44.178, "isPunct": true}, {"base": "切", "ruby": "き", "start": 44.178, "end": 44.333, "isPunct": false}, {"base": "り", "ruby": "", "start": 44.333, "end": 44.473, "isPunct": false}, {"base": "替", "ruby": "か", "start": 44.473, "end": 44.628, "isPunct": false}, {"base": "えによっ", "ruby": "", "start": 44.628, "end": 45.188, "isPunct": false}, {"base": "て", "ruby": "", "start": 45.188, "end": 45.328, "isPunct": false}, {"base": "作業員", "ruby": "さぎょういん", "start": 45.328, "end": 46.26, "isPunct": false}, {"base": "の", "ruby": "", "start": 46.26, "end": 46.4, "isPunct": false}, {"base": "半数", "ruby": "はんすう", "start": 46.4, "end": 47.021, "isPunct": false}, {"base": "が", "ruby": "", "start": 47.021, "end": 47.161, "isPunct": false}, {"base": "深夜", "ruby": "しんや", "start": 47.161, "end": 47.627, "isPunct": false}, {"base": "出勤", "ruby": "しゅっきん", "start": 47.627, "end": 48.404, "isPunct": false}, {"base": "を", "ruby": "", "start": 48.404, "end": 48.544, "isPunct": false}, {"base": "減", "ruby": "へ", "start": 48.544, "end": 48.7, "isPunct": false}, {"base": "らせたと", "ruby": "", "start": 48.7, "end": 49.259, "isPunct": false}, {"base": "いうこと", "ruby": "", "start": 49.259, "end": 49.819, "isPunct": false}, {"base": "です", "ruby": "", "start": 49.819, "end": 50.098, "isPunct": false}, {"base": "。", "ruby": "", "start": 50.098, "end": 50.176, "isPunct": true}]}, {"id": 5, "paraIdx": 2, "start": 50.576, "end": 62.744, "plain": "さらに、カメラとセンサーで線路の状態を遠隔から監視する仕組みや、紙の切符を使わないデジタル乗車も広がり、作業の効率化が進んでいます。", "tokens": [{"base": "さらに", "ruby": "", "start": 50.636, "end": 51.029, "isPunct": false}, {"base": "、", "ruby": "", "start": 51.029, "end": 51.262, "isPunct": true}, {"base": "カメラと", "ruby": "", "start": 51.262, "end": 51.785, "isPunct": false}, {"base": "センサー", "ruby": "", "start": 51.785, "end": 52.309, "isPunct": false}, {"base": "で", "ruby": "", "start": 52.309, "end": 52.44, "isPunct": false}, {"base": "線路", "ruby": "せんろ", "start": 52.44, "end": 52.876, "isPunct": false}, {"base": "の", "ruby": "", "start": 52.876, "end": 53.007, "isPunct": false}, {"base": "状態", "ruby": "じょうたい", "start": 53.007, "end": 53.735, "isPunct": false}, {"base": "を", "ruby": "", "start": 53.735, "end": 53.866, "isPunct": false}, {"base": "遠隔", "ruby": "えんかく", "start": 53.866, "end": 54.448, "isPunct": false}, {"base": "から", "ruby": "", "start": 54.448, "end": 54.71, "isPunct": false}, {"base": "監視", "ruby": "かんし", "start": 54.71, "end": 55.146, "isPunct": false}, {"base": "する", "ruby": "", "start": 55.146, "end": 55.408, "isPunct": false}, {"base": "仕組", "ruby": "しく", "start": 55.408, "end": 55.699, "isPunct": false}, {"base": "みや", "ruby": "", "start": 55.699, "end": 55.961, "isPunct": false}, {"base": "、", "ruby": "", "start": 55.961, "end": 56.194, "isPunct": true}, {"base": "紙", "ruby": "かみ", "start": 56.194, "end": 56.485, "isPunct": false}, {"base": "の", "ruby": "", "start": 56.485, "end": 56.615, "isPunct": false}, {"base": "切符", "ruby": "きっぷ", "start": 56.615, "end": 57.052, "isPunct": false}, {"base": "を", "ruby": "", "start": 57.052, "end": 57.183, "isPunct": false}, {"base": "使", "ruby": "つか", "start": 57.183, "end": 57.474, "isPunct": false}, {"base": "わないデ", "ruby": "", "start": 57.474, "end": 57.998, "isPunct": false}, {"base": "ジタル", "ruby": "", "start": 57.998, "end": 58.39, "isPunct": false}, {"base": "乗車", "ruby": "じょうしゃ", "start": 58.39, "end": 59.118, "isPunct": false}, {"base": "も", "ruby": "", "start": 59.118, "end": 59.249, "isPunct": false}, {"base": "広", "ruby": "ひろ", "start": 59.249, "end": 59.54, "isPunct": false}, {"base": "がり", "ruby": "", "start": 59.54, "end": 59.802, "isPunct": false}, {"base": "、", "ruby": "", "start": 59.802, "end": 60.034, "isPunct": true}, {"base": "作業", "ruby": "さぎょう", "start": 60.034, "end": 60.616, "isPunct": false}, {"base": "の", "ruby": "", "start": 60.616, "end": 60.747, "isPunct": false}, {"base": "効率化", "ruby": "こうりつか", "start": 60.747, "end": 61.475, "isPunct": false}, {"base": "が", "ruby": "", "start": 61.475, "end": 61.606, "isPunct": false}, {"base": "進", "ruby": "すす", "start": 61.606, "end": 61.897, "isPunct": false}, {"base": "んでいま", "ruby": "", "start": 61.897, "end": 62.42, "isPunct": false}, {"base": "す", "ruby": "", "start": 62.42, "end": 62.551, "isPunct": false}, {"base": "。", "ruby": "", "start": 62.551, "end": 62.624, "isPunct": true}]}, {"id": 6, "paraIdx": 2, "start": 63.024, "end": 69.96, "plain": "点検の記録も紙からデータで残すようになり、確認の作業が速くなっています。", "tokens": [{"base": "点検", "ruby": "てんけん", "start": 63.084, "end": 63.701, "isPunct": false}, {"base": "の", "ruby": "", "start": 63.701, "end": 63.84, "isPunct": false}, {"base": "記録", "ruby": "きろく", "start": 63.84, "end": 64.303, "isPunct": false}, {"base": "も", "ruby": "", "start": 64.303, "end": 64.441, "isPunct": false}, {"base": "紙", "ruby": "かみ", "start": 64.441, "end": 64.75, "isPunct": false}, {"base": "からデー", "ruby": "", "start": 64.75, "end": 65.305, "isPunct": false}, {"base": "タで", "ruby": "", "start": 65.305, "end": 65.583, "isPunct": false}, {"base": "残", "ruby": "のこ", "start": 65.583, "end": 65.891, "isPunct": false}, {"base": "すように", "ruby": "", "start": 65.891, "end": 66.447, "isPunct": false}, {"base": "なり", "ruby": "", "start": 66.447, "end": 66.724, "isPunct": false}, {"base": "、", "ruby": "", "start": 66.724, "end": 66.971, "isPunct": true}, {"base": "確認", "ruby": "かくにん", "start": 66.971, "end": 67.588, "isPunct": false}, {"base": "の", "ruby": "", "start": 67.588, "end": 67.727, "isPunct": false}, {"base": "作業", "ruby": "さぎょう", "start": 67.727, "end": 68.344, "isPunct": false}, {"base": "が", "ruby": "", "start": 68.344, "end": 68.483, "isPunct": false}, {"base": "速", "ruby": "はや", "start": 68.483, "end": 68.791, "isPunct": false}, {"base": "くなって", "ruby": "", "start": 68.791, "end": 69.346, "isPunct": false}, {"base": "います", "ruby": "", "start": 69.346, "end": 69.763, "isPunct": false}, {"base": "。", "ruby": "", "start": 69.763, "end": 69.84, "isPunct": true}]}, {"id": 7, "paraIdx": 2, "start": 70.24, "end": 79.168, "plain": "各社は、安全とサービスを両立させながら、女性や若い世代も働きやすい環境づくりを進めます。", "tokens": [{"base": "各社", "ruby": "かくしゃ", "start": 70.3, "end": 70.892, "isPunct": false}, {"base": "は", "ruby": "", "start": 70.892, "end": 71.025, "isPunct": false}, {"base": "、", "ruby": "", "start": 71.025, "end": 71.262, "isPunct": true}, {"base": "安全", "ruby": "あんぜん", "start": 71.262, "end": 71.854, "isPunct": false}, {"base": "とサービ", "ruby": "", "start": 71.854, "end": 72.387, "isPunct": false}, {"base": "スを", "ruby": "", "start": 72.387, "end": 72.654, "isPunct": false}, {"base": "両立", "ruby": "りょうりつ", "start": 72.654, "end": 73.394, "isPunct": false}, {"base": "させなが", "ruby": "", "start": 73.394, "end": 73.926, "isPunct": false}, {"base": "ら", "ruby": "", "start": 73.926, "end": 74.06, "isPunct": false}, {"base": "、", "ruby": "", "start": 74.06, "end": 74.297, "isPunct": true}, {"base": "女性", "ruby": "じょせい", "start": 74.297, "end": 74.889, "isPunct": false}, {"base": "や", "ruby": "", "start": 74.889, "end": 75.022, "isPunct": false}, {"base": "若", "ruby": "わか", "start": 75.022, "end": 75.318, "isPunct": false}, {"base": "い", "ruby": "", "start": 75.318, "end": 75.451, "isPunct": false}, {"base": "世代", "ruby": "せだい", "start": 75.451, "end": 75.895, "isPunct": false}, {"base": "も", "ruby": "", "start": 75.895, "end": 76.028, "isPunct": false}, {"base": "働", "ruby": "はたら", "start": 76.028, "end": 76.472, "isPunct": false}, {"base": "きやすい", "ruby": "", "start": 76.472, "end": 77.005, "isPunct": false}, {"base": "環境", "ruby": "かんきょう", "start": 77.005, "end": 77.745, "isPunct": false}, {"base": "づくりを", "ruby": "", "start": 77.745, "end": 78.278, "isPunct": false}, {"base": "進", "ruby": "すす", "start": 78.278, "end": 78.574, "isPunct": false}, {"base": "めます", "ruby": "", "start": 78.574, "end": 78.974, "isPunct": false}, {"base": "。", "ruby": "", "start": 78.974, "end": 79.048, "isPunct": true}]}], "quiz": [{"num": 1, "question": "なぜ鉄道各社は点検を昼間の作業に切り替えようとしているのですか。本文の内容と合っているものはどれですか。", "options": [{"num": 1, "text": "昼間の作業のほうが費用が安くなるため"}, {"num": 2, "text": "作業員が不足する中、夜勤の負担を減らし、利用客への影響も最小限に抑えるため"}, {"num": 3, "text": "昼間は列車の数が夜より少ないため、安全上どうしても必要だから"}, {"num": 4, "text": "線路の寿命を延ばすために、毎日昼間に点検を行わなければならないから"}], "answer": 2, "explanation": ""}, {"num": 2, "question": "最後の段落にある「安全とサービスを両立させながら」について、各社が同時に進めていることはどれですか。", "options": [{"num": 1, "text": "女性や若い世代も働きやすい環境づくり"}, {"num": 2, "text": "深夜作業の増加と紙の切符の復活"}, {"num": 3, "text": "運賃の値上げと利用者数の削減"}, {"num": 4, "text": "点検記録の紙媒体への切り替え"}], "answer": 1, "explanation": ""}], "vocabAudio": ["../audio/936150b1fd9bcd7b.m4a", "../audio/5163666c460ddf2f.m4a", "../audio/848f1f930757e0f5.m4a", "../audio/c9a3e79cbceef052.m4a", "../audio/0974c1bdf42f1f77.m4a", "../audio/35907d1993e05f11.m4a", "../audio/982d0704d91f9ca5.m4a", "../audio/272919faebb83c80.m4a", "../audio/5410294fb2bbcba2.m4a", "../audio/de42f1904c249ae4.m4a"]};
+  const audio = document.getElementById("audio");
+  const btnPlay = document.getElementById("btnPlay");
+  const seekBar = document.getElementById("seekBar");
+  const curTimeEl = document.getElementById("curTime");
+  const totTimeEl = document.getElementById("totTime");
+  const tokEls = Array.from(document.querySelectorAll(".tok"));
+  const sentEls = Array.from(document.querySelectorAll(".sent"));
+
+  let loopSentence = false;
+  let activeSid = 0;
+  let kanaMode = localStorage.getItem("jlpt_kana_mode_v2") || "hira";
+  let showZh = false;
+  let rafId = null;
+
+  function toKata(s) {
+    return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  }
+
+  function applyKanaMode() {
+    const isOff = kanaMode === "off";
+    document.getElementById("articleBox").classList.toggle("hide-ruby", isOff);
+    document.querySelectorAll("rt[data-hira]").forEach(rt => {
+      const h = rt.dataset.hira || "";
+      rt.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    document.querySelectorAll(".v-read[data-hira]").forEach(td => {
+      const h = td.dataset.hira || "";
+      td.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    const btn = document.getElementById("btnRuby");
+    if (btn) {
+      btn.classList.toggle("active", !isOff);
+      btn.textContent = kanaMode === "kata" ? "ア 假名：片假名" : (kanaMode === "hira" ? "あ 假名：平假名" : "仮 假名：隱藏");
+    }
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  audio.addEventListener("loadedmetadata", () => {
+    seekBar.max = audio.duration || 100;
+    totTimeEl.textContent = fmtTime(audio.duration);
+  });
+
+  audio.addEventListener("play", () => {
+    btnPlay.textContent = "⏸ 暫停朗讀";
+    startSyncLoop();
+  });
+
+  audio.addEventListener("pause", () => {
+    btnPlay.textContent = "▶ 播放朗讀";
+    stopSyncLoop();
+  });
+
+  audio.addEventListener("ended", () => {
+    btnPlay.textContent = "▶ 重新播放";
+    stopSyncLoop();
+  });
+
+  function togglePlay() {
+    if (audio.paused) audio.play();
+    else audio.pause();
+  }
+
+  function setSpeed(rate) {
+    audio.playbackRate = rate;
+    document.querySelectorAll(".spd-btn").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.spd) === rate);
+    });
+  }
+
+  function toggleLoopSentence() {
+    loopSentence = !loopSentence;
+    const btn = document.getElementById("btnLoopSent");
+    btn.classList.toggle("active", loopSentence);
+    btn.textContent = loopSentence ? "🔁 單句循環：開" : "🔁 單句循環：關";
+  }
+
+  function toggleRuby() {
+    kanaMode = kanaMode === "hira" ? "kata" : (kanaMode === "kata" ? "off" : "hira");
+    localStorage.setItem("jlpt_kana_mode_v2", kanaMode);
+    applyKanaMode();
+  }
+  applyKanaMode();
+
+  function toggleZh() {
+    showZh = !showZh;
+    document.getElementById("zhBox").classList.toggle("hidden", !showZh);
+    document.getElementById("zhHint").style.display = showZh ? "none" : "block";
+    const btn = document.getElementById("btnZh");
+    btn.classList.toggle("active", showZh);
+    btn.textContent = showZh ? "譯 翻譯：顯示" : "譯 翻譯：隱藏";
+  }
+
+  function jumpTo(sec, sid) {
+    activeSid = sid;
+    audio.currentTime = Math.max(0, sec - 0.03);
+    updateHighlight(audio.currentTime);
+    if (audio.paused) audio.play();
+  }
+
+  function onSeek(val) {
+    audio.currentTime = Number(val);
+    updateHighlight(audio.currentTime);
+  }
+
+  function updateHighlight(t) {
+    seekBar.value = t;
+    curTimeEl.textContent = fmtTime(t);
+
+    // 單句循環偵測
+    if (loopSentence && !audio.paused) {
+      const curSent = DATA.sentences[activeSid];
+      if (curSent && t >= curSent.end) {
+        audio.currentTime = curSent.start;
+        t = curSent.start;
+      }
+    }
+
+    // 找目前所在句子
+    let foundSid = -1;
+    for (const s of DATA.sentences) {
+      if (t >= s.start - 0.05 && t <= s.end + 0.15) {
+        foundSid = s.id;
+        break;
+      }
+    }
+    if (foundSid !== -1 && !loopSentence) activeSid = foundSid;
+
+    sentEls.forEach(el => {
+      el.classList.toggle("active-sent", Number(el.dataset.sid) === foundSid);
+    });
+
+    let activeTokEl = null;
+    for (const el of tokEls) {
+      const st = Number(el.dataset.start);
+      const ed = Number(el.dataset.end);
+      const isNow = t >= st && t < ed;
+      el.classList.toggle("active-tok", isNow);
+      if (isNow) activeTokEl = el;
+    }
+  }
+
+  function startSyncLoop() {
+    stopSyncLoop();
+    const tick = () => {
+      updateHighlight(audio.currentTime);
+      if (!audio.paused) rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopSyncLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  const vocabPlayer = new Audio();
+
+  function playVocab(idx) {
+    const b64 = (DATA.vocabAudio || [])[idx];
+    if (!b64) return;
+    if (!audio.paused) audio.pause();
+    document.querySelectorAll(".v-row").forEach(r => r.classList.remove("v-playing"));
+    const rowEl = document.getElementById("vrow-" + idx);
+    if (rowEl) rowEl.classList.add("v-playing");
+    vocabPlayer.pause();
+    vocabPlayer.setAttribute("playsinline", "");
+    vocabPlayer.setAttribute("playsinline", ""); vocabPlayer.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64); vocabPlayer.load();
+    vocabPlayer.load();
+    vocabPlayer.onended = () => { if (rowEl) rowEl.classList.remove("v-playing"); };
+    vocabPlayer.play();
+  }
+
+  function pickOpt(qNum, optNum) {
+    const q = DATA.quiz.find(x => x.num === qNum);
+    if (!q) return;
+    const btns = document.querySelectorAll(`.q-opt[data-q="${qNum}"]`);
+    btns.forEach(b => {
+      const n = Number(b.dataset.opt);
+      b.classList.remove("correct", "wrong");
+      if (n === q.answer) b.classList.add("correct");
+      else if (n === optNum && optNum !== q.answer) b.classList.add("wrong");
+    });
+    const fb = document.getElementById(`qfb-${qNum}`);
+    const isOk = optNum === q.answer;
+    fb.innerHTML = `<strong>${isOk ? "✅ 答對了！" : "❌ 再看一次喔！正解是選項 " + q.answer}</strong><br/>${q.explanation}`;
+    fb.classList.add("show");
+  }
+</script>
+</body>
+</html>

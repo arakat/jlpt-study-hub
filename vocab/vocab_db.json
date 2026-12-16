@@ -5450,5 +5450,1411 @@
         "mean": "句號"
       }
     ]
+  },
+  {
+    "id": "w085",
+    "word": "協力",
+    "reading": "きょうりょく",
+    "pitch": "◎",
+    "pos": "名詞・サ変動詞",
+    "meaning": "合作、協助、支援",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "這個專案需要團隊每個人的合作。",
+    "tokens": [
+      {
+        "base": "この",
+        "ruby": "",
+        "pos": "連体詞",
+        "mean": "這個"
+      },
+      {
+        "base": "プロジェクト",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "專案、計畫"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "提示主題",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "チーム",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "團隊"
+      },
+      {
+        "base": "全員",
+        "ruby": "ぜんいん",
+        "pos": "名詞",
+        "mean": "全員"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬、修飾關係"
+      },
+      {
+        "base": "協力",
+        "ruby": "きょうりょく",
+        "pos": "名詞",
+        "mean": "合作、協助"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主詞標記",
+        "isParticle": true,
+        "why": "標記主詞"
+      },
+      {
+        "base": "必要",
+        "ruby": "ひつよう",
+        "pos": "名詞・な形容詞",
+        "mean": "需要"
+      },
+      {
+        "base": "だ",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "是"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w086",
+    "word": "応援",
+    "reading": "おうえん",
+    "pitch": "◎",
+    "pos": "名詞・サ変動詞",
+    "meaning": "聲援、應援、打氣",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "我由衷為祭典的成功加油。",
+    "tokens": [
+      {
+        "base": "祭り",
+        "ruby": "まつり",
+        "pos": "名詞",
+        "mean": "祭典"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬、修飾關係"
+      },
+      {
+        "base": "成功",
+        "ruby": "せいこう",
+        "pos": "名詞・サ変",
+        "mean": "成功"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受詞標記",
+        "isParticle": true,
+        "why": "標記直接受詞"
+      },
+      {
+        "base": "心",
+        "ruby": "こころ",
+        "pos": "名詞",
+        "mean": "內心"
+      },
+      {
+        "base": "から",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "從",
+        "isParticle": true,
+        "why": "表示動作的出發點"
+      },
+      {
+        "base": "応援します",
+        "ruby": "おうえんします",
+        "pos": "動詞",
+        "mean": "聲援、應援"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w087",
+    "word": "経験",
+    "reading": "けいけん",
+    "pitch": "◎",
+    "pos": "名詞・サ変動詞",
+    "meaning": "經驗、經歷",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "在海外生活的經驗開闊了我的視野。",
+    "tokens": [
+      {
+        "base": "海外",
+        "ruby": "かいがい",
+        "pos": "名詞",
+        "mean": "海外"
+      },
+      {
+        "base": "で",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "在",
+        "isParticle": true,
+        "why": "標記動作發生的場所"
+      },
+      {
+        "base": "暮らした",
+        "ruby": "くらした",
+        "pos": "動詞",
+        "mean": "生活過"
+      },
+      {
+        "base": "経験",
+        "ruby": "けいけん",
+        "pos": "名詞",
+        "mean": "經驗"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "提示主題",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "私",
+        "ruby": "わたし",
+        "pos": "名詞",
+        "mean": "我"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "視野",
+        "ruby": "しや",
+        "pos": "名詞",
+        "mean": "視野"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受詞標記",
+        "isParticle": true,
+        "why": "標記直接受詞"
+      },
+      {
+        "base": "広めてくれた",
+        "ruby": "ひろめてくれた",
+        "pos": "動詞",
+        "mean": "為我開闊了"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w088",
+    "word": "知識",
+    "reading": "ちしき",
+    "pitch": "①",
+    "pos": "名詞",
+    "meaning": "知識",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "透過讀書可以獲得各種知識。",
+    "tokens": [
+      {
+        "base": "本",
+        "ruby": "ほん",
+        "pos": "名詞",
+        "mean": "書本"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受詞標記",
+        "isParticle": true,
+        "why": "標記直接受詞"
+      },
+      {
+        "base": "読む",
+        "ruby": "よむ",
+        "pos": "動詞",
+        "mean": "讀"
+      },
+      {
+        "base": "こと",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "事情、行為"
+      },
+      {
+        "base": "で",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "藉助、因為",
+        "isParticle": true,
+        "why": "表示手段或原因"
+      },
+      {
+        "base": "いろいろな",
+        "ruby": "",
+        "pos": "連体詞",
+        "mean": "各種的"
+      },
+      {
+        "base": "知識",
+        "ruby": "ちしき",
+        "pos": "名詞",
+        "mean": "知識"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受詞標記",
+        "isParticle": true,
+        "why": "標記直接受詞"
+      },
+      {
+        "base": "得る",
+        "ruby": "える",
+        "pos": "動詞",
+        "mean": "獲得"
+      },
+      {
+        "base": "こと",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "可能性、事情"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主詞標記",
+        "isParticle": true,
+        "why": "標記主詞"
+      },
+      {
+        "base": "できる",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "能夠"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w089",
+    "word": "技術",
+    "reading": "ぎじゅつ",
+    "pitch": "①",
+    "pos": "名詞",
+    "meaning": "技術、工藝",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "這間工廠製造的產品需要高度的技術。",
+    "tokens": [
+      {
+        "base": "この",
+        "ruby": "",
+        "pos": "連体詞",
+        "mean": "這個"
+      },
+      {
+        "base": "工場",
+        "ruby": "こうじょう",
+        "pos": "名詞",
+        "mean": "工廠"
+      },
+      {
+        "base": "で",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "在",
+        "isParticle": true,
+        "why": "標記動作發生的場所"
+      },
+      {
+        "base": "作られる",
+        "ruby": "つくられる",
+        "pos": "動詞",
+        "mean": "被製造"
+      },
+      {
+        "base": "製品",
+        "ruby": "せいひん",
+        "pos": "名詞",
+        "mean": "產品"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "提示主題",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "高い",
+        "ruby": "たかい",
+        "pos": "形容詞",
+        "mean": "高的"
+      },
+      {
+        "base": "技術",
+        "ruby": "ぎじゅつ",
+        "pos": "名詞",
+        "mean": "技術"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主詞標記",
+        "isParticle": true,
+        "why": "標記主詞"
+      },
+      {
+        "base": "必要",
+        "ruby": "ひつよう",
+        "pos": "名詞・な形容詞",
+        "mean": "需要"
+      },
+      {
+        "base": "だ",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "是"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w090",
+    "word": "環境",
+    "reading": "かんきょう",
+    "pitch": "◎",
+    "pos": "名詞",
+    "meaning": "環境",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "打造讓孩子安心成長的環境很重要。",
+    "tokens": [
+      {
+        "base": "子ども",
+        "ruby": "こども",
+        "pos": "名詞",
+        "mean": "孩子"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主詞標記",
+        "isParticle": true,
+        "why": "標記主詞"
+      },
+      {
+        "base": "安心して",
+        "ruby": "あんしんして",
+        "pos": "動詞",
+        "mean": "感到安心地"
+      },
+      {
+        "base": "育つ",
+        "ruby": "そだつ",
+        "pos": "動詞",
+        "mean": "成長"
+      },
+      {
+        "base": "環境づくり",
+        "ruby": "かんきょうづくり",
+        "pos": "名詞",
+        "mean": "環境營造"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主詞標記",
+        "isParticle": true,
+        "why": "標記主詞"
+      },
+      {
+        "base": "大切",
+        "ruby": "たいせつ",
+        "pos": "な形容詞",
+        "mean": "重要"
+      },
+      {
+        "base": "だ",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "是"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w091",
+    "word": "原因",
+    "reading": "げんいん",
+    "pitch": "◎",
+    "pos": "名詞",
+    "meaning": "原因",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "我了解到事故的原因是駕駛確認不足。",
+    "tokens": [
+      {
+        "base": "事故",
+        "ruby": "じこ",
+        "pos": "名詞",
+        "mean": "事故"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "原因",
+        "ruby": "げんいん",
+        "pos": "名詞",
+        "mean": "原因"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "提示主題",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "運転手",
+        "ruby": "うんてんしゅ",
+        "pos": "名詞",
+        "mean": "駕駛"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "確認",
+        "ruby": "かくにん",
+        "pos": "名詞・サ変",
+        "mean": "確認"
+      },
+      {
+        "base": "不足",
+        "ruby": "ふそく",
+        "pos": "名詞・サ変",
+        "mean": "不足"
+      },
+      {
+        "base": "だ",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "是"
+      },
+      {
+        "base": "と",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "引用內容",
+        "isParticle": true,
+        "why": "引用前項作為思考內容"
+      },
+      {
+        "base": "わかった",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "明白了"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w092",
+    "word": "結果",
+    "reading": "けっか",
+    "pitch": "◎",
+    "pos": "名詞",
+    "meaning": "結果、成果",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "努力的結果，終於達成了目標。",
+    "tokens": [
+      {
+        "base": "努力",
+        "ruby": "どりょく",
+        "pos": "名詞・サ変",
+        "mean": "努力"
+      },
+      {
+        "base": "した",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "努力了"
+      },
+      {
+        "base": "結果",
+        "ruby": "けっか",
+        "pos": "名詞",
+        "mean": "結果"
+      },
+      {
+        "base": "、",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "逗號"
+      },
+      {
+        "base": "ついに",
+        "ruby": "",
+        "pos": "副詞",
+        "mean": "終於"
+      },
+      {
+        "base": "目標",
+        "ruby": "もくひょう",
+        "pos": "名詞",
+        "mean": "目標"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受詞標記",
+        "isParticle": true,
+        "why": "標記直接受詞"
+      },
+      {
+        "base": "達成",
+        "ruby": "たっせい",
+        "pos": "名詞・サ変",
+        "mean": "達成"
+      },
+      {
+        "base": "できた",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "能夠完成"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w093",
+    "word": "目的",
+    "reading": "もくてき",
+    "pitch": "◎",
+    "pos": "名詞",
+    "meaning": "目的、目標",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "這次留學的目的是深入了解日本文化。",
+    "tokens": [
+      {
+        "base": "この",
+        "ruby": "",
+        "pos": "連体詞",
+        "mean": "這個"
+      },
+      {
+        "base": "留学",
+        "ruby": "りゅうがく",
+        "pos": "名詞・サ変",
+        "mean": "留學"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "目的",
+        "ruby": "もくてき",
+        "pos": "名詞",
+        "mean": "目的"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "提示主題",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "日本",
+        "ruby": "にほん",
+        "pos": "名詞",
+        "mean": "日本"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "文化",
+        "ruby": "ぶんか",
+        "pos": "名詞",
+        "mean": "文化"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受詞標記",
+        "isParticle": true,
+        "why": "標記直接受詞"
+      },
+      {
+        "base": "深く",
+        "ruby": "ふかく",
+        "pos": "副詞",
+        "mean": "深入地"
+      },
+      {
+        "base": "知る",
+        "ruby": "しる",
+        "pos": "動詞",
+        "mean": "了解"
+      },
+      {
+        "base": "こと",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "事情"
+      },
+      {
+        "base": "だ",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "是"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w094",
+    "word": "方法",
+    "reading": "ほうほう",
+    "pitch": "◎",
+    "pos": "名詞",
+    "meaning": "方法、方式",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "我向老師請教了解決這個問題的方法。",
+    "tokens": [
+      {
+        "base": "この",
+        "ruby": "",
+        "pos": "連体詞",
+        "mean": "這個"
+      },
+      {
+        "base": "問題",
+        "ruby": "もんだい",
+        "pos": "名詞",
+        "mean": "問題"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受詞標記",
+        "isParticle": true,
+        "why": "標記直接受詞"
+      },
+      {
+        "base": "解決する",
+        "ruby": "かいけつする",
+        "pos": "動詞",
+        "mean": "解決"
+      },
+      {
+        "base": "方法",
+        "ruby": "ほうほう",
+        "pos": "名詞",
+        "mean": "方法"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受詞標記",
+        "isParticle": true,
+        "why": "標記直接受詞"
+      },
+      {
+        "base": "先生",
+        "ruby": "せんせい",
+        "pos": "名詞",
+        "mean": "老師"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "向、給",
+        "isParticle": true,
+        "why": "標記動作的对象"
+      },
+      {
+        "base": "教えてもらった",
+        "ruby": "おしえてもらった",
+        "pos": "動詞",
+        "mean": "請（老師）教我"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w095",
+    "word": "渡す",
+    "reading": "わたす",
+    "pitch": "◎",
+    "pos": "動詞",
+    "meaning": "遞給、交給；渡過",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "把考卷交給了老師。",
+    "tokens": [
+      {
+        "base": "先生",
+        "ruby": "せんせい",
+        "pos": "名詞",
+        "mean": "老師"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "給、向",
+        "isParticle": true,
+        "why": "標明動作的接收對象"
+      },
+      {
+        "base": "答案",
+        "ruby": "とうあん",
+        "pos": "名詞",
+        "mean": "考卷、答題卷"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞標記）",
+        "isParticle": true,
+        "why": "標明直接受詞"
+      },
+      {
+        "base": "渡した",
+        "ruby": "わたした",
+        "pos": "動詞",
+        "mean": "交給（渡す的過去式）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w096",
+    "word": "受け取る",
+    "reading": "うけとる",
+    "pitch": "◎",
+    "pos": "動詞",
+    "meaning": "收到、領取、接收",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "哥哥收到了信。",
+    "tokens": [
+      {
+        "base": "兄",
+        "ruby": "あに",
+        "pos": "名詞",
+        "mean": "哥哥"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（主語標記）",
+        "isParticle": true,
+        "why": "標明動詞的主語"
+      },
+      {
+        "base": "手紙",
+        "ruby": "てがみ",
+        "pos": "名詞",
+        "mean": "信"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞標記）",
+        "isParticle": true,
+        "why": "標明直接受詞"
+      },
+      {
+        "base": "受け取った",
+        "ruby": "うけとった",
+        "pos": "動詞",
+        "mean": "收到了（受け取る的過去式）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w097",
+    "word": "運ぶ",
+    "reading": "はこぶ",
+    "pitch": "◎",
+    "pos": "動詞",
+    "meaning": "搬運、運送；傳遞",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "把重的行李運到車上。",
+    "tokens": [
+      {
+        "base": "重い",
+        "ruby": "おもい",
+        "pos": "形容詞",
+        "mean": "重的"
+      },
+      {
+        "base": "荷物",
+        "ruby": "にもつ",
+        "pos": "名詞",
+        "mean": "行李、物品"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞標記）",
+        "isParticle": true,
+        "why": "標明搬運的對象"
+      },
+      {
+        "base": "車",
+        "ruby": "くるま",
+        "pos": "名詞",
+        "mean": "車"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "到、往",
+        "isParticle": true,
+        "why": "標明移動後落的場所"
+      },
+      {
+        "base": "運んだ",
+        "ruby": "はこんだ",
+        "pos": "動詞",
+        "mean": "運了（運ぶ的過去式）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w098",
+    "word": "並べる",
+    "reading": "ならべる",
+    "pitch": "◎",
+    "pos": "動詞",
+    "meaning": "排列、擺放；並列",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "把書排在桌子上。",
+    "tokens": [
+      {
+        "base": "机",
+        "ruby": "つくえ",
+        "pos": "名詞",
+        "mean": "桌子"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬或位置關係"
+      },
+      {
+        "base": "上",
+        "ruby": "うえ",
+        "pos": "名詞",
+        "mean": "上面"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "在",
+        "isParticle": true,
+        "why": "標在存在的場所"
+      },
+      {
+        "base": "本",
+        "ruby": "ほん",
+        "pos": "名詞",
+        "mean": "書"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞標記）",
+        "isParticle": true,
+        "why": "標明排列的對象"
+      },
+      {
+        "base": "並べた",
+        "ruby": "ならべた",
+        "pos": "動詞",
+        "mean": "排了（並べる的過去式）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w099",
+    "word": "片づける",
+    "reading": "かたづける",
+    "pitch": "④",
+    "pos": "動詞",
+    "meaning": "收拾、整理；解決",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "收拾完房間再出門。",
+    "tokens": [
+      {
+        "base": "部屋",
+        "ruby": "へや",
+        "pos": "名詞",
+        "mean": "房間"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞標記）",
+        "isParticle": true,
+        "why": "標明收拾的對象"
+      },
+      {
+        "base": "片づけてから",
+        "ruby": "かたづけてから",
+        "pos": "動詞",
+        "mean": "收拾完之後（て形＋から）"
+      },
+      {
+        "base": "出かける",
+        "ruby": "でかける",
+        "pos": "動詞",
+        "mean": "出門、外出"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w100",
+    "word": "戻す",
+    "reading": "もどす",
+    "pitch": "②",
+    "pos": "動詞",
+    "meaning": "歸還、放回；使返回",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "把借的書還到圖書館。",
+    "tokens": [
+      {
+        "base": "借りた",
+        "ruby": "かりた",
+        "pos": "動詞",
+        "mean": "借的（借りる的過去式，修飾名詞）"
+      },
+      {
+        "base": "本",
+        "ruby": "ほん",
+        "pos": "名詞",
+        "mean": "書"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞標記）",
+        "isParticle": true,
+        "why": "標明歸還的對象"
+      },
+      {
+        "base": "図書館",
+        "ruby": "としょかん",
+        "pos": "名詞",
+        "mean": "圖書館"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "到",
+        "isParticle": true,
+        "why": "標明歸還的目的地"
+      },
+      {
+        "base": "戻した",
+        "ruby": "もどした",
+        "pos": "動詞",
+        "mean": "歸還了（戻す的過去式）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w101",
+    "word": "残る",
+    "reading": "のこる",
+    "pitch": "②",
+    "pos": "動詞",
+    "meaning": "剩下、留下；持續",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "最後一口還剩著。",
+    "tokens": [
+      {
+        "base": "最後",
+        "ruby": "さいご",
+        "pos": "名詞",
+        "mean": "最後"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "連接兩個名詞表示所屬"
+      },
+      {
+        "base": "一口",
+        "ruby": "ひとくち",
+        "pos": "名詞",
+        "mean": "一口"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（主語標記）",
+        "isParticle": true,
+        "why": "標明狀態的主語"
+      },
+      {
+        "base": "まだ",
+        "ruby": "",
+        "pos": "副詞",
+        "mean": "還、尚"
+      },
+      {
+        "base": "残っている",
+        "ruby": "のこっている",
+        "pos": "動詞",
+        "mean": "剩著（殘る的持續形）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w102",
+    "word": "足りる",
+    "reading": "たりる",
+    "pitch": "◎",
+    "pos": "動詞",
+    "meaning": "足夠、夠",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "有這些錢就夠了。",
+    "tokens": [
+      {
+        "base": "この",
+        "ruby": "",
+        "pos": "指示詞",
+        "mean": "這個"
+      },
+      {
+        "base": "お金",
+        "ruby": "おかね",
+        "pos": "名詞",
+        "mean": "錢"
+      },
+      {
+        "base": "なら",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "如果…的話"
+      },
+      {
+        "base": "足りる",
+        "ruby": "たりる",
+        "pos": "動詞",
+        "mean": "足夠"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w103",
+    "word": "間に合う",
+    "reading": "まにあう",
+    "pitch": "③",
+    "pos": "動詞",
+    "meaning": "趕得上、來得及",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "趕上了電車。",
+    "tokens": [
+      {
+        "base": "電車",
+        "ruby": "でんしゃ",
+        "pos": "名詞",
+        "mean": "電車"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（目標點）",
+        "isParticle": true,
+        "why": "標明趕得上的目標"
+      },
+      {
+        "base": "間に合った",
+        "ruby": "まにあった",
+        "pos": "動詞",
+        "mean": "趕上了（間に合う的過去式）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w104",
+    "word": "遅れる",
+    "reading": "おくれる",
+    "pitch": "◎",
+    "pos": "動詞",
+    "meaning": "遲到、延誤、慢",
+    "category": "N3每日20詞-Day04",
+    "date": "2026-12-16",
+    "level": "N3",
+    "exampleZh": "電車故障，晚了十五分鐘。",
+    "tokens": [
+      {
+        "base": "電車",
+        "ruby": "でんしゃ",
+        "pos": "名詞",
+        "mean": "電車"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（主語標記）",
+        "isParticle": true,
+        "why": "標明故障的主體"
+      },
+      {
+        "base": "故障",
+        "ruby": "こしょう",
+        "pos": "名詞",
+        "mean": "故障"
+      },
+      {
+        "base": "して",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "發生（して，接続中頓）"
+      },
+      {
+        "base": "十五分",
+        "ruby": "じゅうごふん",
+        "pos": "名詞",
+        "mean": "十五分鐘"
+      },
+      {
+        "base": "遅れた",
+        "ruby": "おくれた",
+        "pos": "動詞",
+        "mean": "誤點了（遅れる的過去式）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
   }
 ]

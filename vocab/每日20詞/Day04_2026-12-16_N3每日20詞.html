@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>日文單字複習庫｜N3・N2・敬語</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #fffdf9;
+    --sub-box: #f2ede3;
+    --text: #2e2924;
+    --muted: #7c7267;
+    --border: #e7e0d3;
+    --accent: #8c6239;
+    --green: #387654;
+    --green-bg: #edf6f0;
+    --red: #b5483a;
+    --red-bg: #fdf1ef;
+    --particle-line: #b08b63;
+    --particle-bg: #fff3d6;
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 88px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    background: rgba(246, 243, 236, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .topbar-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .pill-mini {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .pill-btn {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--sub-box);
+    border: 1px solid #d9cbb6;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  body.hide-ruby rt { display: none; }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 14px 14px 20px;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .filter-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 5px 4px;
+  }
+  .filter-group select, .search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input { margin-bottom: 14px; }
+
+  /* 單字卡片（復刻 Muse 日式手帳質感） */
+  .w-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(70, 52, 32, 0.04);
+  }
+  .w-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .w-kanji {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+  }
+  .btn-audio {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: none;
+    background: var(--sub-box);
+    color: var(--text);
+    font-size: 17px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .btn-audio:active { transform: scale(0.93); }
+  .btn-audio.playing { background: var(--accent); color: #fff; }
+
+  .w-subrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .w-reading-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .w-reading {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .pitch-tag {
+    font-size: 12px;
+    color: #5c5349;
+    background: var(--sub-box);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .btn-mask {
+    border: none;
+    background: var(--sub-box);
+    color: #5c5349;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-mask.active { background: var(--text); color: #fff; }
+
+  .w-pos {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .w-meaning {
+    margin-top: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .masked .mask-target {
+    filter: blur(7px);
+    user-select: none;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+
+  /* 例句互動盒（逐詞點擊 ＋ 助詞解析） */
+  .ex-box {
+    margin-top: 14px;
+    background: var(--sub-box);
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+  }
+  .ex-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .ex-jp {
+    font-size: 18px;
+    line-height: 2.3;
+    flex: 1;
+    letter-spacing: 0.02em;
+  }
+  ruby rt {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .ex-tok {
+    cursor: pointer;
+    padding: 1px 2px;
+    border-radius: 5px;
+    transition: background 0.12s ease;
+  }
+  .ex-tok:hover { background: rgba(140, 98, 57, 0.12); }
+  .ex-tok.particle {
+    border-bottom: 2px dotted var(--particle-line);
+    padding-bottom: 1px;
+    font-weight: 700;
+    color: #7a4c21;
+  }
+  .ex-tok.selected {
+    background: var(--particle-bg);
+    box-shadow: 0 0 0 2px #e6c677;
+  }
+  .ex-zh {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #4f473f;
+    line-height: 1.6;
+  }
+  .ex-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #93887b;
+    line-height: 1.5;
+  }
+
+  .tok-pop {
+    margin-top: 10px;
+    background: #fffdf9;
+    border: 1px solid #dfd5c5;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.65;
+    display: none;
+  }
+  .tok-pop.show { display: block; }
+  .tok-pop .pop-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .pop-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #efe6d8;
+    color: #6b4725;
+  }
+  .pop-badge.p-why {
+    background: #fde68a;
+    color: #78350f;
+  }
+
+  .w-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cat-pill {
+    background: var(--sub-box);
+    color: #5d5349;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .w-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .btn-act {
+    padding: 10px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+  }
+  .btn-learned {
+    border: 1.5px solid var(--green);
+    color: var(--green);
+  }
+  .btn-learned.active {
+    background: var(--green);
+    color: #fff;
+  }
+  .btn-review {
+    border: 1.5px solid var(--red);
+    color: var(--red);
+  }
+  .btn-review.active {
+    background: var(--red);
+    color: #fff;
+  }
+
+  /* 總覽統計卡片 */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .stat-lbl { font-size: 12px; color: var(--muted); }
+  .stat-num { font-size: 26px; font-weight: 800; margin-top: 4px; color: var(--text); }
+
+  .bar-row { margin-bottom: 12px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .bar-track { height: 9px; background: var(--sub-box); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--green); border-radius: 999px; }
+
+  /* 閃卡 & SRS 卡片 */
+  .flash-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px 20px;
+    text-align: center;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(70, 52, 32, 0.06);
+  }
+  .srs-btns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .srs-btn {
+    padding: 10px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .srs-btn small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
+  /* 測驗 */
+  .quiz-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .quiz-tab {
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .quiz-tab.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+  .quiz-blank {
+    display: inline-block;
+    min-width: 34px;
+    padding: 1px 8px;
+    margin: 0 3px;
+    border-radius: 8px;
+    background: var(--particle-bg);
+    border: 1.5px dashed var(--accent);
+    color: var(--accent);
+    font-weight: 800;
+    text-align: center;
+  }
+  .quiz-why-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--sub-box);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text);
+    border-left: 3px solid var(--accent);
+  }
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    margin-bottom: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .quiz-opt.ok { background: var(--green-bg); border-color: var(--green); color: var(--green); font-weight: 700; }
+  .quiz-opt.bad { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+  /* 底部 6 頁籤導覽列 */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 253, 249, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    z-index: 30;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-nav-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    padding: 10px 2px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-btn.active { color: var(--text); font-weight: 800; }
+  .nav-btn.active::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--red);
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 16px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="jlpt-home-back-bar" style="background:#163a5a;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;"><a href="../../index.html" style="color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,0.18);padding:5px 12px;border-radius:999px;">← 回學習首頁</a><span style="color:rgba(255,255,255,0.8);font-size:11px;">JLPT 每日學習站</span></div>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <h1>📖 日文單字複習庫</h1>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="pill-btn" id="btnKana" onclick="cycleKana()">あ 平假名</button>
+        <span class="pill-mini" id="topBadge">N3・N2・敬語</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 1. 總覽 -->
+    <section id="view-overview" class="view">
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-lbl">收錄總單字</div><div class="stat-num" id="stTotal">0</div></div>
+        <div class="stat-box"><div class="stat-lbl">✓ 已學會</div><div class="stat-num" style="color:var(--green);" id="stLearned">0</div></div>
+        <div class="stat-box"><div class="stat-lbl">! 需複習</div><div class="stat-num" style="color:var(--red);" id="stReview">0</div></div>
+        <div class="stat-box"><div class="stat-lbl">今日到期 SRS</div><div class="stat-num" style="color:var(--accent);" id="stDue">0</div></div>
+      </div>
+
+      <div class="w-card">
+        <div style="font-weight:700; margin-bottom:12px;">📊 各分類學習進度</div>
+        <div id="catProgressBox"></div>
+      </div>
+
+      <div class="w-card">
+        <div style="font-weight:700; margin-bottom:10px;">💾 學習進度備份與跨裝置同步</div>
+        <div style="font-size:12.5px; color:var(--muted); margin-bottom:12px; line-height:1.6;">
+          進度預設存在目前瀏覽器中；可匯出 JSON 備份，換手機或電腦時一鍵匯入接續學習。
+        </div>
+        <div class="w-actions">
+          <button class="btn-act" onclick="exportProgress()">⬇️ 匯出進度</button>
+          <button class="btn-act" onclick="document.getElementById('importProgInput').click()">⬆️ 匯入進度</button>
+          <input id="importProgInput" type="file" accept="application/json,.json" style="display:none;" onchange="importProgress(this)" />
+        </div>
+      </div>
+
+      <div class="w-card" style="font-size:13px; color:var(--muted); line-height:1.7;">
+        <strong style="color:var(--text);">💡 使用小訣竅</strong><br/>
+        • 在「單字庫」中點擊<strong>例句裡任何字詞</strong>可看讀音與中文，點<strong>有底線的助詞</strong>會說明為什麼這句要用該助詞。<br/>
+        • 點「<strong>自測</strong>」可把讀音與中文打馬賽克，默背完再點開對答案。<br/>
+        • 到「<strong>測驗</strong>」可切換<strong>單字中譯</strong>與<strong>✨ 助詞填空專項</strong>，答錯會自動收入「今晚複習」。<br/>
+        • 日後可用電腦的 <code>add_word_with_local_llm.py</code> 呼叫 Mac Studio 本機免費 <strong>Qwen4</strong> 持續新增單字！
+      </div>
+    </section>
+
+    <!-- 2. 單字庫 -->
+    <section id="view-library" class="view active">
+      <div class="filters">
+        <div class="filter-group">
+          <label for="selDate">依日期</label>
+          <select id="selDate" onchange="renderLibrary()"></select>
+        </div>
+        <div class="filter-group">
+          <label for="selCat">依分類</label>
+          <select id="selCat" onchange="renderLibrary()"></select>
+        </div>
+      </div>
+      <input id="searchBox" class="search-input" type="search" placeholder="🔍 搜尋單字、假名或中文意思..." oninput="renderLibrary()" />
+      <div id="libraryList"></div>
+    </section>
+
+    <!-- 3. 今晚複習 -->
+    <section id="view-tonight" class="view">
+      <div style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        🌙 集中消滅所有標記「<strong>! 需複習</strong>」與測驗答錯的單字！
+      </div>
+      <div id="tonightList"></div>
+    </section>
+
+    <!-- 4. 閃卡 -->
+    <section id="view-flash" class="view">
+      <div id="flashArea"></div>
+    </section>
+
+    <!-- 5. SRS 間隔重複 -->
+    <section id="view-srs" class="view">
+      <div id="srsArea"></div>
+    </section>
+
+    <!-- 6. 測驗 -->
+    <section id="view-quiz" class="view">
+      <div id="quizArea"></div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn" data-v="overview" onclick="switchView('overview')">總覽</button>
+      <button class="nav-btn active" data-v="library" onclick="switchView('library')">單字庫</button>
+      <button class="nav-btn" data-v="tonight" onclick="switchView('tonight')">今晚複習</button>
+      <button class="nav-btn" data-v="flash" onclick="switchView('flash')">閃卡</button>
+      <button class="nav-btn" data-v="srs" onclick="switchView('srs')">SRS</button>
+      <button class="nav-btn" data-v="quiz" onclick="switchView('quiz')">測驗</button>
+    </div>
+  </nav>
+
+<script>
+  const VOCAB = [{"id": "w085", "word": "協力", "reading": "きょうりょく", "pitch": "◎", "pos": "名詞・サ変動詞", "meaning": "合作、協助、支援", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "這個專案需要團隊每個人的合作。", "tokens": [{"base": "この", "ruby": "", "pos": "連体詞", "mean": "這個"}, {"base": "プロジェクト", "ruby": "", "pos": "名詞", "mean": "專案、計畫"}, {"base": "は", "ruby": "", "pos": "助詞", "mean": "提示主題", "isParticle": true, "why": "提示句子主題"}, {"base": "チーム", "ruby": "", "pos": "名詞", "mean": "團隊"}, {"base": "全員", "ruby": "ぜんいん", "pos": "名詞", "mean": "全員"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "表示所屬、修飾關係"}, {"base": "協力", "ruby": "きょうりょく", "pos": "名詞", "mean": "合作、協助"}, {"base": "が", "ruby": "", "pos": "助詞", "mean": "主詞標記", "isParticle": true, "why": "標記主詞"}, {"base": "必要", "ruby": "ひつよう", "pos": "名詞・な形容詞", "mean": "需要"}, {"base": "だ", "ruby": "", "pos": "助動詞", "mean": "是"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w086", "word": "応援", "reading": "おうえん", "pitch": "◎", "pos": "名詞・サ変動詞", "meaning": "聲援、應援、打氣", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "我由衷為祭典的成功加油。", "tokens": [{"base": "祭り", "ruby": "まつり", "pos": "名詞", "mean": "祭典"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "表示所屬、修飾關係"}, {"base": "成功", "ruby": "せいこう", "pos": "名詞・サ変", "mean": "成功"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "受詞標記", "isParticle": true, "why": "標記直接受詞"}, {"base": "心", "ruby": "こころ", "pos": "名詞", "mean": "內心"}, {"base": "から", "ruby": "", "pos": "助詞", "mean": "從", "isParticle": true, "why": "表示動作的出發點"}, {"base": "応援します", "ruby": "おうえんします", "pos": "動詞", "mean": "聲援、應援"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w087", "word": "経験", "reading": "けいけん", "pitch": "◎", "pos": "名詞・サ変動詞", "meaning": "經驗、經歷", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "在海外生活的經驗開闊了我的視野。", "tokens": [{"base": "海外", "ruby": "かいがい", "pos": "名詞", "mean": "海外"}, {"base": "で", "ruby": "", "pos": "助詞", "mean": "在", "isParticle": true, "why": "標記動作發生的場所"}, {"base": "暮らした", "ruby": "くらした", "pos": "動詞", "mean": "生活過"}, {"base": "経験", "ruby": "けいけん", "pos": "名詞", "mean": "經驗"}, {"base": "は", "ruby": "", "pos": "助詞", "mean": "提示主題", "isParticle": true, "why": "提示句子主題"}, {"base": "私", "ruby": "わたし", "pos": "名詞", "mean": "我"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "表示所屬關係"}, {"base": "視野", "ruby": "しや", "pos": "名詞", "mean": "視野"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "受詞標記", "isParticle": true, "why": "標記直接受詞"}, {"base": "広めてくれた", "ruby": "ひろめてくれた", "pos": "動詞", "mean": "為我開闊了"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w088", "word": "知識", "reading": "ちしき", "pitch": "①", "pos": "名詞", "meaning": "知識", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "透過讀書可以獲得各種知識。", "tokens": [{"base": "本", "ruby": "ほん", "pos": "名詞", "mean": "書本"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "受詞標記", "isParticle": true, "why": "標記直接受詞"}, {"base": "読む", "ruby": "よむ", "pos": "動詞", "mean": "讀"}, {"base": "こと", "ruby": "", "pos": "名詞", "mean": "事情、行為"}, {"base": "で", "ruby": "", "pos": "助詞", "mean": "藉助、因為", "isParticle": true, "why": "表示手段或原因"}, {"base": "いろいろな", "ruby": "", "pos": "連体詞", "mean": "各種的"}, {"base": "知識", "ruby": "ちしき", "pos": "名詞", "mean": "知識"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "受詞標記", "isParticle": true, "why": "標記直接受詞"}, {"base": "得る", "ruby": "える", "pos": "動詞", "mean": "獲得"}, {"base": "こと", "ruby": "", "pos": "名詞", "mean": "可能性、事情"}, {"base": "が", "ruby": "", "pos": "助詞", "mean": "主詞標記", "isParticle": true, "why": "標記主詞"}, {"base": "できる", "ruby": "", "pos": "動詞", "mean": "能夠"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w089", "word": "技術", "reading": "ぎじゅつ", "pitch": "①", "pos": "名詞", "meaning": "技術、工藝", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "這間工廠製造的產品需要高度的技術。", "tokens": [{"base": "この", "ruby": "", "pos": "連体詞", "mean": "這個"}, {"base": "工場", "ruby": "こうじょう", "pos": "名詞", "mean": "工廠"}, {"base": "で", "ruby": "", "pos": "助詞", "mean": "在", "isParticle": true, "why": "標記動作發生的場所"}, {"base": "作られる", "ruby": "つくられる", "pos": "動詞", "mean": "被製造"}, {"base": "製品", "ruby": "せいひん", "pos": "名詞", "mean": "產品"}, {"base": "は", "ruby": "", "pos": "助詞", "mean": "提示主題", "isParticle": true, "why": "提示句子主題"}, {"base": "高い", "ruby": "たかい", "pos": "形容詞", "mean": "高的"}, {"base": "技術", "ruby": "ぎじゅつ", "pos": "名詞", "mean": "技術"}, {"base": "が", "ruby": "", "pos": "助詞", "mean": "主詞標記", "isParticle": true, "why": "標記主詞"}, {"base": "必要", "ruby": "ひつよう", "pos": "名詞・な形容詞", "mean": "需要"}, {"base": "だ", "ruby": "", "pos": "助動詞", "mean": "是"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w090", "word": "環境", "reading": "かんきょう", "pitch": "◎", "pos": "名詞", "meaning": "環境", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "打造讓孩子安心成長的環境很重要。", "tokens": [{"base": "子ども", "ruby": "こども", "pos": "名詞", "mean": "孩子"}, {"base": "が", "ruby": "", "pos": "助詞", "mean": "主詞標記", "isParticle": true, "why": "標記主詞"}, {"base": "安心して", "ruby": "あんしんして", "pos": "動詞", "mean": "感到安心地"}, {"base": "育つ", "ruby": "そだつ", "pos": "動詞", "mean": "成長"}, {"base": "環境づくり", "ruby": "かんきょうづくり", "pos": "名詞", "mean": "環境營造"}, {"base": "が", "ruby": "", "pos": "助詞", "mean": "主詞標記", "isParticle": true, "why": "標記主詞"}, {"base": "大切", "ruby": "たいせつ", "pos": "な形容詞", "mean": "重要"}, {"base": "だ", "ruby": "", "pos": "助動詞", "mean": "是"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w091", "word": "原因", "reading": "げんいん", "pitch": "◎", "pos": "名詞", "meaning": "原因", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "我了解到事故的原因是駕駛確認不足。", "tokens": [{"base": "事故", "ruby": "じこ", "pos": "名詞", "mean": "事故"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "表示所屬關係"}, {"base": "原因", "ruby": "げんいん", "pos": "名詞", "mean": "原因"}, {"base": "は", "ruby": "", "pos": "助詞", "mean": "提示主題", "isParticle": true, "why": "提示句子主題"}, {"base": "運転手", "ruby": "うんてんしゅ", "pos": "名詞", "mean": "駕駛"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "表示所屬關係"}, {"base": "確認", "ruby": "かくにん", "pos": "名詞・サ変", "mean": "確認"}, {"base": "不足", "ruby": "ふそく", "pos": "名詞・サ変", "mean": "不足"}, {"base": "だ", "ruby": "", "pos": "助動詞", "mean": "是"}, {"base": "と", "ruby": "", "pos": "助詞", "mean": "引用內容", "isParticle": true, "why": "引用前項作為思考內容"}, {"base": "わかった", "ruby": "", "pos": "動詞", "mean": "明白了"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w092", "word": "結果", "reading": "けっか", "pitch": "◎", "pos": "名詞", "meaning": "結果、成果", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "努力的結果，終於達成了目標。", "tokens": [{"base": "努力", "ruby": "どりょく", "pos": "名詞・サ変", "mean": "努力"}, {"base": "した", "ruby": "", "pos": "動詞", "mean": "努力了"}, {"base": "結果", "ruby": "けっか", "pos": "名詞", "mean": "結果"}, {"base": "、", "ruby": "", "pos": "記号", "mean": "逗號"}, {"base": "ついに", "ruby": "", "pos": "副詞", "mean": "終於"}, {"base": "目標", "ruby": "もくひょう", "pos": "名詞", "mean": "目標"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "受詞標記", "isParticle": true, "why": "標記直接受詞"}, {"base": "達成", "ruby": "たっせい", "pos": "名詞・サ変", "mean": "達成"}, {"base": "できた", "ruby": "", "pos": "動詞", "mean": "能夠完成"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w093", "word": "目的", "reading": "もくてき", "pitch": "◎", "pos": "名詞", "meaning": "目的、目標", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "這次留學的目的是深入了解日本文化。", "tokens": [{"base": "この", "ruby": "", "pos": "連体詞", "mean": "這個"}, {"base": "留学", "ruby": "りゅうがく", "pos": "名詞・サ変", "mean": "留學"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "表示所屬關係"}, {"base": "目的", "ruby": "もくてき", "pos": "名詞", "mean": "目的"}, {"base": "は", "ruby": "", "pos": "助詞", "mean": "提示主題", "isParticle": true, "why": "提示句子主題"}, {"base": "日本", "ruby": "にほん", "pos": "名詞", "mean": "日本"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "表示所屬關係"}, {"base": "文化", "ruby": "ぶんか", "pos": "名詞", "mean": "文化"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "受詞標記", "isParticle": true, "why": "標記直接受詞"}, {"base": "深く", "ruby": "ふかく", "pos": "副詞", "mean": "深入地"}, {"base": "知る", "ruby": "しる", "pos": "動詞", "mean": "了解"}, {"base": "こと", "ruby": "", "pos": "名詞", "mean": "事情"}, {"base": "だ", "ruby": "", "pos": "助動詞", "mean": "是"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w094", "word": "方法", "reading": "ほうほう", "pitch": "◎", "pos": "名詞", "meaning": "方法、方式", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "我向老師請教了解決這個問題的方法。", "tokens": [{"base": "この", "ruby": "", "pos": "連体詞", "mean": "這個"}, {"base": "問題", "ruby": "もんだい", "pos": "名詞", "mean": "問題"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "受詞標記", "isParticle": true, "why": "標記直接受詞"}, {"base": "解決する", "ruby": "かいけつする", "pos": "動詞", "mean": "解決"}, {"base": "方法", "ruby": "ほうほう", "pos": "名詞", "mean": "方法"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "受詞標記", "isParticle": true, "why": "標記直接受詞"}, {"base": "先生", "ruby": "せんせい", "pos": "名詞", "mean": "老師"}, {"base": "に", "ruby": "", "pos": "助詞", "mean": "向、給", "isParticle": true, "why": "標記動作的对象"}, {"base": "教えてもらった", "ruby": "おしえてもらった", "pos": "動詞", "mean": "請（老師）教我"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w095", "word": "渡す", "reading": "わたす", "pitch": "◎", "pos": "動詞", "meaning": "遞給、交給；渡過", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "把考卷交給了老師。", "tokens": [{"base": "先生", "ruby": "せんせい", "pos": "名詞", "mean": "老師"}, {"base": "に", "ruby": "", "pos": "助詞", "mean": "給、向", "isParticle": true, "why": "標明動作的接收對象"}, {"base": "答案", "ruby": "とうあん", "pos": "名詞", "mean": "考卷、答題卷"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "（受詞標記）", "isParticle": true, "why": "標明直接受詞"}, {"base": "渡した", "ruby": "わたした", "pos": "動詞", "mean": "交給（渡す的過去式）"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w096", "word": "受け取る", "reading": "うけとる", "pitch": "◎", "pos": "動詞", "meaning": "收到、領取、接收", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "哥哥收到了信。", "tokens": [{"base": "兄", "ruby": "あに", "pos": "名詞", "mean": "哥哥"}, {"base": "が", "ruby": "", "pos": "助詞", "mean": "（主語標記）", "isParticle": true, "why": "標明動詞的主語"}, {"base": "手紙", "ruby": "てがみ", "pos": "名詞", "mean": "信"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "（受詞標記）", "isParticle": true, "why": "標明直接受詞"}, {"base": "受け取った", "ruby": "うけとった", "pos": "動詞", "mean": "收到了（受け取る的過去式）"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w097", "word": "運ぶ", "reading": "はこぶ", "pitch": "◎", "pos": "動詞", "meaning": "搬運、運送；傳遞", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "把重的行李運到車上。", "tokens": [{"base": "重い", "ruby": "おもい", "pos": "形容詞", "mean": "重的"}, {"base": "荷物", "ruby": "にもつ", "pos": "名詞", "mean": "行李、物品"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "（受詞標記）", "isParticle": true, "why": "標明搬運的對象"}, {"base": "車", "ruby": "くるま", "pos": "名詞", "mean": "車"}, {"base": "に", "ruby": "", "pos": "助詞", "mean": "到、往", "isParticle": true, "why": "標明移動後落的場所"}, {"base": "運んだ", "ruby": "はこんだ", "pos": "動詞", "mean": "運了（運ぶ的過去式）"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w098", "word": "並べる", "reading": "ならべる", "pitch": "◎", "pos": "動詞", "meaning": "排列、擺放；並列", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "把書排在桌子上。", "tokens": [{"base": "机", "ruby": "つくえ", "pos": "名詞", "mean": "桌子"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "表示所屬或位置關係"}, {"base": "上", "ruby": "うえ", "pos": "名詞", "mean": "上面"}, {"base": "に", "ruby": "", "pos": "助詞", "mean": "在", "isParticle": true, "why": "標在存在的場所"}, {"base": "本", "ruby": "ほん", "pos": "名詞", "mean": "書"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "（受詞標記）", "isParticle": true, "why": "標明排列的對象"}, {"base": "並べた", "ruby": "ならべた", "pos": "動詞", "mean": "排了（並べる的過去式）"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w099", "word": "片づける", "reading": "かたづける", "pitch": "④", "pos": "動詞", "meaning": "收拾、整理；解決", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "收拾完房間再出門。", "tokens": [{"base": "部屋", "ruby": "へや", "pos": "名詞", "mean": "房間"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "（受詞標記）", "isParticle": true, "why": "標明收拾的對象"}, {"base": "片づけてから", "ruby": "かたづけてから", "pos": "動詞", "mean": "收拾完之後（て形＋から）"}, {"base": "出かける", "ruby": "でかける", "pos": "動詞", "mean": "出門、外出"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w100", "word": "戻す", "reading": "もどす", "pitch": "②", "pos": "動詞", "meaning": "歸還、放回；使返回", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "把借的書還到圖書館。", "tokens": [{"base": "借りた", "ruby": "かりた", "pos": "動詞", "mean": "借的（借りる的過去式，修飾名詞）"}, {"base": "本", "ruby": "ほん", "pos": "名詞", "mean": "書"}, {"base": "を", "ruby": "", "pos": "助詞", "mean": "（受詞標記）", "isParticle": true, "why": "標明歸還的對象"}, {"base": "図書館", "ruby": "としょかん", "pos": "名詞", "mean": "圖書館"}, {"base": "に", "ruby": "", "pos": "助詞", "mean": "到", "isParticle": true, "why": "標明歸還的目的地"}, {"base": "戻した", "ruby": "もどした", "pos": "動詞", "mean": "歸還了（戻す的過去式）"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w101", "word": "残る", "reading": "のこる", "pitch": "②", "pos": "動詞", "meaning": "剩下、留下；持續", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "最後一口還剩著。", "tokens": [{"base": "最後", "ruby": "さいご", "pos": "名詞", "mean": "最後"}, {"base": "の", "ruby": "", "pos": "助詞", "mean": "的", "isParticle": true, "why": "連接兩個名詞表示所屬"}, {"base": "一口", "ruby": "ひとくち", "pos": "名詞", "mean": "一口"}, {"base": "が", "ruby": "", "pos": "助詞", "mean": "（主語標記）", "isParticle": true, "why": "標明狀態的主語"}, {"base": "まだ", "ruby": "", "pos": "副詞", "mean": "還、尚"}, {"base": "残っている", "ruby": "のこっている", "pos": "動詞", "mean": "剩著（殘る的持續形）"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w102", "word": "足りる", "reading": "たりる", "pitch": "◎", "pos": "動詞", "meaning": "足夠、夠", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "有這些錢就夠了。", "tokens": [{"base": "この", "ruby": "", "pos": "指示詞", "mean": "這個"}, {"base": "お金", "ruby": "おかね", "pos": "名詞", "mean": "錢"}, {"base": "なら", "ruby": "", "pos": "助動詞", "mean": "如果…的話"}, {"base": "足りる", "ruby": "たりる", "pos": "動詞", "mean": "足夠"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w103", "word": "間に合う", "reading": "まにあう", "pitch": "③", "pos": "動詞", "meaning": "趕得上、來得及", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "趕上了電車。", "tokens": [{"base": "電車", "ruby": "でんしゃ", "pos": "名詞", "mean": "電車"}, {"base": "に", "ruby": "", "pos": "助詞", "mean": "（目標點）", "isParticle": true, "why": "標明趕得上的目標"}, {"base": "間に合った", "ruby": "まにあった", "pos": "動詞", "mean": "趕上了（間に合う的過去式）"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}, {"id": "w104", "word": "遅れる", "reading": "おくれる", "pitch": "◎", "pos": "動詞", "meaning": "遲到、延誤、慢", "category": "N3每日20詞-Day04", "date": "2026-12-16", "level": "N3", "exampleZh": "電車故障，晚了十五分鐘。", "tokens": [{"base": "電車", "ruby": "でんしゃ", "pos": "名詞", "mean": "電車"}, {"base": "が", "ruby": "", "pos": "助詞", "mean": "（主語標記）", "isParticle": true, "why": "標明故障的主體"}, {"base": "故障", "ruby": "こしょう", "pos": "名詞", "mean": "故障"}, {"base": "して", "ruby": "", "pos": "動詞", "mean": "發生（して，接続中頓）"}, {"base": "十五分", "ruby": "じゅうごふん", "pos": "名詞", "mean": "十五分鐘"}, {"base": "遅れた", "ruby": "おくれた", "pos": "動詞", "mean": "誤點了（遅れる的過去式）"}, {"base": "。", "ruby": "", "pos": "記号", "mean": "句號"}]}];
+  const AUDIO_MAP = {"w085_w": "../../audio/27493e4aa8793d75.m4a", "w085_e": "../../audio/2fa142fc175a6ea8.m4a", "w086_w": "../../audio/613f80a17acd3d84.m4a", "w086_e": "../../audio/9cb3ee4841864643.m4a", "w087_w": "../../audio/5ff75c1157c7d882.m4a", "w087_e": "../../audio/c5f3f3f72fe78fd1.m4a", "w088_w": "../../audio/8bc09532cfe78ed8.m4a", "w088_e": "../../audio/372f42e41e3ff415.m4a", "w089_w": "../../audio/6242f82b2b190479.m4a", "w089_e": "../../audio/87a7ed1ad9caf05b.m4a", "w090_w": "../../audio/baf21ba802856636.m4a", "w090_e": "../../audio/51fe0e2254649e7b.m4a", "w091_w": "../../audio/ea6f6c48c4a1639a.m4a", "w091_e": "../../audio/9a4f9b78a52dafa3.m4a", "w092_w": "../../audio/ae94ccfbdd6d8eeb.m4a", "w092_e": "../../audio/fa8e345d1e0971df.m4a", "w093_w": "../../audio/7c180e92db2c7cf6.m4a", "w093_e": "../../audio/1fad4ec148e66245.m4a", "w094_w": "../../audio/f80e990049010bec.m4a", "w094_e": "../../audio/3d036b4786835afc.m4a", "w095_w": "../../audio/2968e01fb2bebe16.m4a", "w095_e": "../../audio/8a9126f4f4af3b5d.m4a", "w096_w": "../../audio/8381f59ce2eb8d85.m4a", "w096_e": "../../audio/a5f27ded68025688.m4a", "w097_w": "../../audio/0e587f049ae972af.m4a", "w097_e": "../../audio/45b80d8e810b7803.m4a", "w098_w": "../../audio/e209c904dc35a0d3.m4a", "w098_e": "../../audio/9552c462ef4d5a92.m4a", "w099_w": "../../audio/140e4efcd8ab72a1.m4a", "w099_e": "../../audio/3e47cb5313c5468d.m4a", "w100_w": "../../audio/8ad0b79fa7887049.m4a", "w100_e": "../../audio/4f02699fcf2e98a7.m4a", "w101_w": "../../audio/a8d6cd43e494cb28.m4a", "w101_e": "../../audio/81adea133f6871b6.m4a", "w102_w": "../../audio/99d227ad143c73ed.m4a", "w102_e": "../../audio/3541d9b009a8b7ba.m4a", "w103_w": "../../audio/c89858f5162a19e9.m4a", "w103_e": "../../audio/2c614a9ffc19c61d.m4a", "w104_w": "../../audio/3cca662eae4fd42f.m4a", "w104_e": "../../audio/4cea4dab72d0f30b.m4a"};
+  const STORE_KEY = "muse_jp_vocab_progress_v1";
+
+  // progress[id] = { status: 'none'|'learned'|'review', interval: 0, due: 0, reps: 0 }
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (e) { progress = {}; }
+
+  let kanaMode = localStorage.getItem("jlpt_kana_mode_v2") || "hira";
+  function toKata(s) {
+    return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  }
+  function fmtKana(s) {
+    return kanaMode === "kata" ? toKata(s) : String(s || "");
+  }
+  function renderRubyInline(tokens) {
+    return (tokens || []).map(t => t.ruby ? `<ruby>${t.base}<rt>${fmtKana(t.ruby)}</rt></ruby>` : t.base).join("");
+  }
+  function syncKanaUi() {
+    document.body.classList.toggle("hide-ruby", kanaMode === "off");
+    const btn = document.getElementById("btnKana");
+    if (btn) {
+      btn.textContent = kanaMode === "hira" ? "あ 平假名" : (kanaMode === "kata" ? "ア 片假名" : "仮 隱藏");
+    }
+  }
+  function cycleKana() {
+    kanaMode = kanaMode === "hira" ? "kata" : (kanaMode === "kata" ? "off" : "hira");
+    localStorage.setItem("jlpt_kana_mode_v2", kanaMode);
+    syncKanaUi();
+    const active = document.querySelector(".view.active");
+    const vid = active ? active.id.replace("view-", "") : "library";
+    if (vid === "library") renderLibrary();
+    else if (vid === "tonight") renderTonight();
+    else if (vid === "flash") renderFlash();
+    else if (vid === "srs") renderSrs();
+    else if (vid === "quiz") renderQuiz();
+  }
+
+  const player = new Audio();
+  let curAudioBtn = null;
+
+  function saveProgress() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+  }
+
+  function exportProgress() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      version: 2,
+      progress,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "jp_vocab_progress_" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function importProgress(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || "{}"));
+        const incoming = data.progress && typeof data.progress === "object" ? data.progress : data;
+        if (!incoming || typeof incoming !== "object") throw new Error("格式不符");
+        progress = { ...progress, ...incoming };
+        saveProgress();
+        renderOverview();
+        renderLibrary();
+        alert("✅ 學習進度匯入成功！（已合併 " + Object.keys(incoming).length + " 筆紀錄）");
+      } catch (err) {
+        alert("❌ 匯入失敗，請確認選擇的是先前匯出的進度 JSON 檔。");
+      } finally {
+        inputEl.value = "";
+      }
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
+  function getProg(id) {
+    return progress[id] || { status: "none", interval: 0, due: 0, reps: 0 };
+  }
+
+  function playKey(key, btnEl) {
+    const b64 = AUDIO_MAP[key];
+    if (!b64) return;
+    if (curAudioBtn) curAudioBtn.classList.remove("playing");
+    curAudioBtn = btnEl || null;
+    if (curAudioBtn) curAudioBtn.classList.add("playing");
+    player.pause();
+    player.setAttribute("playsinline", "");
+    player.setAttribute("playsinline", ""); player.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64); player.load();
+    player.load();
+    player.onended = () => { if (curAudioBtn) curAudioBtn.classList.remove("playing"); };
+    player.play();
+  }
+
+  function switchView(v) {
+    document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.v === v));
+    document.getElementById("view-" + v).classList.add("active");
+    window.scrollTo(0, 0);
+    if (v === "overview") renderOverview();
+    if (v === "library") renderLibrary();
+    if (v === "tonight") renderTonight();
+    if (v === "flash") renderFlash();
+    if (v === "srs") renderSrs();
+    if (v === "quiz") startQuiz();
+  }
+
+  function initFilters() {
+    const dates = [...new Set(VOCAB.map(v => v.date))].sort().reverse();
+    const cats = [...new Set(VOCAB.map(v => v.category))];
+    document.getElementById("selDate").innerHTML =
+      `<option value="">全部日期</option>` + dates.map(d => `<option value="${d}">${d}</option>`).join("");
+    document.getElementById("selCat").innerHTML =
+      `<option value="">全部分類</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+    document.getElementById("topBadge").textContent = `${VOCAB.length} 詞`;
+  }
+
+  function buildWordCardHtml(w, prefix) {
+    const p = getProg(w.id);
+    const statLabel = p.status === "learned" ? "✓ 已學會" : (p.status === "review" ? "! 需複習" : "未標記");
+    const tokHtml = w.tokens.map((t, idx) => {
+      const inner = t.ruby ? `<ruby>${t.base}<rt>${fmtKana(t.ruby)}</rt></ruby>` : t.base;
+      const cls = t.isParticle ? "ex-tok particle" : "ex-tok";
+      return `<span class="${cls}" data-wid="${w.id}" data-tidx="${idx}" onclick="showTok('${prefix}','${w.id}',${idx},this)">${inner}</span>`;
+    }).join("");
+
+    return `
+      <div class="w-card" id="${prefix}-card-${w.id}">
+        <div class="w-head">
+          <div class="w-kanji">${w.word}</div>
+          <button class="btn-audio" onclick="playKey('${w.id}_w', this)" aria-label="單字發音">🔊</button>
+        </div>
+        <div class="w-subrow">
+          <div class="w-reading-wrap">
+            <span class="w-reading mask-target" onclick="unmaskCard('${prefix}','${w.id}')">${fmtKana(w.reading)}</span>
+            <span class="pitch-tag">重音 ${w.pitch}</span>
+          </div>
+          <button class="btn-mask" onclick="toggleMask('${prefix}','${w.id}',this)">自測</button>
+        </div>
+        <div class="w-pos">${w.pos}</div>
+        <div class="w-meaning mask-target" onclick="unmaskCard('${prefix}','${w.id}')">${w.meaning}</div>
+
+        <div class="ex-box">
+          <div class="ex-top">
+            <div class="ex-jp">${tokHtml}</div>
+            <button class="btn-audio" style="width:34px;height:34px;font-size:15px;" onclick="playKey('${w.id}_e', this)" aria-label="例句發音">🔊</button>
+          </div>
+          <div class="ex-zh mask-target" onclick="unmaskCard('${prefix}','${w.id}')">${w.exampleZh}</div>
+          <div class="ex-hint">點例句裡的詞，看它的讀音、意思；點有底線的助詞還會說明為什麼這樣用。</div>
+          <div class="tok-pop" id="${prefix}-pop-${w.id}"></div>
+        </div>
+
+        <div class="w-meta">
+          <div><span class="cat-pill">${w.category}</span> <span style="margin-left:6px;">${w.date}</span></div>
+          <span id="${prefix}-st-${w.id}">${statLabel}</span>
+        </div>
+
+        <div class="w-actions">
+          <button class="btn-act btn-learned ${p.status==='learned'?'active':''}" onclick="setStatus('${w.id}','learned')">✓ 已學會</button>
+          <button class="btn-act btn-review ${p.status==='review'?'active':''}" onclick="setStatus('${w.id}','review')">! 需複習</button>
+        </div>
+      </div>`;
+  }
+
+  function showTok(prefix, wid, idx, el) {
+    const w = VOCAB.find(x => x.id === wid);
+    if (!w) return;
+    const t = w.tokens[idx];
+    const card = document.getElementById(`${prefix}-card-${wid}`);
+    card.querySelectorAll(".ex-tok").forEach(x => x.classList.remove("selected"));
+    el.classList.add("selected");
+
+    const pop = document.getElementById(`${prefix}-pop-${wid}`);
+    const readStr = t.ruby ? `（${fmtKana(t.ruby)}）` : "";
+    let extra = "";
+    if (t.isParticle && t.why) {
+      extra = `<div style="margin-top:6px;"><span class="pop-badge p-why">✨ 為什麼用「${t.base}」</span> ${t.why}</div>`;
+    }
+    pop.innerHTML = `
+      <div class="pop-head">
+        <strong style="font-size:15px;">${t.base}${readStr}</strong>
+        <span class="pop-badge">${t.pos}</span>
+      </div>
+      <div>意思：${t.mean}</div>
+      ${extra}
+    `;
+    pop.classList.add("show");
+  }
+
+  function toggleMask(prefix, wid, btn) {
+    const card = document.getElementById(`${prefix}-card-${wid}`);
+    const on = card.classList.toggle("masked");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "顯示答案" : "自測";
+  }
+
+  function unmaskCard(prefix, wid) {
+    const card = document.getElementById(`${prefix}-card-${wid}`);
+    if (card.classList.contains("masked")) {
+      card.classList.remove("masked");
+      const btn = card.querySelector(".btn-mask");
+      if (btn) { btn.classList.remove("active"); btn.textContent = "自測"; }
+    }
+  }
+
+  function setStatus(wid, st) {
+    const p = getProg(wid);
+    const next = p.status === st ? "none" : st;
+    progress[wid] = {
+      ...p,
+      status: next,
+      due: next === "review" ? Date.now() : (next === "learned" ? Date.now() + 3 * 86400000 : p.due),
+    };
+    saveProgress();
+    renderLibrary();
+    renderTonight();
+  }
+
+  function renderLibrary() {
+    const d = document.getElementById("selDate").value;
+    const c = document.getElementById("selCat").value;
+    const q = document.getElementById("searchBox").value.trim().toLowerCase();
+    const list = VOCAB.filter(w =>
+      (!d || w.date === d) &&
+      (!c || w.category === c) &&
+      (!q || w.word.toLowerCase().includes(q) || w.reading.includes(q) || w.meaning.includes(q))
+    );
+    document.getElementById("libraryList").innerHTML = list.length
+      ? list.map(w => buildWordCardHtml(w, "lib")).join("")
+      : `<div class="empty">查無符合條件的單字</div>`;
+  }
+
+  function renderTonight() {
+    const list = VOCAB.filter(w => getProg(w.id).status === "review");
+    const el = document.getElementById("tonightList");
+    if (!list.length) {
+      el.innerHTML = `<div class="empty">🎉 太棒了！目前沒有標記「! 需複習」的單字。<br/>去「單字庫」把不熟的詞按「! 需複習」就會出現在這裡！</div>`;
+      return;
+    }
+    el.innerHTML = list.map(w => buildWordCardHtml(w, "ton")).join("");
+  }
+
+  function renderOverview() {
+    const total = VOCAB.length;
+    let learned = 0, review = 0, due = 0;
+    const now = Date.now();
+    VOCAB.forEach(w => {
+      const p = getProg(w.id);
+      if (p.status === "learned") learned++;
+      if (p.status === "review") review++;
+      if (p.due <= now) due++;
+    });
+    document.getElementById("stTotal").textContent = total;
+    document.getElementById("stLearned").textContent = learned;
+    document.getElementById("stReview").textContent = review;
+    document.getElementById("stDue").textContent = due;
+
+    const cats = [...new Set(VOCAB.map(v => v.category))];
+    document.getElementById("catProgressBox").innerHTML = cats.map(c => {
+      const items = VOCAB.filter(x => x.category === c);
+      const ok = items.filter(x => getProg(x.id).status === "learned").length;
+      const pct = Math.round(ok / items.length * 100);
+      return `
+        <div class="bar-row">
+          <div class="bar-head"><span>${c}</span><span>${ok} / ${items.length} (${pct}%)</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+        </div>`;
+    }).join("");
+  }
+
+  /* 閃卡模式 */
+  let flashIdx = 0;
+  let flashFlipped = false;
+  function renderFlash() {
+    const w = VOCAB[flashIdx % VOCAB.length];
+    const exRuby = renderRubyInline(w.tokens);
+    document.getElementById("flashArea").innerHTML = `
+      <div style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:10px;">
+        閃卡 ${(flashIdx % VOCAB.length) + 1} / ${VOCAB.length}（點卡片翻面）
+      </div>
+      <div class="flash-box" onclick="flipFlash()">
+        <div style="font-size:34px; font-weight:800;">${w.word}</div>
+        <div style="margin-top:12px;">
+          <button class="btn-audio" onclick="event.stopPropagation(); playKey('${w.id}_w', this)">🔊</button>
+        </div>
+        ${flashFlipped ? `
+          <div style="margin-top:16px; border-top:1px dashed var(--border); padding-top:14px;">
+            <div style="font-size:16px; color:var(--muted);">${fmtKana(w.reading)}　<span class="pitch-tag">重音 ${w.pitch}</span></div>
+            <div style="font-size:18px; font-weight:700; margin-top:8px;">${w.meaning}</div>
+            <div style="font-size:15px; line-height:2.1; color:#554c43; margin-top:10px;">${exRuby}<br/><small style="color:var(--muted);">${w.exampleZh}</small></div>
+          </div>` : `<div style="margin-top:18px; font-size:13px; color:var(--muted);">👆 點擊翻面看讀音與中文</div>`}
+      </div>
+      <div class="w-actions" style="margin-top:14px;">
+        <button class="btn-act btn-review" onclick="nextFlash('${w.id}','review')">! 再練一次</button>
+        <button class="btn-act btn-learned" onclick="nextFlash('${w.id}','learned')">✓ 記住了</button>
+      </div>`;
+  }
+  function flipFlash() { flashFlipped = !flashFlipped; renderFlash(); }
+  function nextFlash(wid, st) {
+    setStatus(wid, st);
+    flashIdx = (flashIdx + 1) % VOCAB.length;
+    flashFlipped = false;
+    renderFlash();
+  }
+
+  /* SRS 間隔重複模式 */
+  let srsFlipped = false;
+  function renderSrs() {
+    const now = Date.now();
+    const dueList = VOCAB.filter(w => getProg(w.id).due <= now);
+    const area = document.getElementById("srsArea");
+    if (!dueList.length) {
+      area.innerHTML = `<div class="empty">🎉 今日 SRS 間隔複習已全部清空！明天再來保持長期記憶。</div>`;
+      return;
+    }
+    const w = dueList[0];
+    const p = getProg(w.id);
+    const curIv = Number(p.interval || 0);
+    const hardDays = Math.max(1, curIv <= 1 ? 1 : Math.round(curIv * 0.8));
+    const goodDays = curIv <= 0 ? 1 : (curIv === 1 ? 3 : Math.min(60, Math.round(curIv * 2.2)));
+    const easyDays = curIv <= 0 ? 4 : Math.min(90, Math.round(Math.max(curIv, 2) * 3.0));
+    const exRuby = renderRubyInline(w.tokens);
+    area.innerHTML = `
+      <div style="text-align:center; font-size:12px; color:var(--muted); margin-bottom:10px;">
+        今日待複習剩餘：<strong>${dueList.length}</strong> 張（點卡片看答案・已複習 ${p.reps || 0} 次）
+      </div>
+      <div class="flash-box" onclick="srsFlipped=!srsFlipped; renderSrs();">
+        <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${w.category}</div>
+        <div style="font-size:32px; font-weight:800;">${w.word}</div>
+        <div style="margin-top:10px;">
+          <button class="btn-audio" onclick="event.stopPropagation(); playKey('${w.id}_w', this)">🔊</button>
+        </div>
+        ${srsFlipped ? `
+          <div style="margin-top:16px; border-top:1px dashed var(--border); padding-top:14px;">
+            <div style="font-size:16px; color:var(--muted);">${fmtKana(w.reading)}　<span class="pitch-tag">重音 ${w.pitch}</span></div>
+            <div style="font-size:18px; font-weight:700; margin-top:8px;">${w.meaning}</div>
+            <div style="font-size:15px; line-height:2.1; color:#554c43; margin-top:10px;">${exRuby}</div>
+            <div style="font-size:13px; color:var(--muted); margin-top:4px;">${w.exampleZh}</div>
+          </div>` : `<div style="margin-top:18px; font-size:13px; color:var(--muted);">👆 默想意思後點擊顯示答案</div>`}
+      </div>
+      ${srsFlipped ? `
+        <div class="srs-btns">
+          <button class="srs-btn" style="color:var(--red);" onclick="rateSrs('${w.id}',0)">重來<small>10 分後</small></button>
+          <button class="srs-btn" onclick="rateSrs('${w.id}',${hardDays})">困難<small>${hardDays} 天後</small></button>
+          <button class="srs-btn" style="color:var(--green);" onclick="rateSrs('${w.id}',${goodDays})">良好<small>${goodDays} 天後</small></button>
+          <button class="srs-btn" style="color:var(--accent);" onclick="rateSrs('${w.id}',${easyDays})">簡單<small>${easyDays} 天後</small></button>
+        </div>` : ""}
+    `;
+  }
+  function rateSrs(wid, days) {
+    const p = getProg(wid);
+    const delayMs = days === 0 ? 10 * 60 * 1000 : days * 86400000;
+    progress[wid] = {
+      ...p,
+      status: days === 0 ? "review" : "learned",
+      interval: days,
+      reps: days === 0 ? 0 : (p.reps || 0) + 1,
+      due: Date.now() + delayMs,
+    };
+    saveProgress();
+    srsFlipped = false;
+    renderSrs();
+  }
+
+  /* 測驗模式（單字中譯 ＋ 助詞填空專項） */
+  let quizMode = "meaning"; // "meaning" | "particle"
+  let quizPool = [], quizIdx = 0, quizScore = 0, quizAnswered = false;
+  const COMMON_PARTICLES = ["に", "を", "で", "が", "は", "へ", "と", "の", "から", "まで", "より", "も"];
+
+  function setQuizMode(mode) {
+    quizMode = mode;
+    startQuiz();
+  }
+
+  function buildQuizHeader() {
+    return `
+      <div class="quiz-tabs">
+        <button class="quiz-tab ${quizMode==='meaning'?'active':''}" onclick="setQuizMode('meaning')">📝 單字中譯測驗</button>
+        <button class="quiz-tab ${quizMode==='particle'?'active':''}" onclick="setQuizMode('particle')">✨ 助詞填空專項</button>
+      </div>`;
+  }
+
+  function startQuiz() {
+    quizIdx = 0; quizScore = 0; quizAnswered = false;
+    if (quizMode === "particle") {
+      const candidates = [];
+      VOCAB.forEach(w => {
+        (w.tokens || []).forEach((t, idx) => {
+          if (t.isParticle && t.why && t.base && t.base.length <= 3) {
+            candidates.push({ wordObj: w, tokIdx: idx, tok: t });
+          }
+        });
+      });
+      quizPool = candidates.sort(() => Math.random() - 0.5).slice(0, Math.min(10, candidates.length));
+    } else {
+      quizPool = [...VOCAB].sort(() => Math.random() - 0.5).slice(0, Math.min(10, VOCAB.length));
+    }
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const area = document.getElementById("quizArea");
+    const header = buildQuizHeader();
+    if (!quizPool.length) {
+      area.innerHTML = header + `<div class="empty">目前沒有足夠的題目可供測驗。</div>`;
+      return;
+    }
+    if (quizIdx >= quizPool.length) {
+      area.innerHTML = header + `
+        <div class="w-card" style="text-align:center; padding:28px;">
+          <div style="font-size:36px;">🎯</div>
+          <h2 style="margin:8px 0;">${quizMode === 'particle' ? '助詞專項測驗' : '單字測驗'}完成！得分 ${quizScore} / ${quizPool.length}</h2>
+          <p style="font-size:13px; color:var(--muted);">答錯的單字已自動幫您加入「今晚複習」！</p>
+          <button class="btn-act btn-learned active" style="margin-top:10px; padding:10px 24px;" onclick="startQuiz()">再測一輪</button>
+        </div>`;
+      return;
+    }
+
+    if (quizMode === "particle") {
+      const item = quizPool[quizIdx];
+      const w = item.wordObj;
+      const ans = item.tok.base;
+      const distractors = COMMON_PARTICLES.filter(x => x !== ans).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [ans, ...distractors].sort(() => Math.random() - 0.5);
+      const sentHtml = w.tokens.map((t, i) => {
+        if (i === item.tokIdx) return `<span class="quiz-blank" id="quizBlankSpan">？</span>`;
+        return t.ruby ? `<ruby>${t.base}<rt>${fmtKana(t.ruby)}</rt></ruby>` : t.base;
+      }).join("");
+
+      area.innerHTML = header + `
+        <div class="w-card">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:10px;">
+            <span>第 ${quizIdx + 1} / ${quizPool.length} 題（${w.word}）</span>
+            <span>目前答對：${quizScore}</span>
+          </div>
+          <div style="padding:12px 14px; background:var(--sub-box); border-radius:14px; margin-bottom:12px;">
+            <div style="font-size:18px; line-height:2.0; font-weight:600;">${sentHtml}</div>
+            <div style="font-size:13px; color:var(--muted); margin-top:6px;">${w.exampleZh}</div>
+            <div style="margin-top:8px;">
+              <button class="btn-audio" style="width:34px;height:34px;font-size:15px;" onclick="playKey('${w.id}_e', this)" aria-label="聽例句">🔊</button>
+            </div>
+          </div>
+          <div id="quizOpts" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            ${opts.map(o => `<button class="quiz-opt" style="text-align:center; font-size:18px; font-weight:700; margin-bottom:0;" data-ans="${o}" onclick="pickParticleQuiz('${w.id}','${ans}','${o}',this)">${o}</button>`).join("")}
+          </div>
+          <div id="quizWhyBox" class="quiz-why-box" style="display:none;"></div>
+          <div id="quizNextWrap" style="margin-top:12px; display:none; text-align:center;">
+            <button class="btn-act btn-learned active" style="width:100%;" onclick="quizIdx++; quizAnswered=false; renderQuiz();">下一題 →</button>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const cur = quizPool[quizIdx];
+    const wrongs = VOCAB.filter(x => x.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3);
+    const opts = [cur, ...wrongs].sort(() => Math.random() - 0.5);
+    area.innerHTML = header + `
+      <div class="w-card">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:10px;">
+          <span>第 ${quizIdx + 1} / ${quizPool.length} 題</span>
+          <span>目前答對：${quizScore}</span>
+        </div>
+        <div style="text-align:center; padding:14px 0;">
+          <div style="font-size:30px; font-weight:800;">${cur.word}</div>
+          <div style="margin-top:8px;"><button class="btn-audio" onclick="playKey('${cur.id}_w', this)">🔊</button></div>
+        </div>
+        <div id="quizOpts">
+          ${opts.map(o => `<button class="quiz-opt" data-id="${o.id}" onclick="pickQuiz('${cur.id}','${o.id}',this)">${o.meaning}</button>`).join("")}
+        </div>
+        <div id="quizNextWrap" style="margin-top:12px; display:none; text-align:center;">
+          <button class="btn-act btn-learned active" style="width:100%;" onclick="quizIdx++; quizAnswered=false; renderQuiz();">下一題 →</button>
+        </div>
+      </div>`;
+  }
+
+  function pickParticleQuiz(wid, ans, pick, btn) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const isOk = ans === pick;
+    if (isOk) quizScore++;
+    else {
+      const p = getProg(wid);
+      progress[wid] = { ...p, status: "review", due: Date.now() };
+      saveProgress();
+    }
+    const blank = document.getElementById("quizBlankSpan");
+    if (blank) blank.textContent = ans;
+    document.querySelectorAll("#quizOpts .quiz-opt").forEach(b => {
+      if (b.dataset.ans === ans) b.classList.add("ok");
+      else if (b.dataset.ans === pick && !isOk) b.classList.add("bad");
+    });
+    const item = quizPool[quizIdx];
+    const whyBox = document.getElementById("quizWhyBox");
+    if (whyBox && item) {
+      whyBox.innerHTML = `<strong>${isOk ? "✅ 答對！" : "❌ 正解是「" + ans + "」"}</strong><br/>💡 <strong>為什麼用「${ans}」：</strong>${item.tok.why}`;
+      whyBox.style.display = "block";
+    }
+    document.getElementById("quizNextWrap").style.display = "block";
+  }
+  function pickQuiz(ansId, pickId, btn) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+    const isOk = ansId === pickId;
+    if (isOk) quizScore++;
+    else {
+      const p = getProg(ansId);
+      progress[ansId] = { ...p, status: "review", due: Date.now() };
+      saveProgress();
+    }
+    document.querySelectorAll("#quizOpts .quiz-opt").forEach(b => {
+      if (b.dataset.id === ansId) b.classList.add("ok");
+      else if (b.dataset.id === pickId && !isOk) b.classList.add("bad");
+    });
+    document.getElementById("quizNextWrap").style.display = "block";
+  }
+
+  syncKanaUi();
+  initFilters();
+  renderLibrary();
+</script>
+</body>
+</html>
