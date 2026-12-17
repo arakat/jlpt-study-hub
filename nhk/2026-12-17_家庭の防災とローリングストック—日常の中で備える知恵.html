@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>📰 2026-12-17 每日 NHK 主題精讀短文：家庭の防災とローリングストック—日常の中で備える知恵</title>
+<style>
+  :root {
+    --primary: #1f4e78;
+    --accent: #2e75b6;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --sent-hi: #e0f2fe;
+    --tok-hi: #fde047;
+    --tok-hi-text: #0f172a;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    padding: 18px 16px 14px;
+  }
+  header h1 { margin: 0; font-size: 18px; line-height: 1.4; }
+  header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+
+  .player-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+    padding: 10px 14px;
+  }
+  .player-inner { max-width: 820px; margin: 0 auto; }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-play {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 108px;
+  }
+  .btn-chip {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .speed-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+  }
+
+  .jp-para {
+    font-size: 20px;
+    line-height: 2.35;
+    margin: 0 0 16px;
+    letter-spacing: 0.03em;
+  }
+  .jp-para:last-child { margin-bottom: 0; }
+  .hide-ruby rt { display: none; }
+  ruby rt {
+    font-size: 11px;
+    color: #475569;
+    font-weight: 500;
+  }
+  .sent {
+    border-radius: 6px;
+    padding: 2px 1px;
+    transition: background-color 0.15s ease;
+  }
+  .sent.active-sent {
+    background: var(--sent-hi);
+  }
+  .tok {
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 1px 1px;
+    transition: background-color 0.08s ease;
+  }
+  .tok:hover {
+    background: #fef9c3;
+  }
+  .tok.active-tok {
+    background: var(--tok-hi);
+    color: var(--tok-hi-text);
+    box-shadow: 0 0 0 2px var(--tok-hi);
+    font-weight: 700;
+  }
+
+  .zh-box {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #334155;
+  }
+  .zh-box.hidden { display: none; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+
+  .g-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .g-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .g-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; font-size: 15px; }
+  .g-item ul { margin: 4px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+
+  .quiz-card { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .quiz-card:last-child { border-bottom: none; margin-bottom: 0; }
+  .q-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; line-height: 1.5; }
+  .q-opts { display: flex; flex-direction: column; gap: 8px; }
+  .q-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .q-opt:hover { background: #f8fafc; }
+  .opt-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .q-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .q-opt.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .q-feedback { margin-top: 10px; font-size: 13px; line-height: 1.65; padding: 10px 12px; border-radius: 8px; display: none; }
+  .q-feedback.show { display: block; background: #f8fafc; border-left: 4px solid var(--accent); }
+
+  .tip { font-size: 12px; color: var(--muted); margin: -4px 0 12px; }
+  .v-row { cursor: pointer; transition: background-color 0.15s ease; }
+  .v-row:hover { background: #f0f9ff; }
+  .v-row.v-playing { background: #fef08a !important; }
+  .v-word-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .v-spk {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 999px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .v-row.v-playing .v-spk { background: var(--primary); color: #fff; border-color: var(--primary); }
+</style>
+</head>
+<body>
+<div id="jlpt-home-back-bar" style="background:#163a5a;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;"><a href="../index.html" style="color:#fff;text-decoration:none;font-size:13px;font-weight:700;background:rgba(255,255,255,0.18);padding:5px 12px;border-radius:999px;">← 回學習首頁</a><span style="color:rgba(255,255,255,0.8);font-size:11px;">JLPT 每日學習站</span></div>
+  <header>
+    <h1>📰 2026-12-17 每日 NHK 主題精讀短文：家庭の防災とローリングストック—日常の中で備える知恵</h1>
+    <p>JLPT N3→N2 每日精讀互動網頁｜點任意文字即可跳播｜支援變速即時逐詞高光</p>
+  </header>
+
+  <div class="player-bar">
+    <div class="player-inner">
+      <div class="ctrl-row">
+        <button id="btnPlay" class="btn-play" onclick="togglePlay()">▶ 播放朗讀</button>
+        <button id="btnLoopSent" class="btn-chip" onclick="toggleLoopSentence()">🔁 單句循環：關</button>
+        <button id="btnRuby" class="btn-chip active" onclick="toggleRuby()">あ 假名：平假名</button>
+        <button id="btnZh" class="btn-chip" onclick="toggleZh()">譯 翻譯：隱藏</button>
+      </div>
+      <div class="progress-row">
+        <span id="curTime">00:00</span>
+        <input id="seekBar" type="range" min="0" max="100" step="0.05" value="0" oninput="onSeek(this.value)" />
+        <span id="totTime">00:00</span>
+      </div>
+      <div class="speed-row">
+        <span>播放速度：</span>
+        <button class="btn-chip spd-btn" data-spd="0.7" onclick="setSpeed(0.7)">0.7x 慢速</button>
+        <button class="btn-chip spd-btn" data-spd="0.85" onclick="setSpeed(0.85)">0.85x 跟讀</button>
+        <button class="btn-chip spd-btn active" data-spd="1" onclick="setSpeed(1)">1.0x 標準</button>
+        <button class="btn-chip spd-btn" data-spd="1.2" onclick="setSpeed(1.2)">1.2x 進階</button>
+        <button class="btn-chip spd-btn" data-spd="1.4" onclick="setSpeed(1.4)">1.4x 挑戰</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="none" playsinline src="../audio/a9ffc1329459c496.m4a"></audio>
+
+  <div class="container">
+    <div class="card">
+      <h2>📖 日文本文（跟著語音同步高光）</h2>
+      <div class="tip">💡 點擊任何一個日文字詞，語音會立刻跳到該處開始唸；開啟「🔁 單句循環」可無限重複練習同一句！</div>
+      <div id="articleBox"><p class="jp-para"><span class="sent" id="sent-0" data-sid="0"><span class="tok" data-sid="0" data-start="0.06" data-end="0.556" onclick="jumpTo(0.06, 0)"><ruby>冬場<rt data-hira="ふゆば">ふゆば</rt></ruby></span><span class="tok" data-sid="0" data-start="0.556" data-end="0.704" onclick="jumpTo(0.556, 0)">を</span><span class="tok" data-sid="0" data-start="0.704" data-end="1.035" onclick="jumpTo(0.704, 0)"><ruby>前<rt data-hira="まえ">まえ</rt></ruby></span><span class="tok" data-sid="0" data-start="1.035" data-end="1.183" onclick="jumpTo(1.035, 0)">に</span><span class="tok" data-sid="0" data-start="1.183" data-end="1.448" onclick="jumpTo(1.183, 0)">、</span><span class="tok" data-sid="0" data-start="1.448" data-end="1.943" onclick="jumpTo(1.448, 0)"><ruby>各地<rt data-hira="かくち">かくち</rt></ruby></span><span class="tok" data-sid="0" data-start="1.943" data-end="2.092" onclick="jumpTo(1.943, 0)">の</span><span class="tok" data-sid="0" data-start="2.092" data-end="2.753" onclick="jumpTo(2.092, 0)"><ruby>自治体<rt data-hira="じちたい">じちたい</rt></ruby></span><span class="tok" data-sid="0" data-start="2.753" data-end="2.901" onclick="jumpTo(2.753, 0)">が</span><span class="tok" data-sid="0" data-start="2.901" data-end="3.397" onclick="jumpTo(2.901, 0)"><ruby>家庭<rt data-hira="かてい">かてい</rt></ruby></span><span class="tok" data-sid="0" data-start="3.397" data-end="3.546" onclick="jumpTo(3.397, 0)">の</span><span class="tok" data-sid="0" data-start="3.546" data-end="4.041" onclick="jumpTo(3.546, 0)"><ruby>備蓄<rt data-hira="びちく">びちく</rt></ruby></span><span class="tok" data-sid="0" data-start="4.041" data-end="4.19" onclick="jumpTo(4.041, 0)">の</span><span class="tok" data-sid="0" data-start="4.19" data-end="4.851" onclick="jumpTo(4.19, 0)"><ruby>大切<rt data-hira="たいせつ">たいせつ</rt></ruby></span><span class="tok" data-sid="0" data-start="4.851" data-end="5.148" onclick="jumpTo(4.851, 0)">さを</span><span class="tok" data-sid="0" data-start="5.148" data-end="5.313" onclick="jumpTo(5.148, 0)"><ruby>呼<rt data-hira="よ">よ</rt></ruby></span><span class="tok" data-sid="0" data-start="5.313" data-end="5.908" onclick="jumpTo(5.313, 0)">びかけて</span><span class="tok" data-sid="0" data-start="5.908" data-end="6.205" onclick="jumpTo(5.908, 0)">いる</span><span class="tok" data-sid="0" data-start="6.205" data-end="6.288" onclick="jumpTo(6.205, 0)">。</span></span><span class="sent" id="sent-1" data-sid="1"><span class="tok" data-sid="1" data-start="6.748" data-end="7.31" onclick="jumpTo(6.748, 1)"><ruby>近年<rt data-hira="きんねん">きんねん</rt></ruby></span><span class="tok" data-sid="1" data-start="7.31" data-end="7.535" onclick="jumpTo(7.31, 1)">、</span><span class="tok" data-sid="1" data-start="7.535" data-end="8.237" onclick="jumpTo(7.535, 1)"><ruby>注目<rt data-hira="ちゅうもく">ちゅうもく</rt></ruby></span><span class="tok" data-sid="1" data-start="8.237" data-end="8.363" onclick="jumpTo(8.237, 1)">を</span><span class="tok" data-sid="1" data-start="8.363" data-end="8.644" onclick="jumpTo(8.363, 1)"><ruby>集<rt data-hira="あつ">あつ</rt></ruby></span><span class="tok" data-sid="1" data-start="8.644" data-end="9.15" onclick="jumpTo(8.644, 1)">めている</span><span class="tok" data-sid="1" data-start="9.15" data-end="9.403" onclick="jumpTo(9.15, 1)">のが</span><span class="tok" data-sid="1" data-start="9.403" data-end="9.628" onclick="jumpTo(9.403, 1)">、</span><span class="tok" data-sid="1" data-start="9.628" data-end="10.611" onclick="jumpTo(9.628, 1)"><ruby>非常食<rt data-hira="ひじょうしょく">ひじょうしょく</rt></ruby></span><span class="tok" data-sid="1" data-start="10.611" data-end="10.737" onclick="jumpTo(10.611, 1)">を</span><span class="tok" data-sid="1" data-start="10.737" data-end="11.721" onclick="jumpTo(10.737, 1)"><ruby>日常的<rt data-hira="にちじょうてき">にちじょうてき</rt></ruby></span><span class="tok" data-sid="1" data-start="11.721" data-end="11.847" onclick="jumpTo(11.721, 1)">に</span><span class="tok" data-sid="1" data-start="11.847" data-end="12.409" onclick="jumpTo(11.847, 1)"><ruby>消費<rt data-hira="しょうひ">しょうひ</rt></ruby></span><span class="tok" data-sid="1" data-start="12.409" data-end="12.535" onclick="jumpTo(12.409, 1)">し</span><span class="tok" data-sid="1" data-start="12.535" data-end="12.76" onclick="jumpTo(12.535, 1)">、</span><span class="tok" data-sid="1" data-start="12.76" data-end="12.9" onclick="jumpTo(12.76, 1)"><ruby>足<rt data-hira="た">た</rt></ruby></span><span class="tok" data-sid="1" data-start="12.9" data-end="13.28" onclick="jumpTo(12.9, 1)">りない</span><span class="tok" data-sid="1" data-start="13.28" data-end="13.561" onclick="jumpTo(13.28, 1)"><ruby>分<rt data-hira="ぶん">ぶん</rt></ruby></span><span class="tok" data-sid="1" data-start="13.561" data-end="13.687" onclick="jumpTo(13.561, 1)">を</span><span class="tok" data-sid="1" data-start="13.687" data-end="14.249" onclick="jumpTo(13.687, 1)"><ruby>補充<rt data-hira="ほじゅう">ほじゅう</rt></ruby></span><span class="tok" data-sid="1" data-start="14.249" data-end="14.375" onclick="jumpTo(14.249, 1)">し</span><span class="tok" data-sid="1" data-start="14.375" data-end="14.656" onclick="jumpTo(14.375, 1)"><ruby>続<rt data-hira="つづ">つづ</rt></ruby></span><span class="tok" data-sid="1" data-start="14.656" data-end="14.909" onclick="jumpTo(14.656, 1)">ける</span><span class="tok" data-sid="1" data-start="14.909" data-end="14.979" onclick="jumpTo(14.909, 1)">「</span><span class="tok" data-sid="1" data-start="14.979" data-end="15.485" onclick="jumpTo(14.979, 1)">ローリン</span><span class="tok" data-sid="1" data-start="15.485" data-end="15.991" onclick="jumpTo(15.485, 1)">グストッ</span><span class="tok" data-sid="1" data-start="15.991" data-end="16.117" onclick="jumpTo(15.991, 1)">ク</span><span class="tok" data-sid="1" data-start="16.117" data-end="16.187" onclick="jumpTo(16.117, 1)">」</span><span class="tok" data-sid="1" data-start="16.187" data-end="16.314" onclick="jumpTo(16.187, 1)">だ</span><span class="tok" data-sid="1" data-start="16.314" data-end="16.384" onclick="jumpTo(16.314, 1)">。</span></span><span class="sent" id="sent-2" data-sid="2"><span class="tok" data-sid="2" data-start="16.844" data-end="17.703" onclick="jumpTo(16.844, 2)"><ruby>保存食<rt data-hira="ほぞんしょく">ほぞんしょく</rt></ruby></span><span class="tok" data-sid="2" data-start="17.703" data-end="17.832" onclick="jumpTo(17.703, 2)">を</span><span class="tok" data-sid="2" data-start="17.832" data-end="18.404" onclick="jumpTo(17.832, 2)"><ruby>常備<rt data-hira="じょうび">じょうび</rt></ruby></span><span class="tok" data-sid="2" data-start="18.404" data-end="18.662" onclick="jumpTo(18.404, 2)">した</span><span class="tok" data-sid="2" data-start="18.662" data-end="18.948" onclick="jumpTo(18.662, 2)"><ruby>上<rt data-hira="うえ">うえ</rt></ruby></span><span class="tok" data-sid="2" data-start="18.948" data-end="19.077" onclick="jumpTo(18.948, 2)">で</span><span class="tok" data-sid="2" data-start="19.077" data-end="19.306" onclick="jumpTo(19.077, 2)">、</span><span class="tok" data-sid="2" data-start="19.306" data-end="19.879" onclick="jumpTo(19.306, 2)"><ruby>料理<rt data-hira="りょうり">りょうり</rt></ruby></span><span class="tok" data-sid="2" data-start="19.879" data-end="20.008" onclick="jumpTo(19.879, 2)">の</span><span class="tok" data-sid="2" data-start="20.008" data-end="20.294" onclick="jumpTo(20.008, 2)"><ruby>際<rt data-hira="さい">さい</rt></ruby></span><span class="tok" data-sid="2" data-start="20.294" data-end="20.423" onclick="jumpTo(20.294, 2)">に</span><span class="tok" data-sid="2" data-start="20.423" data-end="20.709" onclick="jumpTo(20.423, 2)"><ruby>少<rt data-hira="すこ">すこ</rt></ruby></span><span class="tok" data-sid="2" data-start="20.709" data-end="20.838" onclick="jumpTo(20.709, 2)">し</span><span class="tok" data-sid="2" data-start="20.838" data-end="20.981" onclick="jumpTo(20.838, 2)"><ruby>取<rt data-hira="と">と</rt></ruby></span><span class="tok" data-sid="2" data-start="20.981" data-end="21.11" onclick="jumpTo(20.981, 2)">り</span><span class="tok" data-sid="2" data-start="21.11" data-end="21.253" onclick="jumpTo(21.11, 2)"><ruby>出<rt data-hira="だ">だ</rt></ruby></span><span class="tok" data-sid="2" data-start="21.253" data-end="21.382" onclick="jumpTo(21.253, 2)">し</span><span class="tok" data-sid="2" data-start="21.382" data-end="21.611" onclick="jumpTo(21.382, 2)">、</span><span class="tok" data-sid="2" data-start="21.611" data-end="22.04" onclick="jumpTo(21.611, 2)"><ruby>普段<rt data-hira="ふだん">ふだん</rt></ruby></span><span class="tok" data-sid="2" data-start="22.04" data-end="22.556" onclick="jumpTo(22.04, 2)">どおりに</span><span class="tok" data-sid="2" data-start="22.556" data-end="22.699" onclick="jumpTo(22.556, 2)"><ruby>食<rt data-hira="た">た</rt></ruby></span><span class="tok" data-sid="2" data-start="22.699" data-end="23.214" onclick="jumpTo(22.699, 2)">べてから</span><span class="tok" data-sid="2" data-start="23.214" data-end="23.357" onclick="jumpTo(23.214, 2)"><ruby>買<rt data-hira="か">か</rt></ruby></span><span class="tok" data-sid="2" data-start="23.357" data-end="23.486" onclick="jumpTo(23.357, 2)">い</span><span class="tok" data-sid="2" data-start="23.486" data-end="23.629" onclick="jumpTo(23.486, 2)"><ruby>足<rt data-hira="た">た</rt></ruby></span><span class="tok" data-sid="2" data-start="23.629" data-end="23.758" onclick="jumpTo(23.629, 2)">す</span><span class="tok" data-sid="2" data-start="23.758" data-end="24.331" onclick="jumpTo(23.758, 2)"><ruby>方法<rt data-hira="ほうほう">ほうほう</rt></ruby></span><span class="tok" data-sid="2" data-start="24.331" data-end="24.46" onclick="jumpTo(24.331, 2)">で</span><span class="tok" data-sid="2" data-start="24.46" data-end="24.689" onclick="jumpTo(24.46, 2)">、</span><span class="tok" data-sid="2" data-start="24.689" data-end="25.691" onclick="jumpTo(24.689, 2)"><ruby>賞味期限<rt data-hira="しょうみきげん">しょうみきげん</rt></ruby></span><span class="tok" data-sid="2" data-start="25.691" data-end="25.819" onclick="jumpTo(25.691, 2)">が</span><span class="tok" data-sid="2" data-start="25.819" data-end="26.106" onclick="jumpTo(25.819, 2)"><ruby>近<rt data-hira="ちか">ちか</rt></ruby></span><span class="tok" data-sid="2" data-start="26.106" data-end="26.621" onclick="jumpTo(26.106, 2)">づいても</span><span class="tok" data-sid="2" data-start="26.621" data-end="26.907" onclick="jumpTo(26.621, 2)"><ruby>無駄<rt data-hira="むだ">むだ</rt></ruby></span><span class="tok" data-sid="2" data-start="26.907" data-end="27.423" onclick="jumpTo(26.907, 2)">になりに</span><span class="tok" data-sid="2" data-start="27.423" data-end="27.68" onclick="jumpTo(27.423, 2)">くい</span><span class="tok" data-sid="2" data-start="27.68" data-end="27.752" onclick="jumpTo(27.68, 2)">。</span></span></p><p class="jp-para"><span class="sent" id="sent-3" data-sid="3"><span class="tok" data-sid="3" data-start="28.212" data-end="29.302" onclick="jumpTo(28.212, 3)"><ruby>飲料水<rt data-hira="いんりょうすい">いんりょうすい</rt></ruby></span><span class="tok" data-sid="3" data-start="29.302" data-end="29.442" onclick="jumpTo(29.302, 3)">も</span><span class="tok" data-sid="3" data-start="29.442" data-end="29.691" onclick="jumpTo(29.442, 3)">、</span><span class="tok" data-sid="3" data-start="29.691" data-end="30.158" onclick="jumpTo(29.691, 3)"><ruby>一人<rt data-hira="ひとり">ひとり</rt></ruby></span><span class="tok" data-sid="3" data-start="30.158" data-end="30.578" onclick="jumpTo(30.158, 3)">あたり</span><span class="tok" data-sid="3" data-start="30.578" data-end="31.201" onclick="jumpTo(30.578, 3)"><ruby>1日<rt data-hira="いちにち">いちにち</rt></ruby></span><span class="tok" data-sid="3" data-start="31.201" data-end="31.435" onclick="jumpTo(31.201, 3)">3</span><span class="tok" data-sid="3" data-start="31.435" data-end="31.995" onclick="jumpTo(31.435, 3)">リットル</span><span class="tok" data-sid="3" data-start="31.995" data-end="32.135" onclick="jumpTo(31.995, 3)">を</span><span class="tok" data-sid="3" data-start="32.135" data-end="32.602" onclick="jumpTo(32.135, 3)"><ruby>目安<rt data-hira="めやす">めやす</rt></ruby></span><span class="tok" data-sid="3" data-start="32.602" data-end="32.742" onclick="jumpTo(32.602, 3)">に</span><span class="tok" data-sid="3" data-start="32.742" data-end="33.209" onclick="jumpTo(32.742, 3)"><ruby>保管<rt data-hira="ほかん">ほかん</rt></ruby></span><span class="tok" data-sid="3" data-start="33.209" data-end="33.77" onclick="jumpTo(33.209, 3)">しておき</span><span class="tok" data-sid="3" data-start="33.77" data-end="34.05" onclick="jumpTo(33.77, 3)">たい</span><span class="tok" data-sid="3" data-start="34.05" data-end="34.128" onclick="jumpTo(34.05, 3)">。</span></span><span class="sent" id="sent-4" data-sid="4"><span class="tok" data-sid="4" data-start="34.588" data-end="35.013" onclick="jumpTo(34.588, 4)">ただし</span><span class="tok" data-sid="4" data-start="35.013" data-end="35.265" onclick="jumpTo(35.013, 4)">、</span><span class="tok" data-sid="4" data-start="35.265" data-end="35.58" onclick="jumpTo(35.265, 4)"><ruby>冬<rt data-hira="ふゆ">ふゆ</rt></ruby></span><span class="tok" data-sid="4" data-start="35.58" data-end="35.721" onclick="jumpTo(35.58, 4)">に</span><span class="tok" data-sid="4" data-start="35.721" data-end="36.351" onclick="jumpTo(35.721, 4)"><ruby>停電<rt data-hira="ていでん">ていでん</rt></ruby></span><span class="tok" data-sid="4" data-start="36.351" data-end="36.492" onclick="jumpTo(36.351, 4)">が</span><span class="tok" data-sid="4" data-start="36.492" data-end="36.65" onclick="jumpTo(36.492, 4)"><ruby>起<rt data-hira="お">お</rt></ruby></span><span class="tok" data-sid="4" data-start="36.65" data-end="37.075" onclick="jumpTo(36.65, 4)">きると</span><span class="tok" data-sid="4" data-start="37.075" data-end="37.704" onclick="jumpTo(37.075, 4)"><ruby>暖房<rt data-hira="だんぼう">だんぼう</rt></ruby></span><span class="tok" data-sid="4" data-start="37.704" data-end="37.846" onclick="jumpTo(37.704, 4)">が</span><span class="tok" data-sid="4" data-start="37.846" data-end="38.161" onclick="jumpTo(37.846, 4)"><ruby>使<rt data-hira="つか">つか</rt></ruby></span><span class="tok" data-sid="4" data-start="38.161" data-end="38.727" onclick="jumpTo(38.161, 4)">えなくな</span><span class="tok" data-sid="4" data-start="38.727" data-end="38.869" onclick="jumpTo(38.727, 4)">り</span><span class="tok" data-sid="4" data-start="38.869" data-end="39.121" onclick="jumpTo(38.869, 4)">、</span><span class="tok" data-sid="4" data-start="39.121" data-end="39.75" onclick="jumpTo(39.121, 4)"><ruby>高齢<rt data-hira="こうれい">こうれい</rt></ruby></span><span class="tok" data-sid="4" data-start="39.75" data-end="39.892" onclick="jumpTo(39.75, 4)">の</span><span class="tok" data-sid="4" data-start="39.892" data-end="40.364" onclick="jumpTo(39.892, 4)"><ruby>家族<rt data-hira="かぞく">かぞく</rt></ruby></span><span class="tok" data-sid="4" data-start="40.364" data-end="40.506" onclick="jumpTo(40.364, 4)">は</span><span class="tok" data-sid="4" data-start="40.506" data-end="40.978" onclick="jumpTo(40.506, 4)"><ruby>体<rt data-hira="からだ">からだ</rt></ruby></span><span class="tok" data-sid="4" data-start="40.978" data-end="41.12" onclick="jumpTo(40.978, 4)">を</span><span class="tok" data-sid="4" data-start="41.12" data-end="41.277" onclick="jumpTo(41.12, 4)"><ruby>冷<rt data-hira="ひ">ひ</rt></ruby></span><span class="tok" data-sid="4" data-start="41.277" data-end="41.844" onclick="jumpTo(41.277, 4)">やしやす</span><span class="tok" data-sid="4" data-start="41.844" data-end="41.985" onclick="jumpTo(41.844, 4)">い</span><span class="tok" data-sid="4" data-start="41.985" data-end="42.064" onclick="jumpTo(41.985, 4)">。</span></span><span class="sent" id="sent-5" data-sid="5"><span class="tok" data-sid="5" data-start="42.524" data-end="42.969" onclick="jumpTo(42.524, 5)"><ruby>毛布<rt data-hira="もうふ">もうふ</rt></ruby></span><span class="tok" data-sid="5" data-start="42.969" data-end="43.103" onclick="jumpTo(42.969, 5)">や</span><span class="tok" data-sid="5" data-start="43.103" data-end="43.251" onclick="jumpTo(43.103, 5)"><ruby>湯<rt data-hira="ゆ">ゆ</rt></ruby></span><span class="tok" data-sid="5" data-start="43.251" data-end="43.652" onclick="jumpTo(43.251, 5)">たんぽ</span><span class="tok" data-sid="5" data-start="43.652" data-end="43.89" onclick="jumpTo(43.652, 5)">、</span><span class="tok" data-sid="5" data-start="43.89" data-end="44.187" onclick="jumpTo(43.89, 5)"><ruby>使<rt data-hira="つか">つか</rt></ruby></span><span class="tok" data-sid="5" data-start="44.187" data-end="44.32" onclick="jumpTo(44.187, 5)">い</span><span class="tok" data-sid="5" data-start="44.32" data-end="44.469" onclick="jumpTo(44.32, 5)"><ruby>捨<rt data-hira="す">す</rt></ruby></span><span class="tok" data-sid="5" data-start="44.469" data-end="45.003" onclick="jumpTo(44.469, 5)">てカイロ</span><span class="tok" data-sid="5" data-start="45.003" data-end="45.137" onclick="jumpTo(45.003, 5)">を</span><span class="tok" data-sid="5" data-start="45.137" data-end="45.731" onclick="jumpTo(45.137, 5)"><ruby>準備<rt data-hira="じゅんび">じゅんび</rt></ruby></span><span class="tok" data-sid="5" data-start="45.731" data-end="46.265" onclick="jumpTo(45.731, 5)">するとと</span><span class="tok" data-sid="5" data-start="46.265" data-end="46.533" onclick="jumpTo(46.265, 5)">もに</span><span class="tok" data-sid="5" data-start="46.533" data-end="46.77" onclick="jumpTo(46.533, 5)">、</span><span class="tok" data-sid="5" data-start="46.77" data-end="47.215" onclick="jumpTo(46.77, 5)"><ruby>家族<rt data-hira="かぞく">かぞく</rt></ruby></span><span class="tok" data-sid="5" data-start="47.215" data-end="47.349" onclick="jumpTo(47.215, 5)">が</span><span class="tok" data-sid="5" data-start="47.349" data-end="47.943" onclick="jumpTo(47.349, 5)"><ruby>別々<rt data-hira="べつべつ">べつべつ</rt></ruby></span><span class="tok" data-sid="5" data-start="47.943" data-end="48.077" onclick="jumpTo(47.943, 5)">の</span><span class="tok" data-sid="5" data-start="48.077" data-end="48.522" onclick="jumpTo(48.077, 5)"><ruby>場所<rt data-hira="ばしょ">ばしょ</rt></ruby></span><span class="tok" data-sid="5" data-start="48.522" data-end="49.056" onclick="jumpTo(48.522, 5)">にいても</span><span class="tok" data-sid="5" data-start="49.056" data-end="49.353" onclick="jumpTo(49.056, 5)"><ruby>集<rt data-hira="あつ">あつ</rt></ruby></span><span class="tok" data-sid="5" data-start="49.353" data-end="49.754" onclick="jumpTo(49.353, 5)">まれる</span><span class="tok" data-sid="5" data-start="49.754" data-end="50.2" onclick="jumpTo(49.754, 5)"><ruby>場所<rt data-hira="ばしょ">ばしょ</rt></ruby></span><span class="tok" data-sid="5" data-start="50.2" data-end="50.333" onclick="jumpTo(50.2, 5)">を</span><span class="tok" data-sid="5" data-start="50.333" data-end="50.482" onclick="jumpTo(50.333, 5)"><ruby>決<rt data-hira="き">き</rt></ruby></span><span class="tok" data-sid="5" data-start="50.482" data-end="51.016" onclick="jumpTo(50.482, 5)">めておこ</span><span class="tok" data-sid="5" data-start="51.016" data-end="51.15" onclick="jumpTo(51.016, 5)">う</span><span class="tok" data-sid="5" data-start="51.15" data-end="51.224" onclick="jumpTo(51.15, 5)">。</span></span></p><p class="jp-para"><span class="sent" id="sent-6" data-sid="6"><span class="tok" data-sid="6" data-start="51.684" data-end="52.502" onclick="jumpTo(51.684, 6)"><ruby>専門家<rt data-hira="せんもんか">せんもんか</rt></ruby></span><span class="tok" data-sid="6" data-start="52.502" data-end="52.65" onclick="jumpTo(52.502, 6)">は</span><span class="tok" data-sid="6" data-start="52.65" data-end="52.912" onclick="jumpTo(52.65, 6)">、</span><span class="tok" data-sid="6" data-start="52.912" data-end="52.993" onclick="jumpTo(52.912, 6)">「</span><span class="tok" data-sid="6" data-start="52.993" data-end="53.485" onclick="jumpTo(52.993, 6)"><ruby>備蓄<rt data-hira="びちく">びちく</rt></ruby></span><span class="tok" data-sid="6" data-start="53.485" data-end="53.632" onclick="jumpTo(53.485, 6)">は</span><span class="tok" data-sid="6" data-start="53.632" data-end="54.123" onclick="jumpTo(53.632, 6)"><ruby>一度<rt data-hira="いちど">いちど</rt></ruby></span><span class="tok" data-sid="6" data-start="54.123" data-end="54.45" onclick="jumpTo(54.123, 6)"><ruby>作<rt data-hira="つく">つく</rt></ruby></span><span class="tok" data-sid="6" data-start="54.45" data-end="54.745" onclick="jumpTo(54.45, 6)">って</span><span class="tok" data-sid="6" data-start="54.745" data-end="54.909" onclick="jumpTo(54.745, 6)"><ruby>終<rt data-hira="お">お</rt></ruby></span><span class="tok" data-sid="6" data-start="54.909" data-end="55.498" onclick="jumpTo(54.909, 6)">わるもの</span><span class="tok" data-sid="6" data-start="55.498" data-end="56.087" onclick="jumpTo(55.498, 6)">ではなく</span><span class="tok" data-sid="6" data-start="56.087" data-end="56.349" onclick="jumpTo(56.087, 6)">、</span><span class="tok" data-sid="6" data-start="56.349" data-end="57.004" onclick="jumpTo(56.349, 6)"><ruby>生活<rt data-hira="せいかつ">せいかつ</rt></ruby></span><span class="tok" data-sid="6" data-start="57.004" data-end="57.151" onclick="jumpTo(57.004, 6)">の</span><span class="tok" data-sid="6" data-start="57.151" data-end="57.478" onclick="jumpTo(57.151, 6)"><ruby>中<rt data-hira="なか">なか</rt></ruby></span><span class="tok" data-sid="6" data-start="57.478" data-end="57.626" onclick="jumpTo(57.478, 6)">に</span><span class="tok" data-sid="6" data-start="57.626" data-end="57.789" onclick="jumpTo(57.626, 6)"><ruby>組<rt data-hira="く">く</rt></ruby></span><span class="tok" data-sid="6" data-start="57.789" data-end="57.937" onclick="jumpTo(57.789, 6)">み</span><span class="tok" data-sid="6" data-start="57.937" data-end="58.1" onclick="jumpTo(57.937, 6)"><ruby>込<rt data-hira="こ">こ</rt></ruby></span><span class="tok" data-sid="6" data-start="58.1" data-end="58.542" onclick="jumpTo(58.1, 6)">むもの</span><span class="tok" data-sid="6" data-start="58.542" data-end="58.624" onclick="jumpTo(58.542, 6)">」</span><span class="tok" data-sid="6" data-start="58.624" data-end="58.771" onclick="jumpTo(58.624, 6)">と</span><span class="tok" data-sid="6" data-start="58.771" data-end="59.099" onclick="jumpTo(58.771, 6)"><ruby>話<rt data-hira="はな">はな</rt></ruby></span><span class="tok" data-sid="6" data-start="59.099" data-end="59.246" onclick="jumpTo(59.099, 6)">す</span><span class="tok" data-sid="6" data-start="59.246" data-end="59.328" onclick="jumpTo(59.246, 6)">。</span></span><span class="sent" id="sent-7" data-sid="7"><span class="tok" data-sid="7" data-start="59.788" data-end="60.235" onclick="jumpTo(59.788, 7)"><ruby>家族<rt data-hira="かぞく">かぞく</rt></ruby></span><span class="tok" data-sid="7" data-start="60.235" data-end="60.369" onclick="jumpTo(60.235, 7)">で</span><span class="tok" data-sid="7" data-start="60.369" data-end="60.966" onclick="jumpTo(60.369, 7)"><ruby>役割<rt data-hira="やくわり">やくわり</rt></ruby></span><span class="tok" data-sid="7" data-start="60.966" data-end="61.1" onclick="jumpTo(60.966, 7)">を</span><span class="tok" data-sid="7" data-start="61.1" data-end="61.696" onclick="jumpTo(61.1, 7)"><ruby>分担<rt data-hira="ぶんたん">ぶんたん</rt></ruby></span><span class="tok" data-sid="7" data-start="61.696" data-end="61.83" onclick="jumpTo(61.696, 7)">し</span><span class="tok" data-sid="7" data-start="61.83" data-end="62.069" onclick="jumpTo(61.83, 7)">、</span><span class="tok" data-sid="7" data-start="62.069" data-end="62.367" onclick="jumpTo(62.069, 7)"><ruby>月<rt data-hira="つき">つき</rt></ruby></span><span class="tok" data-sid="7" data-start="62.367" data-end="62.501" onclick="jumpTo(62.367, 7)">に</span><span class="tok" data-sid="7" data-start="62.501" data-end="62.948" onclick="jumpTo(62.501, 7)"><ruby>一度<rt data-hira="いちど">いちど</rt></ruby></span><span class="tok" data-sid="7" data-start="62.948" data-end="63.187" onclick="jumpTo(62.948, 7)">、</span><span class="tok" data-sid="7" data-start="63.187" data-end="64.23" onclick="jumpTo(63.187, 7)"><ruby>賞味期限<rt data-hira="しょうみきげん">しょうみきげん</rt></ruby></span><span class="tok" data-sid="7" data-start="64.23" data-end="64.364" onclick="jumpTo(64.23, 7)">を</span><span class="tok" data-sid="7" data-start="64.364" data-end="64.96" onclick="jumpTo(64.364, 7)"><ruby>確認<rt data-hira="かくにん">かくにん</rt></ruby></span><span class="tok" data-sid="7" data-start="64.96" data-end="65.229" onclick="jumpTo(64.96, 7)">する</span><span class="tok" data-sid="7" data-start="65.229" data-end="65.974" onclick="jumpTo(65.229, 7)"><ruby>習慣<rt data-hira="しゅうかん">しゅうかん</rt></ruby></span><span class="tok" data-sid="7" data-start="65.974" data-end="66.511" onclick="jumpTo(65.974, 7)">をつけれ</span><span class="tok" data-sid="7" data-start="66.511" data-end="66.645" onclick="jumpTo(66.511, 7)">ば</span><span class="tok" data-sid="7" data-start="66.645" data-end="66.883" onclick="jumpTo(66.645, 7)">、</span><span class="tok" data-sid="7" data-start="66.883" data-end="67.181" onclick="jumpTo(66.883, 7)"><ruby>無理<rt data-hira="むり">むり</rt></ruby></span><span class="tok" data-sid="7" data-start="67.181" data-end="67.45" onclick="jumpTo(67.181, 7)">なく</span><span class="tok" data-sid="7" data-start="67.45" data-end="67.748" onclick="jumpTo(67.45, 7)"><ruby>備<rt data-hira="そな">そな</rt></ruby></span><span class="tok" data-sid="7" data-start="67.748" data-end="68.016" onclick="jumpTo(67.748, 7)">えを</span><span class="tok" data-sid="7" data-start="68.016" data-end="68.314" onclick="jumpTo(68.016, 7)"><ruby>続<rt data-hira="つづ">つづ</rt></ruby></span><span class="tok" data-sid="7" data-start="68.314" data-end="68.851" onclick="jumpTo(68.314, 7)">けられる</span><span class="tok" data-sid="7" data-start="68.851" data-end="69.253" onclick="jumpTo(68.851, 7)">という</span><span class="tok" data-sid="7" data-start="69.253" data-end="69.328" onclick="jumpTo(69.253, 7)">。</span></span><span class="sent" id="sent-8" data-sid="8"><span class="tok" data-sid="8" data-start="69.788" data-end="70.523" onclick="jumpTo(69.788, 8)"><ruby>日常<rt data-hira="にちじょう">にちじょう</rt></ruby></span><span class="tok" data-sid="8" data-start="70.523" data-end="70.656" onclick="jumpTo(70.523, 8)">の</span><span class="tok" data-sid="8" data-start="70.656" data-end="71.391" onclick="jumpTo(70.656, 8)"><ruby>食卓<rt data-hira="しょくたく">しょくたく</rt></ruby></span><span class="tok" data-sid="8" data-start="71.391" data-end="71.656" onclick="jumpTo(71.391, 8)">から</span><span class="tok" data-sid="8" data-start="71.656" data-end="71.95" onclick="jumpTo(71.656, 8)"><ruby>始<rt data-hira="はじ">はじ</rt></ruby></span><span class="tok" data-sid="8" data-start="71.95" data-end="72.479" onclick="jumpTo(71.95, 8)">められる</span><span class="tok" data-sid="8" data-start="72.479" data-end="73.068" onclick="jumpTo(72.479, 8)"><ruby>防災<rt data-hira="ぼうさい">ぼうさい</rt></ruby></span><span class="tok" data-sid="8" data-start="73.068" data-end="73.465" onclick="jumpTo(73.068, 8)">として</span><span class="tok" data-sid="8" data-start="73.465" data-end="73.7" onclick="jumpTo(73.465, 8)">、</span><span class="tok" data-sid="8" data-start="73.7" data-end="73.965" onclick="jumpTo(73.7, 8)">この</span><span class="tok" data-sid="8" data-start="73.965" data-end="74.553" onclick="jumpTo(73.965, 8)"><ruby>方法<rt data-hira="ほうほう">ほうほう</rt></ruby></span><span class="tok" data-sid="8" data-start="74.553" data-end="74.818" onclick="jumpTo(74.553, 8)">への</span><span class="tok" data-sid="8" data-start="74.818" data-end="75.406" onclick="jumpTo(74.818, 8)"><ruby>関心<rt data-hira="かんしん">かんしん</rt></ruby></span><span class="tok" data-sid="8" data-start="75.406" data-end="75.538" onclick="jumpTo(75.406, 8)">が</span><span class="tok" data-sid="8" data-start="75.538" data-end="75.833" onclick="jumpTo(75.538, 8)"><ruby>高<rt data-hira="たか">たか</rt></ruby></span><span class="tok" data-sid="8" data-start="75.833" data-end="76.362" onclick="jumpTo(75.833, 8)">まってい</span><span class="tok" data-sid="8" data-start="76.362" data-end="76.494" onclick="jumpTo(76.362, 8)">る</span><span class="tok" data-sid="8" data-start="76.494" data-end="76.568" onclick="jumpTo(76.494, 8)">。</span></span></p></div>
+    </div>
+
+    <div class="card">
+      <h2>🇹🇼 全文繁體中文翻譯</h2>
+      <div id="zhBox" class="zh-box hidden"><p>在冬季來臨之前，日本各地的地方政府紛紛呼籲家庭重視物資儲備。近年來受到關注的，是把防災食品融入日常飲食中持續消耗、並不斷補充不足份量的「滾動式儲備（ローリングストック）」。做法是先常備保存食品，料理時取用一點、像平常一樣吃完後再補買，即使賞味期限接近也不容易造成浪費。</p>
+<p>飲用水也建議以每人每天 3 公升為基準預先儲備。不過，冬天一旦停電，暖氣就無法使用，年長的家人特別容易受寒。除了準備毛毯、熱水袋（湯たんぽ）與拋棄式暖暖包之外，也請先約定好：即使家人分散在不同地點，也能順利會合的集合場所。</p>
+<p>專家表示：「防災儲備並不是買完一次就結束的事，而是要融入日常生活之中。」只要全家人分工，養成每個月確認一次賞味期限的習慣，就能毫無壓力地持續做好準備。這種能從日常餐桌開始落實的防災法，正受到越來越高的關注。</p></div>
+      <div id="zhHint" class="tip" style="margin:0;">（預設隱藏以便先練習純日文閱讀，請點上方「譯 翻譯」按鈕顯示）</div>
+    </div>
+
+    <div class="card">
+      <h2>📝 本篇必背 N3／N2 核心單字（點一下即可發音）</h2>
+      <div class="tip">🔊 點擊任一單字列或喇叭圖示，立即播放真人級日文標準發音！</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>單字</th><th>讀音</th><th>級別</th><th>詞性</th><th>繁體中文意思</th></tr></thead>
+          <tbody><tr class="v-row" id="vrow-0" onclick="playVocab(0)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>備蓄</strong></td><td class="v-read" data-hira="びちく">びちく</td><td>N2</td><td>名詞／サ變</td><td>儲備、囤備（物資）</td></tr>
+<tr class="v-row" id="vrow-1" onclick="playVocab(1)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>非常食</strong></td><td class="v-read" data-hira="ひじょうしょく">ひじょうしょく</td><td>N2</td><td>名詞</td><td>防災應急食品</td></tr>
+<tr class="v-row" id="vrow-2" onclick="playVocab(2)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>常備</strong></td><td class="v-read" data-hira="じょうび">じょうび</td><td>N2</td><td>名詞／サ變</td><td>經常備置、常備</td></tr>
+<tr class="v-row" id="vrow-3" onclick="playVocab(3)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>補充</strong></td><td class="v-read" data-hira="ほじゅう">ほじゅう</td><td>N3</td><td>名詞／サ變</td><td>補充、補貨</td></tr>
+<tr class="v-row" id="vrow-4" onclick="playVocab(4)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>賞味期限</strong></td><td class="v-read" data-hira="しょうみきげん">しょうみきげん</td><td>N3</td><td>名詞</td><td>賞味期限（最佳賞味期）</td></tr>
+<tr class="v-row" id="vrow-5" onclick="playVocab(5)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>保管</strong></td><td class="v-read" data-hira="ほかん">ほかん</td><td>N2</td><td>名詞／サ變</td><td>保管、存放</td></tr>
+<tr class="v-row" id="vrow-6" onclick="playVocab(6)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>停電</strong></td><td class="v-read" data-hira="ていでん">ていでん</td><td>N3</td><td>名詞／サ變</td><td>停電</td></tr>
+<tr class="v-row" id="vrow-7" onclick="playVocab(7)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>暖房</strong></td><td class="v-read" data-hira="だんぼう">だんぼう</td><td>N3</td><td>名詞</td><td>暖氣設備、供暖</td></tr>
+<tr class="v-row" id="vrow-8" onclick="playVocab(8)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>分担</strong></td><td class="v-read" data-hira="ぶんたん">ぶんたん</td><td>N2</td><td>名詞／サ變</td><td>分工、分擔</td></tr>
+<tr class="v-row" id="vrow-9" onclick="playVocab(9)"><td class="v-word-cell"><button type="button" class="v-spk" aria-label="播放發音">🔊</button><strong>関心</strong></td><td class="v-read" data-hira="かんしん">かんしん</td><td>N3</td><td>名詞</td><td>關注、興趣</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧩 本篇核心文法拆解</h2>
+      <div class="g-item"><div class="g-title">「〜た上で」（N2 必考：在…之後再…）</div><ul><li>接續：動詞過去形（〜た）／名詞＋の ＋ 上で</li><li>意思：先完成前項作為前提或準備，接著再進行後項動作。</li><li>本文用法：`保存食を常備した上で、料理の際に少し取り出し`（先常備好保存食品之後，再於料理時取用一點）。</li></ul></div><div class="g-item"><div class="g-title">「〜とともに」（N3～N2 高頻：與…同時、一方面…同時也…）</div><ul><li>接續：動詞原形／名詞 ＋ とともに</li><li>意思：表示在進行前項的同時，也一併做到後項（書面較正式）。</li><li>本文用法：`使い捨てカイロを準備するとともに、集まれる場所を決めておこう`（準備暖暖包的同時，也要先約好集合地點）。</li></ul></div><div class="g-item"><div class="g-title">「〜という」（N3 實用：據說…、…表示…）</div><ul><li>接續：動詞・形容詞・名詞的常體普通形 ＋ という</li><li>意思：用於報導或文章中轉述專家、他人的說法或看法。</li><li>本文用法：`無理なく備えを続けられるという`（據說就能毫不費力地持續做好準備）。</li></ul></div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 JLPT 仿真閱讀測驗（點擊選項立即對答案）</h2>
+      <div class="quiz-card" id="quiz-1"><div class="q-title">第 1 題：この記事の「ローリングストック」の説明として合っているものはどれですか。</div><div class="q-opts"><button class="q-opt" data-q="1" data-opt="1" onclick="pickOpt(1,1)"><span class="opt-num">1</span><span>非常食を倉庫の奥にしまったまま、何年も開けない方法</span></button><button class="q-opt" data-q="1" data-opt="2" onclick="pickOpt(1,2)"><span class="opt-num">2</span><span>非常食を日常的に少しずつ食べ、足りなくなったら買い足すことで無駄を減らす方法</span></button><button class="q-opt" data-q="1" data-opt="3" onclick="pickOpt(1,3)"><span class="opt-num">3</span><span>賞味期限が近づいた保存食は、食べずにすぐ捨てて新しく買う方法</span></button><button class="q-opt" data-q="1" data-opt="4" onclick="pickOpt(1,4)"><span class="opt-num">4</span><span>冬のあいだだけ水や食料を買い、春になったらすべて処分する方法</span></button></div><div class="q-feedback" id="qfb-1"></div></div><div class="quiz-card" id="quiz-2"><div class="q-title">第 2 題：冬の停電に備えて、本文ですすめられている行動はどれですか。</div><div class="q-opts"><button class="q-opt" data-q="2" data-opt="1" onclick="pickOpt(2,1)"><span class="opt-num">1</span><span>停電が起きてから、あわてて防寒具を買いに行くこと</span></button><button class="q-opt" data-q="2" data-opt="2" onclick="pickOpt(2,2)"><span class="opt-num">2</span><span>暖房が使えなくなったら、家族全員が別々の場所へ移動すること</span></button><button class="q-opt" data-q="2" data-opt="3" onclick="pickOpt(2,3)"><span class="opt-num">3</span><span>毛布やカイロなどで防寒の準備をするとともに、家族の集合場所を決めておくこと</span></button><button class="q-opt" data-q="2" data-opt="4" onclick="pickOpt(2,4)"><span class="opt-num">4</span><span>高齢の家族は、毎日かならず親戚の家へ避難すること</span></button></div><div class="q-feedback" id="qfb-2"></div></div>
+    </div>
+  </div>
+
+<script>
+  const DATA = {"sentences": [{"id": 0, "paraIdx": 0, "start": 0.0, "end": 6.408, "plain": "冬場を前に、各地の自治体が家庭の備蓄の大切さを呼びかけている。", "tokens": [{"base": "冬場", "ruby": "ふゆば", "start": 0.06, "end": 0.556, "isPunct": false}, {"base": "を", "ruby": "", "start": 0.556, "end": 0.704, "isPunct": false}, {"base": "前", "ruby": "まえ", "start": 0.704, "end": 1.035, "isPunct": false}, {"base": "に", "ruby": "", "start": 1.035, "end": 1.183, "isPunct": false}, {"base": "、", "ruby": "", "start": 1.183, "end": 1.448, "isPunct": true}, {"base": "各地", "ruby": "かくち", "start": 1.448, "end": 1.943, "isPunct": false}, {"base": "の", "ruby": "", "start": 1.943, "end": 2.092, "isPunct": false}, {"base": "自治体", "ruby": "じちたい", "start": 2.092, "end": 2.753, "isPunct": false}, {"base": "が", "ruby": "", "start": 2.753, "end": 2.901, "isPunct": false}, {"base": "家庭", "ruby": "かてい", "start": 2.901, "end": 3.397, "isPunct": false}, {"base": "の", "ruby": "", "start": 3.397, "end": 3.546, "isPunct": false}, {"base": "備蓄", "ruby": "びちく", "start": 3.546, "end": 4.041, "isPunct": false}, {"base": "の", "ruby": "", "start": 4.041, "end": 4.19, "isPunct": false}, {"base": "大切", "ruby": "たいせつ", "start": 4.19, "end": 4.851, "isPunct": false}, {"base": "さを", "ruby": "", "start": 4.851, "end": 5.148, "isPunct": false}, {"base": "呼", "ruby": "よ", "start": 5.148, "end": 5.313, "isPunct": false}, {"base": "びかけて", "ruby": "", "start": 5.313, "end": 5.908, "isPunct": false}, {"base": "いる", "ruby": "", "start": 5.908, "end": 6.205, "isPunct": false}, {"base": "。", "ruby": "", "start": 6.205, "end": 6.288, "isPunct": true}]}, {"id": 1, "paraIdx": 0, "start": 6.688, "end": 16.504, "plain": "近年、注目を集めているのが、非常食を日常的に消費し、足りない分を補充し続ける「ローリングストック」だ。", "tokens": [{"base": "近年", "ruby": "きんねん", "start": 6.748, "end": 7.31, "isPunct": false}, {"base": "、", "ruby": "", "start": 7.31, "end": 7.535, "isPunct": true}, {"base": "注目", "ruby": "ちゅうもく", "start": 7.535, "end": 8.237, "isPunct": false}, {"base": "を", "ruby": "", "start": 8.237, "end": 8.363, "isPunct": false}, {"base": "集", "ruby": "あつ", "start": 8.363, "end": 8.644, "isPunct": false}, {"base": "めている", "ruby": "", "start": 8.644, "end": 9.15, "isPunct": false}, {"base": "のが", "ruby": "", "start": 9.15, "end": 9.403, "isPunct": false}, {"base": "、", "ruby": "", "start": 9.403, "end": 9.628, "isPunct": true}, {"base": "非常食", "ruby": "ひじょうしょく", "start": 9.628, "end": 10.611, "isPunct": false}, {"base": "を", "ruby": "", "start": 10.611, "end": 10.737, "isPunct": false}, {"base": "日常的", "ruby": "にちじょうてき", "start": 10.737, "end": 11.721, "isPunct": false}, {"base": "に", "ruby": "", "start": 11.721, "end": 11.847, "isPunct": false}, {"base": "消費", "ruby": "しょうひ", "start": 11.847, "end": 12.409, "isPunct": false}, {"base": "し", "ruby": "", "start": 12.409, "end": 12.535, "isPunct": false}, {"base": "、", "ruby": "", "start": 12.535, "end": 12.76, "isPunct": true}, {"base": "足", "ruby": "た", "start": 12.76, "end": 12.9, "isPunct": false}, {"base": "りない", "ruby": "", "start": 12.9, "end": 13.28, "isPunct": false}, {"base": "分", "ruby": "ぶん", "start": 13.28, "end": 13.561, "isPunct": false}, {"base": "を", "ruby": "", "start": 13.561, "end": 13.687, "isPunct": false}, {"base": "補充", "ruby": "ほじゅう", "start": 13.687, "end": 14.249, "isPunct": false}, {"base": "し", "ruby": "", "start": 14.249, "end": 14.375, "isPunct": false}, {"base": "続", "ruby": "つづ", "start": 14.375, "end": 14.656, "isPunct": false}, {"base": "ける", "ruby": "", "start": 14.656, "end": 14.909, "isPunct": false}, {"base": "「", "ruby": "", "start": 14.909, "end": 14.979, "isPunct": true}, {"base": "ローリン", "ruby": "", "start": 14.979, "end": 15.485, "isPunct": false}, {"base": "グストッ", "ruby": "", "start": 15.485, "end": 15.991, "isPunct": false}, {"base": "ク", "ruby": "", "start": 15.991, "end": 16.117, "isPunct": false}, {"base": "」", "ruby": "", "start": 16.117, "end": 16.187, "isPunct": true}, {"base": "だ", "ruby": "", "start": 16.187, "end": 16.314, "isPunct": false}, {"base": "。", "ruby": "", "start": 16.314, "end": 16.384, "isPunct": true}]}, {"id": 2, "paraIdx": 0, "start": 16.784, "end": 27.872, "plain": "保存食を常備した上で、料理の際に少し取り出し、普段どおりに食べてから買い足す方法で、賞味期限が近づいても無駄になりにくい。", "tokens": [{"base": "保存食", "ruby": "ほぞんしょく", "start": 16.844, "end": 17.703, "isPunct": false}, {"base": "を", "ruby": "", "start": 17.703, "end": 17.832, "isPunct": false}, {"base": "常備", "ruby": "じょうび", "start": 17.832, "end": 18.404, "isPunct": false}, {"base": "した", "ruby": "", "start": 18.404, "end": 18.662, "isPunct": false}, {"base": "上", "ruby": "うえ", "start": 18.662, "end": 18.948, "isPunct": false}, {"base": "で", "ruby": "", "start": 18.948, "end": 19.077, "isPunct": false}, {"base": "、", "ruby": "", "start": 19.077, "end": 19.306, "isPunct": true}, {"base": "料理", "ruby": "りょうり", "start": 19.306, "end": 19.879, "isPunct": false}, {"base": "の", "ruby": "", "start": 19.879, "end": 20.008, "isPunct": false}, {"base": "際", "ruby": "さい", "start": 20.008, "end": 20.294, "isPunct": false}, {"base": "に", "ruby": "", "start": 20.294, "end": 20.423, "isPunct": false}, {"base": "少", "ruby": "すこ", "start": 20.423, "end": 20.709, "isPunct": false}, {"base": "し", "ruby": "", "start": 20.709, "end": 20.838, "isPunct": false}, {"base": "取", "ruby": "と", "start": 20.838, "end": 20.981, "isPunct": false}, {"base": "り", "ruby": "", "start": 20.981, "end": 21.11, "isPunct": false}, {"base": "出", "ruby": "だ", "start": 21.11, "end": 21.253, "isPunct": false}, {"base": "し", "ruby": "", "start": 21.253, "end": 21.382, "isPunct": false}, {"base": "、", "ruby": "", "start": 21.382, "end": 21.611, "isPunct": true}, {"base": "普段", "ruby": "ふだん", "start": 21.611, "end": 22.04, "isPunct": false}, {"base": "どおりに", "ruby": "", "start": 22.04, "end": 22.556, "isPunct": false}, {"base": "食", "ruby": "た", "start": 22.556, "end": 22.699, "isPunct": false}, {"base": "べてから", "ruby": "", "start": 22.699, "end": 23.214, "isPunct": false}, {"base": "買", "ruby": "か", "start": 23.214, "end": 23.357, "isPunct": false}, {"base": "い", "ruby": "", "start": 23.357, "end": 23.486, "isPunct": false}, {"base": "足", "ruby": "た", "start": 23.486, "end": 23.629, "isPunct": false}, {"base": "す", "ruby": "", "start": 23.629, "end": 23.758, "isPunct": false}, {"base": "方法", "ruby": "ほうほう", "start": 23.758, "end": 24.331, "isPunct": false}, {"base": "で", "ruby": "", "start": 24.331, "end": 24.46, "isPunct": false}, {"base": "、", "ruby": "", "start": 24.46, "end": 24.689, "isPunct": true}, {"base": "賞味期限", "ruby": "しょうみきげん", "start": 24.689, "end": 25.691, "isPunct": false}, {"base": "が", "ruby": "", "start": 25.691, "end": 25.819, "isPunct": false}, {"base": "近", "ruby": "ちか", "start": 25.819, "end": 26.106, "isPunct": false}, {"base": "づいても", "ruby": "", "start": 26.106, "end": 26.621, "isPunct": false}, {"base": "無駄", "ruby": "むだ", "start": 26.621, "end": 26.907, "isPunct": false}, {"base": "になりに", "ruby": "", "start": 26.907, "end": 27.423, "isPunct": false}, {"base": "くい", "ruby": "", "start": 27.423, "end": 27.68, "isPunct": false}, {"base": "。", "ruby": "", "start": 27.68, "end": 27.752, "isPunct": true}]}, {"id": 3, "paraIdx": 1, "start": 28.152, "end": 34.248, "plain": "飲料水も、一人あたり1日3リットルを目安に保管しておきたい。", "tokens": [{"base": "飲料水", "ruby": "いんりょうすい", "start": 28.212, "end": 29.302, "isPunct": false}, {"base": "も", "ruby": "", "start": 29.302, "end": 29.442, "isPunct": false}, {"base": "、", "ruby": "", "start": 29.442, "end": 29.691, "isPunct": true}, {"base": "一人", "ruby": "ひとり", "start": 29.691, "end": 30.158, "isPunct": false}, {"base": "あたり", "ruby": "", "start": 30.158, "end": 30.578, "isPunct": false}, {"base": "1日", "ruby": "いちにち", "start": 30.578, "end": 31.201, "isPunct": false}, {"base": "3", "ruby": "", "start": 31.201, "end": 31.435, "isPunct": false}, {"base": "リットル", "ruby": "", "start": 31.435, "end": 31.995, "isPunct": false}, {"base": "を", "ruby": "", "start": 31.995, "end": 32.135, "isPunct": false}, {"base": "目安", "ruby": "めやす", "start": 32.135, "end": 32.602, "isPunct": false}, {"base": "に", "ruby": "", "start": 32.602, "end": 32.742, "isPunct": false}, {"base": "保管", "ruby": "ほかん", "start": 32.742, "end": 33.209, "isPunct": false}, {"base": "しておき", "ruby": "", "start": 33.209, "end": 33.77, "isPunct": false}, {"base": "たい", "ruby": "", "start": 33.77, "end": 34.05, "isPunct": false}, {"base": "。", "ruby": "", "start": 34.05, "end": 34.128, "isPunct": true}]}, {"id": 4, "paraIdx": 1, "start": 34.528, "end": 42.184, "plain": "ただし、冬に停電が起きると暖房が使えなくなり、高齢の家族は体を冷やしやすい。", "tokens": [{"base": "ただし", "ruby": "", "start": 34.588, "end": 35.013, "isPunct": false}, {"base": "、", "ruby": "", "start": 35.013, "end": 35.265, "isPunct": true}, {"base": "冬", "ruby": "ふゆ", "start": 35.265, "end": 35.58, "isPunct": false}, {"base": "に", "ruby": "", "start": 35.58, "end": 35.721, "isPunct": false}, {"base": "停電", "ruby": "ていでん", "start": 35.721, "end": 36.351, "isPunct": false}, {"base": "が", "ruby": "", "start": 36.351, "end": 36.492, "isPunct": false}, {"base": "起", "ruby": "お", "start": 36.492, "end": 36.65, "isPunct": false}, {"base": "きると", "ruby": "", "start": 36.65, "end": 37.075, "isPunct": false}, {"base": "暖房", "ruby": "だんぼう", "start": 37.075, "end": 37.704, "isPunct": false}, {"base": "が", "ruby": "", "start": 37.704, "end": 37.846, "isPunct": false}, {"base": "使", "ruby": "つか", "start": 37.846, "end": 38.161, "isPunct": false}, {"base": "えなくな", "ruby": "", "start": 38.161, "end": 38.727, "isPunct": false}, {"base": "り", "ruby": "", "start": 38.727, "end": 38.869, "isPunct": false}, {"base": "、", "ruby": "", "start": 38.869, "end": 39.121, "isPunct": true}, {"base": "高齢", "ruby": "こうれい", "start": 39.121, "end": 39.75, "isPunct": false}, {"base": "の", "ruby": "", "start": 39.75, "end": 39.892, "isPunct": false}, {"base": "家族", "ruby": "かぞく", "start": 39.892, "end": 40.364, "isPunct": false}, {"base": "は", "ruby": "", "start": 40.364, "end": 40.506, "isPunct": false}, {"base": "体", "ruby": "からだ", "start": 40.506, "end": 40.978, "isPunct": false}, {"base": "を", "ruby": "", "start": 40.978, "end": 41.12, "isPunct": false}, {"base": "冷", "ruby": "ひ", "start": 41.12, "end": 41.277, "isPunct": false}, {"base": "やしやす", "ruby": "", "start": 41.277, "end": 41.844, "isPunct": false}, {"base": "い", "ruby": "", "start": 41.844, "end": 41.985, "isPunct": false}, {"base": "。", "ruby": "", "start": 41.985, "end": 42.064, "isPunct": true}]}, {"id": 5, "paraIdx": 1, "start": 42.464, "end": 51.344, "plain": "毛布や湯たんぽ、使い捨てカイロを準備するとともに、家族が別々の場所にいても集まれる場所を決めておこう。", "tokens": [{"base": "毛布", "ruby": "もうふ", "start": 42.524, "end": 42.969, "isPunct": false}, {"base": "や", "ruby": "", "start": 42.969, "end": 43.103, "isPunct": false}, {"base": "湯", "ruby": "ゆ", "start": 43.103, "end": 43.251, "isPunct": false}, {"base": "たんぽ", "ruby": "", "start": 43.251, "end": 43.652, "isPunct": false}, {"base": "、", "ruby": "", "start": 43.652, "end": 43.89, "isPunct": true}, {"base": "使", "ruby": "つか", "start": 43.89, "end": 44.187, "isPunct": false}, {"base": "い", "ruby": "", "start": 44.187, "end": 44.32, "isPunct": false}, {"base": "捨", "ruby": "す", "start": 44.32, "end": 44.469, "isPunct": false}, {"base": "てカイロ", "ruby": "", "start": 44.469, "end": 45.003, "isPunct": false}, {"base": "を", "ruby": "", "start": 45.003, "end": 45.137, "isPunct": false}, {"base": "準備", "ruby": "じゅんび", "start": 45.137, "end": 45.731, "isPunct": false}, {"base": "するとと", "ruby": "", "start": 45.731, "end": 46.265, "isPunct": false}, {"base": "もに", "ruby": "", "start": 46.265, "end": 46.533, "isPunct": false}, {"base": "、", "ruby": "", "start": 46.533, "end": 46.77, "isPunct": true}, {"base": "家族", "ruby": "かぞく", "start": 46.77, "end": 47.215, "isPunct": false}, {"base": "が", "ruby": "", "start": 47.215, "end": 47.349, "isPunct": false}, {"base": "別々", "ruby": "べつべつ", "start": 47.349, "end": 47.943, "isPunct": false}, {"base": "の", "ruby": "", "start": 47.943, "end": 48.077, "isPunct": false}, {"base": "場所", "ruby": "ばしょ", "start": 48.077, "end": 48.522, "isPunct": false}, {"base": "にいても", "ruby": "", "start": 48.522, "end": 49.056, "isPunct": false}, {"base": "集", "ruby": "あつ", "start": 49.056, "end": 49.353, "isPunct": false}, {"base": "まれる", "ruby": "", "start": 49.353, "end": 49.754, "isPunct": false}, {"base": "場所", "ruby": "ばしょ", "start": 49.754, "end": 50.2, "isPunct": false}, {"base": "を", "ruby": "", "start": 50.2, "end": 50.333, "isPunct": false}, {"base": "決", "ruby": "き", "start": 50.333, "end": 50.482, "isPunct": false}, {"base": "めておこ", "ruby": "", "start": 50.482, "end": 51.016, "isPunct": false}, {"base": "う", "ruby": "", "start": 51.016, "end": 51.15, "isPunct": false}, {"base": "。", "ruby": "", "start": 51.15, "end": 51.224, "isPunct": true}]}, {"id": 6, "paraIdx": 2, "start": 51.624, "end": 59.448, "plain": "専門家は、「備蓄は一度作って終わるものではなく、生活の中に組み込むもの」と話す。", "tokens": [{"base": "専門家", "ruby": "せんもんか", "start": 51.684, "end": 52.502, "isPunct": false}, {"base": "は", "ruby": "", "start": 52.502, "end": 52.65, "isPunct": false}, {"base": "、", "ruby": "", "start": 52.65, "end": 52.912, "isPunct": true}, {"base": "「", "ruby": "", "start": 52.912, "end": 52.993, "isPunct": true}, {"base": "備蓄", "ruby": "びちく", "start": 52.993, "end": 53.485, "isPunct": false}, {"base": "は", "ruby": "", "start": 53.485, "end": 53.632, "isPunct": false}, {"base": "一度", "ruby": "いちど", "start": 53.632, "end": 54.123, "isPunct": false}, {"base": "作", "ruby": "つく", "start": 54.123, "end": 54.45, "isPunct": false}, {"base": "って", "ruby": "", "start": 54.45, "end": 54.745, "isPunct": false}, {"base": "終", "ruby": "お", "start": 54.745, "end": 54.909, "isPunct": false}, {"base": "わるもの", "ruby": "", "start": 54.909, "end": 55.498, "isPunct": false}, {"base": "ではなく", "ruby": "", "start": 55.498, "end": 56.087, "isPunct": false}, {"base": "、", "ruby": "", "start": 56.087, "end": 56.349, "isPunct": true}, {"base": "生活", "ruby": "せいかつ", "start": 56.349, "end": 57.004, "isPunct": false}, {"base": "の", "ruby": "", "start": 57.004, "end": 57.151, "isPunct": false}, {"base": "中", "ruby": "なか", "start": 57.151, "end": 57.478, "isPunct": false}, {"base": "に", "ruby": "", "start": 57.478, "end": 57.626, "isPunct": false}, {"base": "組", "ruby": "く", "start": 57.626, "end": 57.789, "isPunct": false}, {"base": "み", "ruby": "", "start": 57.789, "end": 57.937, "isPunct": false}, {"base": "込", "ruby": "こ", "start": 57.937, "end": 58.1, "isPunct": false}, {"base": "むもの", "ruby": "", "start": 58.1, "end": 58.542, "isPunct": false}, {"base": "」", "ruby": "", "start": 58.542, "end": 58.624, "isPunct": true}, {"base": "と", "ruby": "", "start": 58.624, "end": 58.771, "isPunct": false}, {"base": "話", "ruby": "はな", "start": 58.771, "end": 59.099, "isPunct": false}, {"base": "す", "ruby": "", "start": 59.099, "end": 59.246, "isPunct": false}, {"base": "。", "ruby": "", "start": 59.246, "end": 59.328, "isPunct": true}]}, {"id": 7, "paraIdx": 2, "start": 59.728, "end": 69.448, "plain": "家族で役割を分担し、月に一度、賞味期限を確認する習慣をつければ、無理なく備えを続けられるという。", "tokens": [{"base": "家族", "ruby": "かぞく", "start": 59.788, "end": 60.235, "isPunct": false}, {"base": "で", "ruby": "", "start": 60.235, "end": 60.369, "isPunct": false}, {"base": "役割", "ruby": "やくわり", "start": 60.369, "end": 60.966, "isPunct": false}, {"base": "を", "ruby": "", "start": 60.966, "end": 61.1, "isPunct": false}, {"base": "分担", "ruby": "ぶんたん", "start": 61.1, "end": 61.696, "isPunct": false}, {"base": "し", "ruby": "", "start": 61.696, "end": 61.83, "isPunct": false}, {"base": "、", "ruby": "", "start": 61.83, "end": 62.069, "isPunct": true}, {"base": "月", "ruby": "つき", "start": 62.069, "end": 62.367, "isPunct": false}, {"base": "に", "ruby": "", "start": 62.367, "end": 62.501, "isPunct": false}, {"base": "一度", "ruby": "いちど", "start": 62.501, "end": 62.948, "isPunct": false}, {"base": "、", "ruby": "", "start": 62.948, "end": 63.187, "isPunct": true}, {"base": "賞味期限", "ruby": "しょうみきげん", "start": 63.187, "end": 64.23, "isPunct": false}, {"base": "を", "ruby": "", "start": 64.23, "end": 64.364, "isPunct": false}, {"base": "確認", "ruby": "かくにん", "start": 64.364, "end": 64.96, "isPunct": false}, {"base": "する", "ruby": "", "start": 64.96, "end": 65.229, "isPunct": false}, {"base": "習慣", "ruby": "しゅうかん", "start": 65.229, "end": 65.974, "isPunct": false}, {"base": "をつけれ", "ruby": "", "start": 65.974, "end": 66.511, "isPunct": false}, {"base": "ば", "ruby": "", "start": 66.511, "end": 66.645, "isPunct": false}, {"base": "、", "ruby": "", "start": 66.645, "end": 66.883, "isPunct": true}, {"base": "無理", "ruby": "むり", "start": 66.883, "end": 67.181, "isPunct": false}, {"base": "なく", "ruby": "", "start": 67.181, "end": 67.45, "isPunct": false}, {"base": "備", "ruby": "そな", "start": 67.45, "end": 67.748, "isPunct": false}, {"base": "えを", "ruby": "", "start": 67.748, "end": 68.016, "isPunct": false}, {"base": "続", "ruby": "つづ", "start": 68.016, "end": 68.314, "isPunct": false}, {"base": "けられる", "ruby": "", "start": 68.314, "end": 68.851, "isPunct": false}, {"base": "という", "ruby": "", "start": 68.851, "end": 69.253, "isPunct": false}, {"base": "。", "ruby": "", "start": 69.253, "end": 69.328, "isPunct": true}]}, {"id": 8, "paraIdx": 2, "start": 69.728, "end": 76.688, "plain": "日常の食卓から始められる防災として、この方法への関心が高まっている。", "tokens": [{"base": "日常", "ruby": "にちじょう", "start": 69.788, "end": 70.523, "isPunct": false}, {"base": "の", "ruby": "", "start": 70.523, "end": 70.656, "isPunct": false}, {"base": "食卓", "ruby": "しょくたく", "start": 70.656, "end": 71.391, "isPunct": false}, {"base": "から", "ruby": "", "start": 71.391, "end": 71.656, "isPunct": false}, {"base": "始", "ruby": "はじ", "start": 71.656, "end": 71.95, "isPunct": false}, {"base": "められる", "ruby": "", "start": 71.95, "end": 72.479, "isPunct": false}, {"base": "防災", "ruby": "ぼうさい", "start": 72.479, "end": 73.068, "isPunct": false}, {"base": "として", "ruby": "", "start": 73.068, "end": 73.465, "isPunct": false}, {"base": "、", "ruby": "", "start": 73.465, "end": 73.7, "isPunct": true}, {"base": "この", "ruby": "", "start": 73.7, "end": 73.965, "isPunct": false}, {"base": "方法", "ruby": "ほうほう", "start": 73.965, "end": 74.553, "isPunct": false}, {"base": "への", "ruby": "", "start": 74.553, "end": 74.818, "isPunct": false}, {"base": "関心", "ruby": "かんしん", "start": 74.818, "end": 75.406, "isPunct": false}, {"base": "が", "ruby": "", "start": 75.406, "end": 75.538, "isPunct": false}, {"base": "高", "ruby": "たか", "start": 75.538, "end": 75.833, "isPunct": false}, {"base": "まってい", "ruby": "", "start": 75.833, "end": 76.362, "isPunct": false}, {"base": "る", "ruby": "", "start": 76.362, "end": 76.494, "isPunct": false}, {"base": "。", "ruby": "", "start": 76.494, "end": 76.568, "isPunct": true}]}], "quiz": [{"num": 1, "question": "この記事の「ローリングストック」の説明として合っているものはどれですか。", "options": [{"num": 1, "text": "非常食を倉庫の奥にしまったまま、何年も開けない方法"}, {"num": 2, "text": "非常食を日常的に少しずつ食べ、足りなくなったら買い足すことで無駄を減らす方法"}, {"num": 3, "text": "賞味期限が近づいた保存食は、食べずにすぐ捨てて新しく買う方法"}, {"num": 4, "text": "冬のあいだだけ水や食料を買い、春になったらすべて処分する方法"}], "answer": 2, "explanation": ""}, {"num": 2, "question": "冬の停電に備えて、本文ですすめられている行動はどれですか。", "options": [{"num": 1, "text": "停電が起きてから、あわてて防寒具を買いに行くこと"}, {"num": 2, "text": "暖房が使えなくなったら、家族全員が別々の場所へ移動すること"}, {"num": 3, "text": "毛布やカイロなどで防寒の準備をするとともに、家族の集合場所を決めておくこと"}, {"num": 4, "text": "高齢の家族は、毎日かならず親戚の家へ避難すること"}], "answer": 3, "explanation": ""}], "vocabAudio": ["../audio/b98034970615f9ef.m4a", "../audio/2b080d9955659b4e.m4a", "../audio/aa6e551f378c5c0b.m4a", "../audio/fbe6cb003d7612cc.m4a", "../audio/49bde3d9599fdf5e.m4a", "../audio/d7fc1ae3f1844d64.m4a", "../audio/58b4cf10447aee48.m4a", "../audio/2f842aed31a42717.m4a", "../audio/4924f7fe3efd1edf.m4a", "../audio/ffa5da26e68032d8.m4a"]};
+  const audio = document.getElementById("audio");
+  const btnPlay = document.getElementById("btnPlay");
+  const seekBar = document.getElementById("seekBar");
+  const curTimeEl = document.getElementById("curTime");
+  const totTimeEl = document.getElementById("totTime");
+  const tokEls = Array.from(document.querySelectorAll(".tok"));
+  const sentEls = Array.from(document.querySelectorAll(".sent"));
+
+  let loopSentence = false;
+  let activeSid = 0;
+  let kanaMode = localStorage.getItem("jlpt_kana_mode_v2") || "hira";
+  let showZh = false;
+  let rafId = null;
+
+  function toKata(s) {
+    return String(s || "").replace(/[\u3041-\u3096]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+  }
+
+  function applyKanaMode() {
+    const isOff = kanaMode === "off";
+    document.getElementById("articleBox").classList.toggle("hide-ruby", isOff);
+    document.querySelectorAll("rt[data-hira]").forEach(rt => {
+      const h = rt.dataset.hira || "";
+      rt.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    document.querySelectorAll(".v-read[data-hira]").forEach(td => {
+      const h = td.dataset.hira || "";
+      td.textContent = kanaMode === "kata" ? toKata(h) : h;
+    });
+    const btn = document.getElementById("btnRuby");
+    if (btn) {
+      btn.classList.toggle("active", !isOff);
+      btn.textContent = kanaMode === "kata" ? "ア 假名：片假名" : (kanaMode === "hira" ? "あ 假名：平假名" : "仮 假名：隱藏");
+    }
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  audio.addEventListener("loadedmetadata", () => {
+    seekBar.max = audio.duration || 100;
+    totTimeEl.textContent = fmtTime(audio.duration);
+  });
+
+  audio.addEventListener("play", () => {
+    btnPlay.textContent = "⏸ 暫停朗讀";
+    startSyncLoop();
+  });
+
+  audio.addEventListener("pause", () => {
+    btnPlay.textContent = "▶ 播放朗讀";
+    stopSyncLoop();
+  });
+
+  audio.addEventListener("ended", () => {
+    btnPlay.textContent = "▶ 重新播放";
+    stopSyncLoop();
+  });
+
+  function togglePlay() {
+    if (audio.paused) audio.play();
+    else audio.pause();
+  }
+
+  function setSpeed(rate) {
+    audio.playbackRate = rate;
+    document.querySelectorAll(".spd-btn").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.spd) === rate);
+    });
+  }
+
+  function toggleLoopSentence() {
+    loopSentence = !loopSentence;
+    const btn = document.getElementById("btnLoopSent");
+    btn.classList.toggle("active", loopSentence);
+    btn.textContent = loopSentence ? "🔁 單句循環：開" : "🔁 單句循環：關";
+  }
+
+  function toggleRuby() {
+    kanaMode = kanaMode === "hira" ? "kata" : (kanaMode === "kata" ? "off" : "hira");
+    localStorage.setItem("jlpt_kana_mode_v2", kanaMode);
+    applyKanaMode();
+  }
+  applyKanaMode();
+
+  function toggleZh() {
+    showZh = !showZh;
+    document.getElementById("zhBox").classList.toggle("hidden", !showZh);
+    document.getElementById("zhHint").style.display = showZh ? "none" : "block";
+    const btn = document.getElementById("btnZh");
+    btn.classList.toggle("active", showZh);
+    btn.textContent = showZh ? "譯 翻譯：顯示" : "譯 翻譯：隱藏";
+  }
+
+  function jumpTo(sec, sid) {
+    activeSid = sid;
+    audio.currentTime = Math.max(0, sec - 0.03);
+    updateHighlight(audio.currentTime);
+    if (audio.paused) audio.play();
+  }
+
+  function onSeek(val) {
+    audio.currentTime = Number(val);
+    updateHighlight(audio.currentTime);
+  }
+
+  function updateHighlight(t) {
+    seekBar.value = t;
+    curTimeEl.textContent = fmtTime(t);
+
+    // 單句循環偵測
+    if (loopSentence && !audio.paused) {
+      const curSent = DATA.sentences[activeSid];
+      if (curSent && t >= curSent.end) {
+        audio.currentTime = curSent.start;
+        t = curSent.start;
+      }
+    }
+
+    // 找目前所在句子
+    let foundSid = -1;
+    for (const s of DATA.sentences) {
+      if (t >= s.start - 0.05 && t <= s.end + 0.15) {
+        foundSid = s.id;
+        break;
+      }
+    }
+    if (foundSid !== -1 && !loopSentence) activeSid = foundSid;
+
+    sentEls.forEach(el => {
+      el.classList.toggle("active-sent", Number(el.dataset.sid) === foundSid);
+    });
+
+    let activeTokEl = null;
+    for (const el of tokEls) {
+      const st = Number(el.dataset.start);
+      const ed = Number(el.dataset.end);
+      const isNow = t >= st && t < ed;
+      el.classList.toggle("active-tok", isNow);
+      if (isNow) activeTokEl = el;
+    }
+  }
+
+  function startSyncLoop() {
+    stopSyncLoop();
+    const tick = () => {
+      updateHighlight(audio.currentTime);
+      if (!audio.paused) rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopSyncLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  const vocabPlayer = new Audio();
+
+  function playVocab(idx) {
+    const b64 = (DATA.vocabAudio || [])[idx];
+    if (!b64) return;
+    if (!audio.paused) audio.pause();
+    document.querySelectorAll(".v-row").forEach(r => r.classList.remove("v-playing"));
+    const rowEl = document.getElementById("vrow-" + idx);
+    if (rowEl) rowEl.classList.add("v-playing");
+    vocabPlayer.pause();
+    vocabPlayer.setAttribute("playsinline", "");
+    vocabPlayer.setAttribute("playsinline", ""); vocabPlayer.src = b64.endsWith(".m4a") ? b64 : ("data:audio/mp4;base64," + b64); vocabPlayer.load();
+    vocabPlayer.load();
+    vocabPlayer.onended = () => { if (rowEl) rowEl.classList.remove("v-playing"); };
+    vocabPlayer.play();
+  }
+
+  function pickOpt(qNum, optNum) {
+    const q = DATA.quiz.find(x => x.num === qNum);
+    if (!q) return;
+    const btns = document.querySelectorAll(`.q-opt[data-q="${qNum}"]`);
+    btns.forEach(b => {
+      const n = Number(b.dataset.opt);
+      b.classList.remove("correct", "wrong");
+      if (n === q.answer) b.classList.add("correct");
+      else if (n === optNum && optNum !== q.answer) b.classList.add("wrong");
+    });
+    const fb = document.getElementById(`qfb-${qNum}`);
+    const isOk = optNum === q.answer;
+    fb.innerHTML = `<strong>${isOk ? "✅ 答對了！" : "❌ 再看一次喔！正解是選項 " + q.answer}</strong><br/>${q.explanation}`;
+    fb.classList.add("show");
+  }
+</script>
+</body>
+</html>
