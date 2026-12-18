@@ -8346,5 +8346,1439 @@
         "mean": "句號"
       }
     ]
+  },
+  {
+    "id": "w125",
+    "word": "長所",
+    "reading": "ちょうしょ",
+    "pitch": "①",
+    "pos": "名詞",
+    "meaning": "優點、長處",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "他的長處是責任感很強。",
+    "tokens": [
+      {
+        "base": "彼",
+        "ruby": "かれ",
+        "pos": "名詞",
+        "mean": "他"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "長所",
+        "ruby": "ちょうしょ",
+        "pos": "名詞",
+        "mean": "長處、優點"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（提示主題）",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "責任感",
+        "ruby": "せきにんかん",
+        "pos": "名詞",
+        "mean": "責任感"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的（名詞化）",
+        "isParticle": true,
+        "why": "將前面形容詞名詞化"
+      },
+      {
+        "base": "強さ",
+        "ruby": "つよさ",
+        "pos": "名詞",
+        "mean": "強度、強的程度"
+      },
+      {
+        "base": "です",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "是"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w126",
+    "word": "短所",
+    "reading": "たんしょ",
+    "pitch": "①",
+    "pos": "名詞",
+    "meaning": "缺點、短處",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "他的缺點是常常忘東忘西。",
+    "tokens": [
+      {
+        "base": "彼",
+        "ruby": "かれ",
+        "pos": "名詞",
+        "mean": "他"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "短所",
+        "ruby": "たんしょ",
+        "pos": "名詞",
+        "mean": "缺點、短處"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（提示主題）",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "忘れ物",
+        "ruby": "わすれもの",
+        "pos": "名詞",
+        "mean": "遺忘物、忘帶的東西"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（主格）",
+        "isParticle": true,
+        "why": "標示主語"
+      },
+      {
+        "base": "多い",
+        "ruby": "おおい",
+        "pos": "形容詞",
+        "mean": "多"
+      },
+      {
+        "base": "こと",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "事情"
+      },
+      {
+        "base": "です",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "是"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w127",
+    "word": "共通",
+    "reading": "きょうつう",
+    "pitch": "◎",
+    "pos": "名詞・動詞(サ変)",
+    "meaning": "共同、共通",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "兩人的意見中有共同的點。",
+    "tokens": [
+      {
+        "base": "二人",
+        "ruby": "ふたり",
+        "pos": "名詞",
+        "mean": "兩個人"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "意見",
+        "ruby": "いけん",
+        "pos": "名詞",
+        "mean": "意見"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "在（範圍）",
+        "isParticle": true,
+        "why": "表示存在或範圍"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（提示主題）",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "共通",
+        "ruby": "きょうつう",
+        "pos": "名詞・動詞(サ変)",
+        "mean": "共同、共通"
+      },
+      {
+        "base": "する",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "做（サ変動詞）"
+      },
+      {
+        "base": "点",
+        "ruby": "てん",
+        "pos": "名詞",
+        "mean": "點"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（主格）",
+        "isParticle": true,
+        "why": "標示主語"
+      },
+      {
+        "base": "あった",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "有（過去）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w128",
+    "word": "区別",
+    "reading": "くべつ",
+    "pitch": "①",
+    "pos": "名詞・動詞(サ変)",
+    "meaning": "區別、區分",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "要區分這兩種聲音並不容易。",
+    "tokens": [
+      {
+        "base": "この",
+        "ruby": "",
+        "pos": "連体詞",
+        "mean": "這個"
+      },
+      {
+        "base": "二つ",
+        "ruby": "ふたつ",
+        "pos": "名詞",
+        "mean": "兩個"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "音",
+        "ruby": "おと",
+        "pos": "名詞",
+        "mean": "聲音"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受身・對象）",
+        "isParticle": true,
+        "why": "標示受詞"
+      },
+      {
+        "base": "区別",
+        "ruby": "くべつ",
+        "pos": "名詞・動詞(サ変)",
+        "mean": "區別、區分"
+      },
+      {
+        "base": "する",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "做（サ変動詞）"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "事情（形式名詞）"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（主格）",
+        "isParticle": true,
+        "why": "標示主語"
+      },
+      {
+        "base": "難しい",
+        "ruby": "むずかしい",
+        "pos": "形容詞",
+        "mean": "困難的"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w129",
+    "word": "比較",
+    "reading": "ひかく",
+    "pitch": "◎",
+    "pos": "名詞・動詞(サ変)",
+    "meaning": "比較",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "比較了價格與品質之後才挑選。",
+    "tokens": [
+      {
+        "base": "価格",
+        "ruby": "かかく",
+        "pos": "名詞",
+        "mean": "價格"
+      },
+      {
+        "base": "と",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "和",
+        "isParticle": true,
+        "why": "并列列舉"
+      },
+      {
+        "base": "品質",
+        "ruby": "ひんしつ",
+        "pos": "名詞",
+        "mean": "品質"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞）",
+        "isParticle": true,
+        "why": "標示受詞"
+      },
+      {
+        "base": "比較",
+        "ruby": "ひかく",
+        "pos": "名詞・動詞(サ変)",
+        "mean": "比較"
+      },
+      {
+        "base": "して",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "做（て形，表順序）"
+      },
+      {
+        "base": "選びました",
+        "ruby": "えらびました",
+        "pos": "動詞",
+        "mean": "挑選（過去・禮貌）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w130",
+    "word": "整理",
+    "reading": "せいり",
+    "pitch": "①",
+    "pos": "名詞・動詞(サ変)",
+    "meaning": "整理、收拾",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "提出前請把資料整理好。",
+    "tokens": [
+      {
+        "base": "提出",
+        "ruby": "ていしゅつ",
+        "pos": "名詞・動詞(サ変)",
+        "mean": "提出"
+      },
+      {
+        "base": "前",
+        "ruby": "まえ",
+        "pos": "名詞",
+        "mean": "之前"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "在（時間點）",
+        "isParticle": true,
+        "why": "標示時間點"
+      },
+      {
+        "base": "データ",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "資料、數據"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞）",
+        "isParticle": true,
+        "why": "標示受詞"
+      },
+      {
+        "base": "整理",
+        "ruby": "せいり",
+        "pos": "名詞・動詞(サ変)",
+        "mean": "整理"
+      },
+      {
+        "base": "して",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "做（て形）"
+      },
+      {
+        "base": "ください",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "請（幫我…）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w131",
+    "word": "理解",
+    "reading": "りかい",
+    "pitch": "①",
+    "pos": "名詞・動詞(サ変)",
+    "meaning": "理解、領會",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "他的說明我馬上就理解了。",
+    "tokens": [
+      {
+        "base": "彼",
+        "ruby": "かれ",
+        "pos": "名詞",
+        "mean": "他"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "的",
+        "isParticle": true,
+        "why": "表示所屬關係"
+      },
+      {
+        "base": "説明",
+        "ruby": "せつめい",
+        "pos": "名詞",
+        "mean": "說明"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞）",
+        "isParticle": true,
+        "why": "標示受詞"
+      },
+      {
+        "base": "すぐ",
+        "ruby": "",
+        "pos": "副詞",
+        "mean": "馬上"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（狀態）",
+        "isParticle": true,
+        "why": "與副詞搭配使用"
+      },
+      {
+        "base": "理解",
+        "ruby": "りかい",
+        "pos": "名詞・動詞(サ変)",
+        "mean": "理解"
+      },
+      {
+        "base": "しました",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "做了（過去敬體）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w132",
+    "word": "誤解",
+    "reading": "ごかい",
+    "pitch": "◎",
+    "pos": "名詞・動詞(サ変)",
+    "meaning": "誤解、誤會",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "沉默有時會引起誤解。",
+    "tokens": [
+      {
+        "base": "沈黙",
+        "ruby": "ちんもく",
+        "pos": "名詞",
+        "mean": "沉默"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（提示主題）",
+        "isParticle": true,
+        "why": "提示句子主題"
+      },
+      {
+        "base": "誤解",
+        "ruby": "ごかい",
+        "pos": "名詞・動詞(サ変)",
+        "mean": "誤解、誤會"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（受詞）",
+        "isParticle": true,
+        "why": "標示受詞"
+      },
+      {
+        "base": "招く",
+        "ruby": "まねく",
+        "pos": "動詞",
+        "mean": "招致、引起"
+      },
+      {
+        "base": "こと",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "事情"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（主格）",
+        "isParticle": true,
+        "why": "標示主語"
+      },
+      {
+        "base": "あります",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "有（禮貌）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w133",
+    "word": "注意",
+    "reading": "ちゅうい",
+    "pitch": "①",
+    "pos": "名詞・動詞(サ変)",
+    "meaning": "注意、小心",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "過馬路之前要注意車輛。",
+    "tokens": [
+      {
+        "base": "道路",
+        "ruby": "どうろ",
+        "pos": "名詞",
+        "mean": "道路、馬路"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（經過）",
+        "isParticle": true,
+        "why": "標示經過的场所"
+      },
+      {
+        "base": "渡る",
+        "ruby": "わたる",
+        "pos": "動詞",
+        "mean": "橫渡、穿越"
+      },
+      {
+        "base": "前",
+        "ruby": "まえ",
+        "pos": "名詞",
+        "mean": "之前"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "在（時間點）",
+        "isParticle": true,
+        "why": "標示時間點"
+      },
+      {
+        "base": "車",
+        "ruby": "くるま",
+        "pos": "名詞",
+        "mean": "車輛"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "（對象）",
+        "isParticle": true,
+        "why": "標示注意的對象"
+      },
+      {
+        "base": "注意",
+        "ruby": "ちゅうい",
+        "pos": "名詞・動詞(サ変)",
+        "mean": "注意"
+      },
+      {
+        "base": "して",
+        "ruby": "",
+        "pos": "動詞",
+        "mean": "做（て形）"
+      },
+      {
+        "base": "ください",
+        "ruby": "",
+        "pos": "助動詞",
+        "mean": "請（幫我…）"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "記号",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w134",
+    "word": "用心",
+    "reading": "ようじん",
+    "pitch": "①",
+    "pos": "名詞・動詞(サ変)",
+    "meaning": "小心、當心、防範",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "請小心別感冒，穿上暖和的衣服。",
+    "tokens": [
+      {
+        "base": "風邪",
+        "ruby": "かぜ",
+        "pos": "名詞",
+        "mean": "感冒"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "對…（警戒對象）",
+        "isParticle": true,
+        "why": "搭配「用心する（提防・小心）」時，用「に」標示要小心警戒的對象（感冒）。"
+      },
+      {
+        "base": "用心",
+        "ruby": "ようじん",
+        "pos": "名詞／サ変",
+        "mean": "小心、提防"
+      },
+      {
+        "base": "して、",
+        "ruby": "",
+        "pos": "動詞て形",
+        "mean": "…之後"
+      },
+      {
+        "base": "暖かい",
+        "ruby": "あたたかい",
+        "pos": "い形容詞",
+        "mean": "暖和的"
+      },
+      {
+        "base": "服",
+        "ruby": "ふく",
+        "pos": "名詞",
+        "mean": "衣服"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "直接受詞",
+        "isParticle": true,
+        "why": "「着る（穿）」是他動詞，用「を」標示穿在身上的對象（衣服）。"
+      },
+      {
+        "base": "着て",
+        "ruby": "きて",
+        "pos": "動詞て形",
+        "mean": "穿"
+      },
+      {
+        "base": "ください。",
+        "ruby": "",
+        "pos": "補助動詞",
+        "mean": "請…"
+      }
+    ]
+  },
+  {
+    "id": "w135",
+    "word": "進む",
+    "reading": "すすむ",
+    "pitch": "◎",
+    "pos": "五段自動詞",
+    "meaning": "前進、向前推進；進展",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "細小的道路向山裡前進。",
+    "tokens": [
+      {
+        "base": "細い",
+        "ruby": "ほそい",
+        "pos": "形容詞",
+        "mean": "細小的"
+      },
+      {
+        "base": "道",
+        "ruby": "みち",
+        "pos": "名詞",
+        "mean": "道路"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主格助詞",
+        "isParticle": true,
+        "why": "自動詞配が，前進的主體是道路"
+      },
+      {
+        "base": "山",
+        "ruby": "やま",
+        "pos": "名詞",
+        "mean": "山"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "所有助詞",
+        "isParticle": true,
+        "why": "連接名詞，表示「山的中間」"
+      },
+      {
+        "base": "中",
+        "ruby": "なか",
+        "pos": "名詞",
+        "mean": "裡面"
+      },
+      {
+        "base": "へ",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "方向助詞",
+        "isParticle": true,
+        "why": "標示前進的方向"
+      },
+      {
+        "base": "進む",
+        "ruby": "すすむ",
+        "pos": "動詞",
+        "mean": "前進"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w136",
+    "word": "進める",
+    "reading": "すすめる",
+    "pitch": "◎",
+    "pos": "一段他動詞",
+    "meaning": "推進、進行；使前進",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "總教練推進新的作戰計畫。",
+    "tokens": [
+      {
+        "base": "監督",
+        "ruby": "かんとく",
+        "pos": "名詞",
+        "mean": "總教練、監督"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主題助詞",
+        "isParticle": true,
+        "why": "提示本句的主題是監督"
+      },
+      {
+        "base": "新しい",
+        "ruby": "あたらしい",
+        "pos": "形容詞",
+        "mean": "新的"
+      },
+      {
+        "base": "作戦",
+        "ruby": "さくせん",
+        "pos": "名詞",
+        "mean": "作戰、計畫"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受身助詞",
+        "isParticle": true,
+        "why": "他動詞配を，被推進的物件是作戰"
+      },
+      {
+        "base": "進める",
+        "ruby": "すすめる",
+        "pos": "動詞",
+        "mean": "推進"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w137",
+    "word": "広がる",
+    "reading": "ひろがる",
+    "pitch": "◎",
+    "pos": "五段自動詞",
+    "meaning": "擴散、展開、變寬廣",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "櫻花在整座公園裡綻放開來。",
+    "tokens": [
+      {
+        "base": "桜",
+        "ruby": "さくら",
+        "pos": "名詞",
+        "mean": "櫻花"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "所有助詞",
+        "isParticle": true,
+        "why": "連接名詞，表示「花」屬於櫻花"
+      },
+      {
+        "base": "花",
+        "ruby": "はな",
+        "pos": "名詞",
+        "mean": "花"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主格助詞",
+        "isParticle": true,
+        "why": "自動詞配が，自然擴散的主體是花"
+      },
+      {
+        "base": "公園",
+        "ruby": "こうえん",
+        "pos": "名詞",
+        "mean": "公園"
+      },
+      {
+        "base": "全体",
+        "ruby": "ぜんたい",
+        "pos": "名詞",
+        "mean": "整體、全部"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "場所助詞",
+        "isParticle": true,
+        "why": "標示擴散後所在的範圍"
+      },
+      {
+        "base": "広がる",
+        "ruby": "ひろがる",
+        "pos": "動詞",
+        "mean": "擴散、綻放"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w138",
+    "word": "広げる",
+    "reading": "ひろげる",
+    "pitch": "◎",
+    "pos": "一段他動詞",
+    "meaning": "攤開、張開；使擴大",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "她把地圖攤開在桌上。",
+    "tokens": [
+      {
+        "base": "彼女",
+        "ruby": "かのじょ",
+        "pos": "名詞",
+        "mean": "她"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主題助詞",
+        "isParticle": true,
+        "why": "提示本句的主題是她"
+      },
+      {
+        "base": "地図",
+        "ruby": "ちず",
+        "pos": "名詞",
+        "mean": "地圖"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受身助詞",
+        "isParticle": true,
+        "why": "他動詞配を，被攤開的物件是地圖"
+      },
+      {
+        "base": "机",
+        "ruby": "つくえ",
+        "pos": "名詞",
+        "mean": "桌子"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "所有助詞",
+        "isParticle": true,
+        "why": "連接名詞，表示「桌子的上面」"
+      },
+      {
+        "base": "上",
+        "ruby": "うえ",
+        "pos": "名詞",
+        "mean": "上面"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "場所助詞",
+        "isParticle": true,
+        "why": "標示攤開後的位置"
+      },
+      {
+        "base": "広げる",
+        "ruby": "ひろげる",
+        "pos": "動詞",
+        "mean": "攤開"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w139",
+    "word": "変わる",
+    "reading": "かわる",
+    "pitch": "◎",
+    "pos": "五段自動詞",
+    "meaning": "改變、變化",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "天氣突然改變。",
+    "tokens": [
+      {
+        "base": "天気",
+        "ruby": "てんき",
+        "pos": "名詞",
+        "mean": "天氣"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主格助詞",
+        "isParticle": true,
+        "why": "自動詞配が，自行改變的主體是天氣"
+      },
+      {
+        "base": "急に",
+        "ruby": "きゅうに",
+        "pos": "副詞",
+        "mean": "突然地"
+      },
+      {
+        "base": "変わる",
+        "ruby": "かわる",
+        "pos": "動詞",
+        "mean": "改變"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w140",
+    "word": "変える",
+    "reading": "かえる",
+    "pitch": "◎",
+    "pos": "一段他動詞",
+    "meaning": "改變、更換",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "我改變了房間的擺設。",
+    "tokens": [
+      {
+        "base": "私",
+        "ruby": "わたし",
+        "pos": "名詞",
+        "mean": "我"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主題助詞",
+        "isParticle": true,
+        "why": "提示本句的主題是我"
+      },
+      {
+        "base": "部屋",
+        "ruby": "へや",
+        "pos": "名詞",
+        "mean": "房間"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "所有助詞",
+        "isParticle": true,
+        "why": "連接名詞，表示「房間的佈局」"
+      },
+      {
+        "base": "配置",
+        "ruby": "はいち",
+        "pos": "名詞",
+        "mean": "擺設、配置"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受身助詞",
+        "isParticle": true,
+        "why": "他動詞配を，被改變的物件是佈局"
+      },
+      {
+        "base": "変える",
+        "ruby": "かえる",
+        "pos": "動詞",
+        "mean": "改變"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w141",
+    "word": "集まる",
+    "reading": "あつまる",
+    "pitch": "③",
+    "pos": "五段自動詞",
+    "meaning": "聚集、集合",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "比賽前粉絲們聚集在廣場上。",
+    "tokens": [
+      {
+        "base": "試合",
+        "ruby": "しあい",
+        "pos": "名詞",
+        "mean": "比賽"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "所有助詞",
+        "isParticle": true,
+        "why": "連接名詞，表示「比賽之前」"
+      },
+      {
+        "base": "前",
+        "ruby": "まえ",
+        "pos": "名詞",
+        "mean": "之前"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "時間助詞",
+        "isParticle": true,
+        "why": "標示動詞發生的時間點"
+      },
+      {
+        "base": "ファン",
+        "ruby": "",
+        "pos": "名詞",
+        "mean": "粉絲"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主格助詞",
+        "isParticle": true,
+        "why": "自動詞配が，自行聚集的主體是粉絲"
+      },
+      {
+        "base": "広場",
+        "ruby": "ひろば",
+        "pos": "名詞",
+        "mean": "廣場"
+      },
+      {
+        "base": "に",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "場所助詞",
+        "isParticle": true,
+        "why": "標示聚集的地點"
+      },
+      {
+        "base": "集まる",
+        "ruby": "あつまる",
+        "pos": "動詞",
+        "mean": "聚集"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w142",
+    "word": "集める",
+    "reading": "あつめる",
+    "pitch": "③",
+    "pos": "一段他動詞",
+    "meaning": "收集、聚集",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "弟弟收集郵票。",
+    "tokens": [
+      {
+        "base": "弟",
+        "ruby": "おとうと",
+        "pos": "名詞",
+        "mean": "弟弟"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主題助詞",
+        "isParticle": true,
+        "why": "提示本句的主題是弟弟"
+      },
+      {
+        "base": "切手",
+        "ruby": "きって",
+        "pos": "名詞",
+        "mean": "郵票"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受身助詞",
+        "isParticle": true,
+        "why": "他動詞配を，被收集的物件是郵票"
+      },
+      {
+        "base": "集める",
+        "ruby": "あつめる",
+        "pos": "動詞",
+        "mean": "收集"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w143",
+    "word": "決まる",
+    "reading": "きまる",
+    "pitch": "◎",
+    "pos": "五段自動詞",
+    "meaning": "決定、定下來",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "會議的日期與時間定下來。",
+    "tokens": [
+      {
+        "base": "会議",
+        "ruby": "かいぎ",
+        "pos": "名詞",
+        "mean": "會議"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "所有助詞",
+        "isParticle": true,
+        "why": "連接名詞，表示「會議的日期時間」"
+      },
+      {
+        "base": "日時",
+        "ruby": "にちじ",
+        "pos": "名詞",
+        "mean": "日期與時間"
+      },
+      {
+        "base": "が",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主格助詞",
+        "isParticle": true,
+        "why": "自動詞配が，自行定下來的主體是日期時間"
+      },
+      {
+        "base": "決まる",
+        "ruby": "きまる",
+        "pos": "動詞",
+        "mean": "決定"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
+  },
+  {
+    "id": "w144",
+    "word": "決める",
+    "reading": "きめる",
+    "pitch": "◎",
+    "pos": "一段他動詞",
+    "meaning": "決定、下定義",
+    "category": "N3每日20詞-Day06",
+    "date": "2026-12-18",
+    "level": "N3",
+    "exampleZh": "我決定自己的將來。",
+    "tokens": [
+      {
+        "base": "私",
+        "ruby": "わたし",
+        "pos": "名詞",
+        "mean": "我"
+      },
+      {
+        "base": "は",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "主題助詞",
+        "isParticle": true,
+        "why": "提示本句的主題是我"
+      },
+      {
+        "base": "自分",
+        "ruby": "じぶん",
+        "pos": "名詞",
+        "mean": "自己"
+      },
+      {
+        "base": "の",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "所有助詞",
+        "isParticle": true,
+        "why": "連接名詞，表示「自己的將來」"
+      },
+      {
+        "base": "将来",
+        "ruby": "しょうらい",
+        "pos": "名詞",
+        "mean": "將來"
+      },
+      {
+        "base": "を",
+        "ruby": "",
+        "pos": "助詞",
+        "mean": "受身助詞",
+        "isParticle": true,
+        "why": "他動詞配を，被決定的物件是將來"
+      },
+      {
+        "base": "決める",
+        "ruby": "きめる",
+        "pos": "動詞",
+        "mean": "決定"
+      },
+      {
+        "base": "。",
+        "ruby": "",
+        "pos": "標點",
+        "mean": "句號"
+      }
+    ]
   }
 ]
